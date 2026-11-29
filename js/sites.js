@@ -1,147 +1,252 @@
-window.sites = [
+// Dữ liệu 10 di tích
+// address: Địa chỉ chi tiết
+// history: Lịch sử hình thành
+// value: Giá trị lịch sử – văn hóa
 
+window.sites = [
     {
         id: 'nguyen-chi-thanh',
         name: 'Khu lưu niệm Đại tướng Nguyễn Chí Thanh',
         short: 'Khu lưu niệm Nguyễn Chí Thanh',
-
         lat: 16.5463681,
         lng: 107.3770779,
-
         type: 'lichsu',
-
+        images: [
+    'images/Khu lưu niệm Đại tướng NCT/Tượng đài Đại tướng Nguyễn Chí Thanh.jpg',
+    'images/Khu lưu niệm Đại tướng NCT/Nhà bia tưởng niệm.jpg',
+    'images/Khu lưu niệm Đại tướng NCT/Bên trong nhà thờ Đại tướng.jpg',
+    'images/Khu lưu niệm Đại tướng NCT/Nhà trưng bày về Đại tướng.jpg',
+    'images/Khu lưu niệm Đại tướng NCT/Khu nhà ở của Đại tướng.jpg',
+    'images/Khu lưu niệm Đại tướng NCT/Quang cảnh sân vườn ở Khu di tích.jpg'
+],
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://www.youtube.com/embed/IYr8bAuWjr0'
+    }
+],        
         category: 'Di tích lịch sử cấp Quốc gia',
+        address: 'Thôn Niêm Phò, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thôn Niêm Phò, xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Ngôi nhà rường nằm ở vị trí trung tâm khu lưu niệm được cụ Nguyễn Hán – thân sinh Đại tướng Nguyễn Chí Thanh – dựng lên năm 1926. Đến năm 1978, theo nguyện vọng của nhân dân địa phương, thôn Niêm Phò đã đầu tư khôi phục lại nguyên mẫu ngôi nhà. Nhà có kết cấu ba gian hai chái truyền thống, hệ thống cột kèo bằng gỗ liên kết theo lối khớp mộng, mái lợp ngói liệt. Bên trong, không gian thờ tự và sinh hoạt được bài trí trang nghiêm, giữ nếp sống xưa cũ của gia đình Đại tướng.
 
-        address: 'Thôn Niêm Phò, khu vực Quảng Điền, thành phố Huế (địa chỉ cũ: xã Quảng Thọ, huyện Quảng Điền).',
+Năm 1999, nhân dịp kỷ niệm 85 năm ngày sinh Đại tướng, nhà bia tưởng niệm được khởi công và hoàn thành. Công trình có hình khối một gian bốn mái theo kiểu cung đình, các góc mái uốn cong, đặt trên nền đài cao bó vỉa đá; bia khắc tóm tắt tiểu sử và sự nghiệp của Đại tướng. Nhà trưng bày được xây dựng năm 2002, nhân dịp kỷ niệm 88 năm ngày sinh của Đại tướng, có gam màu trầm ấm và hệ thống cửa gỗ đón ánh sáng tự nhiên, lưu giữ tài liệu, hình ảnh và kỷ vật về chặng đường cống hiến của ông cho quân đội và dân tộc.
 
-        history: 'Nguyên mẫu ban đầu là ngôi nhà rường do cụ Nguyễn Hán, thân sinh của Đại tướng, xây dựng năm 1926. Năm 1978, người dân địa phương khôi phục ngôi nhà làm nhà lưu niệm. Nhà bia tưởng niệm hoàn thành năm 1999; nhà trưng bày được xây dựng năm 2002. Di tích được đón nhận bằng xếp hạng cấp Quốc gia năm 2009.',
+Ngày 22 tháng 8 năm 2009, Khu lưu niệm Đại tướng Nguyễn Chí Thanh được đón nhận bằng xếp hạng Di tích lịch sử cấp Quốc gia.`,
+        value: `Khu lưu niệm gắn liền với thân thế, tuổi thơ và những bước chân đầu tiên trên con đường hoạt động cách mạng của Đại tướng Nguyễn Chí Thanh, người học trò xuất sắc của Chủ tịch Hồ Chí Minh. Ngôi nhà rường lưu giữ dấu tích về nơi ông từng sinh hoạt, lớn lên và hun đúc chí lớn cứu nước.
 
-        value: 'Nơi gắn với thân thế, tuổi thơ và những năm đầu hoạt động cách mạng của Đại tướng Nguyễn Chí Thanh. Khu lưu niệm lưu giữ tư liệu, hình ảnh và kỷ vật về sự nghiệp của ông, đồng thời là địa chỉ giáo dục truyền thống yêu nước cho thế hệ trẻ.',
-        researchHistory: "Khu lưu niệm có nguyên mẫu là ngôi nhà rường do cụ Nguyễn Hán, thân sinh Đại tướng Nguyễn Chí Thanh, xây dựng năm 1926. Năm 1978, theo nguyện vọng của nhân dân, địa phương thôn Niêm Phò khôi phục ngôi nhà làm nhà lưu niệm. Nhà bia tưởng niệm ghi tóm tắt tiểu sử và sự nghiệp của Đại tướng được khởi công, hoàn thành năm 1999; nhà trưng bày được xây dựng năm 2002. Ngày 22/8/2009, di tích được đón nhận bằng xếp hạng Di tích lịch sử cấp Quốc gia.",
-        researchValue: "Khu lưu niệm là quần thể kiến trúc văn hóa tâm linh – lịch sử gắn với thân thế, tuổi thơ và những năm đầu hoạt động cách mạng của Đại tướng Nguyễn Chí Thanh. Nơi đây lưu giữ, trưng bày tài liệu, hình ảnh và kỷ vật về quá trình cống hiến của Đại tướng. Di tích đồng thời là địa điểm sinh hoạt văn hóa, tham quan và giáo dục truyền thống yêu nước, lối sống giản dị, tình yêu quê hương cho các thế hệ.",
-
-        year: '1926 · Khôi phục năm 1978',
-
-        zoom: 15
+Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, có sự kết hợp giữa di tích cách mạng cấp quốc gia và không gian văn hóa làng quê. Đây là điểm đến của du khách trong và ngoài nước, đồng thời là không gian sinh hoạt văn hóa quen thuộc của người dân địa phương. Di tích còn là địa điểm dâng hương, dâng hoa tưởng niệm và giáo dục thế hệ trẻ về tinh thần yêu nước, lối sống giản dị và tình yêu quê hương.`
     },
-
     {
         id: 'thu-le',
-        name: 'Đình làng Thủ Lễ',
-        short: 'Đình làng Thủ Lễ',
-
+        name: 'Đình Thủ Lễ',
+        short: 'Đình Thủ Lễ',
         lat: 16.572279,
         lng: 107.5109213,
-
+        images: [
+'images/Đình làng Thủ Lễ/Đình làng Thủ Lễ (Ảnh tự chụp).jpg',
+'images/Đình làng Thủ Lễ/Cổng Đình làng Thủ Lễ (Ảnh tự chụp).jpg',
+'images/Đình làng Thủ Lễ/Sàn đấu vật ở Đình làng Thủ Lễ (Cổng thông tin điện tử thành phố Huế).jpg',
+'images/Đình làng Thủ Lễ/Đình làng Thủ Lễ nhìn từ trên cao (Cổng thông tin điện tử thành phố Huế).jpg',
+'images/Đình làng Thủ Lễ/Quang cảnh Đình làng Thủ lễ (Cổng thông tin điện tử thành phố Huế).jpg',
+],
         type: 'vanhoa',
-
         category: 'Di tích kiến trúc nghệ thuật cấp Quốc gia',
+        address: 'Số 43 đường Trần Trùng Quang, khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: tổ dân phố/khu vực Thủ Lễ Nam, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Làng Thủ Lễ hình thành vào khoảng giữa thời Lê, trước năm 1558, khi chúa Nguyễn Hoàng vào trấn thủ Thuận Hóa. Khi cuộc sống dần ổn định, tám vị khai canh – thủy tổ của tám dòng họ Lê, Nguyễn, Hồ Đăng, Phan Gia, Phan Ngọc, Phan Như, Ngô Văn và Ngô Thời – cùng dân làng chọn vị trí trung tâm làng để dựng đình. Ban đầu, đình được dựng đơn sơ bằng tranh, tre, nứa, lá.
 
-        address: 'Số 43 đường Trần Trùng Quang, khu vực Sịa, thành phố Huế (địa chỉ cũ: thị trấn Sịa, huyện Quảng Điền).',
+Đình trải qua ba cuộc đại trùng tu. Năm 1835, dưới thời vua Minh Mạng thứ 16, nền đình được nâng cao bằng hệ thống đá hộc để chống nước lũ; bộ khung gỗ chính chịu lực được thiết lập thay cho vách tranh tre nứa. Dấu tích lần trùng tu này còn được khắc chữ Hán trên thanh trụ đội nhị tả nội. Năm 1843, dưới thời vua Thiệu Trị thứ 3, sau một mùa bão lớn, đình được tu sửa để gia cố hệ thống mái; các phần xà gồ bị võng được thay thế bằng đòn tay, rui, mè chắp vá bằng gỗ, các thanh trụ dầm liên kết ngang được cân bằng lại để chia lực của ngói lên hệ thống cột cái. Dòng niên đại chữ Hán của lần trùng tu được lưu trên thanh trụ đội nhất tả nội. Năm 1893, dưới thời vua Thành Thái thứ 5, lần trùng tu thứ ba được ghi dấu trên hệ thống xà hạ liên ba của Tiền đường, tạo nên dáng vẻ ngôi đình hiện nay.
 
-        history: 'Làng Thủ Lễ hình thành vào khoảng giữa thời Lê. Tám vị khai canh cùng dân làng chọn vị trí trung tâm để dựng đình. Đình trải qua các đợt trùng tu lớn vào các năm 1835, 1843 và 1893, dần hình thành kiến trúc nhà rường Huế 5 gian 2 chái với hệ thống cột gỗ và chạm khắc truyền thống.',
+Ngày 13 tháng 9 năm 1999, theo Quyết định số 61/1999/QĐ-BVHTT, đình làng Thủ Lễ được Bộ Văn hóa – Thông tin công nhận là Di tích lịch sử – văn hóa cấp Quốc gia.`,
+        value: `Đình Thủ Lễ là chứng tích về quá trình mở cõi và định cư của người Việt tại vùng Thuận Hóa từ giữa thế kỷ XVI. Đình nằm ở vị trí giao thoa, kết nối giữa Thành Hóa Châu thời Trần – Lê và Phủ Phước Yên thời chúa Nguyễn Phúc Nguyên giai đoạn 1626–1636; gắn với quá trình vùng Sịa chuyển từ vùng bãi bồi ven phá thành hậu cứ kinh tế, quân sự.
 
-        value: 'Đình là chứng tích về quá trình định cư của người Việt ở vùng Thuận Hóa, đồng thời là trung tâm sinh hoạt cộng đồng. Các họa tiết “tứ linh”, “tứ quý”, sắc phong và hội vật truyền thống mồng 6 tháng Giêng góp phần gìn giữ di sản kiến trúc, phong tục và tinh thần thượng võ.',
-        researchHistory: "Làng Thủ Lễ hình thành vào khoảng giữa thời Lê, trước năm 1558. Tám vị khai canh cùng dân làng chọn vị trí trung tâm để dựng đình. Ban đầu đình được làm đơn sơ bằng tranh tre, nứa, lá. Ba đợt trùng tu lớn diễn ra vào các năm 1835, 1843 và 1893. Qua các lần tu bổ, công trình dần hình thành kiến trúc nhà rường Huế 5 gian 2 chái, với hệ thống cột gỗ, kết cấu chịu lực và các mảng chạm khắc truyền thống. Ngày 13/9/1999, đình được xếp hạng Di tích kiến trúc nghệ thuật cấp Quốc gia.",
-        researchValue: "Đình Thủ Lễ là chứng nhân về quá trình hình thành và định cư của cộng đồng người Việt tại vùng Thuận Hóa. Công trình mang phong cách nhà rường Huế, lưu giữ các họa tiết “tứ linh”, “tứ quý”, hoành phi, câu đối, bia đá, khánh đá và 51 sắc phong theo tài liệu tư liệu di tích. Đình là không gian sinh hoạt cộng đồng, nơi tổ chức lễ tế Xuân, lễ tế Thu và hội vật truyền thống vào ngày mồng 6 tháng Giêng.",
+Công trình mang kết cấu nhà rường Huế năm gian hai chái với 48 cột gỗ lớn, mái ngói âm dương và các mảng chạm khắc “tứ linh” (Long, Ly, Quy, Phụng), “tứ quý” trên hệ thống xà mộc. Những đường nét chạm trổ mang vẻ phóng khoáng của nghệ nhân dân gian, thể hiện khát vọng mưa thuận gió hòa của cư dân miền Trung.
 
-        year: 'Trùng tu lớn: 1835 · 1843 · 1893',
-
-        zoom: 15
+Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 tháng Giêng hằng năm. Đình thờ Thành Hoàng Bản Thổ và tám vị khai canh, góp phần gìn giữ lễ nghĩa, phong tục, gia phong và đạo lý của cộng đồng làng.`
     },
-
-
-
-    {
-        id: 'nam-duong',
-        name: 'Di tích Hội nghị Nam Dương',
-        short: 'Hội nghị Nam Dương',
-
-        lat: 16.5663026,
-        lng: 107.473324,
-
-        type: 'lichsu',
-
-        category: 'Di tích lịch sử cách mạng cấp tỉnh',
-
-        address: 'Thôn Nam Dương, khu vực Quảng Điền, thành phố Huế (địa chỉ cũ: xã Quảng Vinh, huyện Quảng Điền).',
-
-        history: 'Đây là địa điểm diễn ra Hội nghị Tỉnh ủy do đồng chí Nguyễn Chí Thanh chủ trì trong bối cảnh mặt trận Huế bị vỡ, nhằm kiểm điểm tình hình, rút kinh nghiệm và củng cố lực lượng kháng chiến. Nhà bia tưởng niệm được xây dựng và khánh thành năm 2013.',
-
-        value: 'Di tích ghi dấu một giai đoạn quan trọng của phong trào kháng chiến tại Thừa Thiên Huế, tôn vinh những cán bộ đã góp phần gây dựng lại cơ sở cách mạng. Đây cũng là “địa chỉ đỏ” phục vụ hoạt động dâng hương và giáo dục truyền thống cho học sinh, đoàn viên.',
-        researchHistory: "Di tích Hội nghị Nam Dương là địa điểm diễn ra hội nghị Tỉnh ủy ngày 25/3/1947, do đồng chí Nguyễn Chí Thanh, khi đó là Bí thư Tỉnh ủy Thừa Thiên Huế, chủ trì sau khi mặt trận Huế bị vỡ. Hội nghị nhằm kiểm điểm tình hình, rút kinh nghiệm và củng cố lực lượng kháng chiến. Tháng 4/2013, chính quyền và nhân dân địa phương khánh thành nhà bia tưởng niệm tại khu vực diễn ra hội nghị. Di tích được xếp hạng lịch sử cách mạng cấp tỉnh theo Quyết định số 2466/QĐ-UBND ngày 29/10/2008.",
-        researchValue: "Di tích ghi dấu hoạt động củng cố phong trào kháng chiến chống Pháp sau khi mặt trận Huế bị vỡ. Tài liệu đề tài nêu đây là nơi tôn vinh quá trình hoạt động của Đại tướng Nguyễn Chí Thanh cùng các cán bộ chủ chốt; đồng thời là địa chỉ đỏ phục vụ dâng hương, dâng hoa và giáo dục truyền thống cho thế hệ trẻ.",
-
-        year: 'Hội nghị năm 1947 · Nhà bia năm 2013',
-
-        zoom: 15
-    },
-
     {
         id: 'dang-huu-pho',
-        name: 'Lăng mộ Đặng Hữu Phổ',
-        short: 'Lăng mộ Đặng Hữu Phổ',
-
+        name: 'Mộ và Miếu Đặng Hữu Phổ',
+        short: 'Mộ và Miếu Đặng Hữu Phổ',
         lat: 16.5348337,
         lng: 107.4968542,
-
         type: 'lichsu',
+        images: [
+'images/Miếu thờ Đặng Hữu Phổ/Khu di tích lăng mộ và miếu thờ (Ảnh của hue.gov.vn).jpg',
+'images/Miếu thờ Đặng Hữu Phổ/Quang cảnh xung quanh khu di tích (Ảnh của hue.gov.vn).jpg',
+'images/Miếu thờ Đặng Hữu Phổ/Ảnh chụp khu di tích từ trên cao (Ảnh của hue.gov.vn).jpg',
+'images/Miếu thờ Đặng Hữu Phổ/Bên trong di tích (Ảnh của hue.gov.vn).jpg',
+'images/Miếu thờ Đặng Hữu Phổ/Bia tưởng niệm (Ảnh của hue.gov.vn).jpg',
+'images/Miếu thờ Đặng Hữu Phổ/Di tích lăng mộ và miếu thờ Đặng Hữu Phổ (Ảnh của hue.gov.vn).jpg',
+],
+        category: 'Di tích lịch sử',
+        address: 'Làng Bác Vọng, thôn Bác Vọng Đông, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế). Miếu thờ nằm cách lăng mộ khoảng một ki-lô-mét về phía Tây, hướng ra bến đò Quai Vạc, còn gọi là đò Ba Bến.',
+        history: `Đặng Hữu Phổ (1854–1885) là người làng Bác Vọng. Sau sự kiện thất thủ Kinh đô ngày 5 tháng 7 năm 1885, hưởng ứng dụ Cần Vương, ông cùng thân phụ là Đặng Huy Cát và đại thần Tôn Thất Thuyết chiêu mộ nghĩa quân Đoàn Kiệt đứng lên đánh Pháp. Cuộc tập kích vào huyện nha Quảng Điền không thành, hai cha con ông bị bắt. Đặng Hữu Phổ bị xử tử tại bến đò Quai Vạc bên bờ sông Bồ khi mới 31 tuổi.
 
-        category: 'Di tích lịch sử cấp Quốc gia',
+Sau khi ông hy sinh, gia đình và nhân dân bí mật đưa thi hài về an táng tại xứ Cồn Miếu, bên cạnh phần mộ thân mẫu là công chúa Tĩnh Hòa, con gái thứ 34 của vua Minh Mạng. Để tránh sự truy lùng của chính quyền thực dân và tay sai, ngôi mộ ban đầu chỉ được đắp bằng đất. Khoảng thế kỷ XX, nhân dân làng Bác Vọng lập miếu thờ tại nơi ông hy sinh, gọi là “Thị độc miếu”.
 
-        address: 'Làng Bác Vọng, khu vực Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền).',
+Do nằm sát triền sông Bồ và thường chịu ảnh hưởng của bão lũ, miếu từng xuống cấp nghiêm trọng, kết cấu chịu lực suy yếu và có nguy cơ sụt lún. Ngày 5 tháng 5 năm 2016, Phòng Văn hóa và Thông tin huyện Quảng Điền phối hợp với dòng họ nghiệm thu, bàn giao công trình tu bổ, tôn tạo miếu thờ. Hệ khung thờ, mái ngói liệt, bờ quyết và bờ nóc được hạ giải, xử lý chống mối mọt và lợp lại; tường thành khuôn viên được xây mới, nền sân miếu được nâng cao bằng bê tông để hạn chế xâm lấn đất và ngập lụt.`,
+        value: `Cụm di tích ghi dấu cuộc nổi dậy của nghĩa binh Đoàn Kiệt đánh vào huyện nha Quảng Điền và sự hy sinh của Đặng Hữu Phổ trong phong trào vũ trang chống Pháp tại vùng nông thôn Thừa Thiên Huế cuối thế kỷ XIX.
 
-        history: 'Đặng Hữu Phổ (1854–1885) tham gia phong trào hưởng ứng Chiếu Cần Vương cùng cha là Đặng Huy Cát. Sau khi cuộc nổi dậy thất bại, ông bị bắt và hành hình. Người dân và gia đình bí mật an táng ông tại khu vực Cồn Miếu; miếu thờ được lập để tưởng nhớ ông.',
-
-        value: 'Lăng mộ và miếu thờ lưu giữ ký ức về phong trào chống Pháp cuối thế kỷ XIX ở địa phương. Các tư liệu, câu đối và văn bia góp phần giáo dục lòng biết ơn tiền nhân, tinh thần yêu nước và truyền thống đấu tranh bảo vệ quê hương.',
-        researchHistory: "Đặng Hữu Phổ (1854–1885) sinh tại làng Bác Vọng, là con của Đặng Huy Cát và công chúa Tĩnh Hòa. Ông cùng cha tham gia phong trào hưởng ứng Chiếu Cần Vương sau sự kiện thất thủ Kinh đô năm 1885. Sau khi cuộc nổi dậy thất bại, ông bị bắt và xử tử tại khu vực bến đò Quai Vạc. Gia đình và nhân dân bí mật an táng ông tại khu vực Cồn Miếu; về sau, miếu thờ được lập để tưởng nhớ. Hạng mục miếu thờ được tu bổ, tôn tạo và bàn giao ngày 5/5/2016.",
-        researchValue: "Lăng mộ và miếu thờ ghi dấu phong trào chống Pháp cuối thế kỷ XIX tại địa phương. Các tư liệu, câu đối và văn bia cổ góp phần lưu giữ ký ức về khí tiết của Đặng Hữu Phổ và phong trào vũ trang chống Pháp ở vùng nông thôn Thừa Thiên Huế. Di tích là địa điểm văn hóa “về nguồn”, góp phần giáo dục lòng biết ơn tiền nhân và truyền thống đấu tranh bảo vệ quê hương.",
-
-        year: '1854–1885 · Tu bổ miếu năm 2016',
-
-        zoom: 14
+Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm lòng trung nghĩa, bổ sung nguồn sử liệu về phong trào chống Pháp ở địa phương. Bến đò Quai Vạc – nơi dựng miếu – cùng vùng Cồn Miếu, Cồn Căng – nơi đặt phần mộ – là những địa điểm gắn với sự kiện và cuộc đời của ông. Cụm di tích là điểm đến “về nguồn”, góp phần hun đúc lòng tự hào dân tộc, sự tri ân tiền nhân và ý chí bảo vệ quê hương, đất nước.`
     },
-
     {
-        id: 'hoa-chau',
-        name: 'Thành cổ Hóa Châu',
-        short: 'Thành cổ Hóa Châu',
-
-        lat: 16.5415793,
-        lng: 107.5659881,
-
+        id: 'thien-khanh',
+        name: 'Chùa Thiện Khánh',
+        short: 'Chùa Thiện Khánh',
         type: 'vanhoa',
-
-        category: 'Di tích lịch sử – khảo cổ',
-
-        address: 'Thôn Phố Nam, phường Hóa Châu, thành phố Huế (địa chỉ cũ: xã Quảng Thành, huyện Quảng Điền).',
-
-        history: 'Theo tài liệu đề tài, thành được xây dựng lần đầu khoảng thế kỷ IX dưới thời Champa, từng là căn cứ quân sự và trung tâm hành chính quan trọng. Sau sự kiện năm 1306, nhà Trần đổi tên châu Ô, châu Lý thành châu Thuận và châu Hóa; năm 1362, thành được tu bổ trên nền thành cũ.',
-
-        value: 'Thành cổ Hóa Châu là chứng tích quan trọng về lịch sử vùng đất, quá trình quản lý và mở rộng lãnh thổ về phương Nam. Hệ thống thành nội, thành ngoại cùng dấu tích lũy thành phản ánh vai trò quân sự – hành chính của khu vực qua nhiều thời kỳ.',
-        researchHistory: "Theo tài liệu đề tài, thành Hóa Châu được xây dựng lần đầu khoảng thế kỷ IX dưới thời Champa, từng là căn cứ quân sự và trung tâm hành chính quan trọng. Sau sự kiện năm 1306, nhà Trần đổi tên châu Ô, châu Lý thành châu Thuận và châu Hóa; năm 1362, thành được tu bổ trên nền thành cũ. Thành có hai vòng lũy chính là thành ngoại và thành nội (còn gọi là thành Cụt), với các đoạn lũy, hào nước và địa hình sông ngòi hỗ trợ phòng thủ.",
-        researchValue: "Thành cổ Hóa Châu là chứng tích về quá trình tiếp quản, quản lý và mở rộng lãnh thổ về phương Nam. Công trình từng giữ vai trò quân sự – hành chính qua nhiều thời kỳ. Tài liệu đề tài đề cập dấu tích giao thoa Việt – Chăm, các hiện vật khảo cổ như bệ thờ Yoni, tượng thần Brahma, gạch chạm khắc, gốm sứ và hệ thống cọc gỗ kiền; những tư liệu này góp phần làm rõ giá trị lịch sử, khảo cổ và văn hóa của khu vực.",
-
-        year: 'Khoảng thế kỷ IX · Tu bổ năm 1362',
-
-        zoom: 14
-    }
-
-,
+        images: [
+'images/Chùa Thiện Khánh/Quyết định xếp hạng di tích chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Không gian chính thờ Phật  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Tiền đường chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Chính điện theo kiểu nhà rường  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Kiến trúc chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Bên trong chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Quang cảnh chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+'images/Chùa Thiện Khánh/Chùa Thiện Khánh (Ảnh của Journeys in Hue).jpg',
+],
+        category: 'Di tích lịch sử văn hóa',
+        address: 'Làng Bác Vọng Tây, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: '',
+        value: ''
+    },
+    {
+        id: 'nguyen-huu-dat',
+        name: 'Miếu thờ Nguyễn Hữu Dật',
+        short: 'Miếu thờ Nguyễn Hữu Dật',
+        type: 'vanhoa',
+        images: [
+'images/Miếu thờ N H Dật/Bên trong miếu thờ (Ảnh của FB Di sản quanh ta).jpg',
+'images/Miếu thờ N H Dật/751335826_1751379476308314_5875315741901181922_n.jpg',
+'images/Miếu thờ N H Dật/Miếu thờ Nguyễn Hữu Dật (Trang thông tin điện tử Quảng Điền).jpg',
+],
+        category: 'Di tích lịch sử văn hóa',
+        address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: '',
+        value: ''
+    },
+    {
+        id: 'chua-thu-le',
+        name: 'Chùa Thủ Lễ',
+        short: 'Chùa Thủ Lễ',
+        type: 'vanhoa',
+        images: [
+'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ được phối theo kiểu ba gian hai chái với phần mái lợp ngói liệt  Ảnh Journeys in Hue).jpg',
+'images/Chùa Thủ Lễ/Chùa được xây dựng theo lối cổ lầu đặc sắc (Ảnh Journeys in Hue).jpg',
+'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh tự chụp).jpg',
+],
+        category: 'Di tích kiến trúc nghệ thuật',
+        address: 'Khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: '',
+        value: ''
+    },
     {
         id: 'thuy-lap',
-        name: 'Đình làng Thủy Lập',
-        short: 'Đình làng Thủy Lập',
+        name: 'Đình Thủy Lập',
+        short: 'Đình Thủy Lập',
         lat: 16.6069837,
         lng: 107.4751572,
         type: 'lichsu',
+        images: [
+'images/Đình làng Thuỷ Lập/Bên trong Đình Thuỷ Lập (Ảnh của FB Du lịch Phong Quảng).jpg',
+'images/Đình làng Thuỷ Lập/Di tích Đình Thuỷ Lập (Ảnh của FB Du lịch Phong Quảng).jpg',
+'images/Đình làng Thuỷ Lập/Quang cảnh Đình Thuỷ Lập (Ảnh của FB Du lịch Phong Quảng).jpg',
+'images/Đình làng Thuỷ Lập/Bảng thuyết minh ghi rõ những sự kiện lịch sử diễn ra tại đình Thủy Lập để người dân, du khách đến tham quan, tìm hiểu (Ảnh của Báo CAND).avif',
+'images/Đình làng Thuỷ Lập/Đình Thủy Lập - “địa chỉ đỏ” cách mạng (Ảnh của Báo CAND).avif',
+'images/Đình làng Thuỷ Lập/Di tích lịch sử cách mạng đình Thủy Lập (Ảnh của cand.vn).avif',
+],
         category: 'Di tích lịch sử cách mạng cấp tỉnh',
-        address: 'Thôn Thủy Lập, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Lợi, huyện Quảng Điền).',
-        history: 'Đình được xây dựng vào giữa thế kỷ XIX, ban đầu là nhà rường ba gian hai chái, mái lợp ngói liệt. Năm 1950, đình bị bom đốt cháy. Sau năm 1975, nhân dân góp công xây dựng lại đình trên nền cũ vào năm 1997; đến năm 2004 công trình được đại trùng tu. Năm 2006, địa điểm đình Thủy Lập được công nhận là di tích lịch sử cách mạng cấp tỉnh.',
-        value: 'Trong các cuộc kháng chiến, đình là nơi diễn ra hoạt động hội họp, cất giấu tài liệu, tiếp tế và một số hoạt động của lực lượng cách mạng. Đình cũng là nơi thờ các vị tổ khai canh, khai khẩn và tổ chức sinh hoạt văn hóa, lễ hội của cộng đồng làng.',
-        researchHistory: 'Theo tài liệu đề tài, các bậc tiền nhân thuộc bốn họ Phạm, Nguyễn, Hà, Lê di cư đến vùng ven phá Tam Giang vào khoảng cuối thế kỷ XVII – đầu thế kỷ XVIII để khai phá và lập làng Thủy Lập. Đình được xây dựng vào giữa thế kỷ XIX sau khi làng được lập hương phổ và địa bạ. Năm 1950, đình bị bom đốt cháy. Năm 1997, nhân dân xây lại đình trên nền cũ; năm 2004 đại trùng tu công trình. Năm 2006, địa điểm đình được UBND tỉnh Thừa Thiên Huế công nhận là di tích lịch sử cách mạng cấp tỉnh.',
-        researchValue: 'Trong kháng chiến chống Pháp, đình là nơi hội họp, đóng quân và diễn ra các hoạt động của Huyện ủy Quảng Điền và Việt Minh Trung Bộ; tài liệu còn nhắc đến hoạt động cứu đói, biểu dương lực lượng, cất giấu tài liệu và phương tiện chuyển lên chiến khu Hòa Mỹ. Giai đoạn 1965–1968, đình tiếp tục là nơi tập kết lương thực, thực phẩm tiếp tế cho chiến khu và điểm trung chuyển quân sự. Đình đồng thời là nơi thờ các vị tổ khai canh, tổ chức lễ Thu tế và lễ cầu an, gắn kết cộng đồng và giáo dục truyền thống.',
-        year: 'Giữa thế kỷ XIX · Công nhận năm 2006',
-        zoom: 14
+        address: 'Thôn Thủy Lập, xã Đan Điền, thành phố Huế (địa chỉ cũ: làng Thủy Lập, xã Quảng Lợi, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Vào khoảng cuối thế kỷ XVII – đầu thế kỷ XVIII, các bậc tiền nhân thuộc bốn họ Phạm, Nguyễn, Hà, Lê từ làng Bao La, tổng Phú Ốc, huyện Quảng Điền, phủ Triệu Phong, xứ Thuận Hóa di cư đến vùng đầm phá ven phá Tam Giang để khai phá đất đai, lập nên làng Thủy Lập. Đến giữa thế kỷ XIX, khi làng được triều đình nhà Nguyễn cho phép lập hương phổ và địa bạ, đình Thủy Lập được dựng lên theo kiểu nhà rường ba gian hai chái, mái lợp ngói liệt.
+
+Sau Cách mạng Tháng Tám năm 1945, đình là nơi diễn ra các cuộc hội họp mật của Việt Minh và là trạm trung chuyển vũ khí, tài liệu từ căn cứ lên chiến khu. Năm 1950, do phát hiện các hoạt động quân sự và phong trào cách mạng của du kích địa phương, thực dân Pháp ném bom đốt cháy toàn bộ ngôi đình. Trong kháng chiến chống Mỹ, dù đình chỉ còn phế tích, nền đình xưa cùng khu vực cây đa, bến nước vẫn là nơi ẩn nấp của lực lượng du kích Thủy Lập, điểm xuất phát cho các cuộc tập kích và nơi dừng chân của các cánh quân giải phóng từ phá Tam Giang tiến đánh hạ lưu sông Bồ.
+
+Sau ngày miền Nam giải phóng năm 1975, người dân góp công, góp của dựng lại đình trên nền đất cũ vào năm 1997. Năm 2004, đình được đại trùng tu với kết cấu ba gian bằng bê tông cốt thép, gồm tiền đường và hậu tẩm, mái cong lợp ngói, trên nóc trang trí lưỡng long chầu nguyệt và tứ linh. Năm 2006, UBND tỉnh Thừa Thiên Huế công nhận địa điểm đình Thủy Lập là Di tích lịch sử cách mạng cấp tỉnh.`,
+        value: `Trong kháng chiến chống Pháp, đình gắn với hoạt động mật của Huyện ủy Quảng Điền và Việt Minh Trung Bộ. Đây là nơi người dân góp gạo nấu cháo sẻ chia trong nạn đói năm Ất Dậu, tập dượt quần chúng biểu dương lực lượng, cất giấu tài liệu và máy móc từ Huế ra theo đường Tam Giang trước khi chuyển lên chiến khu Hòa Mỹ đầu năm 1947.
+
+Trong thời kỳ chống Mỹ, giai đoạn 1965–1968, đình tiếp tục là nơi tập kết lương thực, thực phẩm tiếp tế cho chiến khu và điểm trung chuyển quân sự chuẩn bị cho cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân 1968.
+
+Đình còn là nơi phụng thờ, tưởng nhớ các vị tổ có công khai canh, khai khẩn và là không gian sinh hoạt văn hóa, tâm linh của cộng đồng. Lễ Thu tế được tổ chức vào ngày mùng 2 tháng 9 hằng năm cùng các kỳ lễ cầu an. Di tích góp phần giữ gìn đạo lý “Uống nước nhớ nguồn”, tình làng nghĩa xóm và giáo dục truyền thống đấu tranh, lòng yêu nước.`
+    },
+    {
+        id: 'nam-duong',
+        name: 'Địa điểm Hội nghị Nam Dương',
+        short: 'Hội nghị Nam Dương',
+        lat: 16.5663026,
+        lng: 107.473324,
+        type: 'lichsu',
+        images: [
+'images/Hội nghị Nam Dương/Nội dung thuyết minh trên bia di tích (Ảnh của FB Di sản quanh ta).jpg',
+'images/Hội nghị Nam Dương/Nhà bia thuyết minh về Di tích (Ảnh của FB Di sản quanh ta).jpg',
+'images/Hội nghị Nam Dương/Di tích Hội nghị Nam Dương (Ảnh của Du lịch Phong Quảng).jpg',
+'images/Hội nghị Nam Dương/Di tích Hội nghị Nam Dương (Ảnh của thuathienhue.gov.vn).png',
+],
+        category: 'Di tích lịch sử cách mạng cấp tỉnh',
+        address: 'Thôn Nam Dương, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Vinh, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Sau khi mặt trận Huế bị vỡ, đầu năm 1947, tình thế cách mạng gặp nhiều khó khăn. Ngày 25 tháng 3 năm 1947, đồng chí Nguyễn Chí Thanh, lúc bấy giờ là Bí thư Tỉnh ủy Thừa Thiên Huế, trực tiếp chủ trì hội nghị khẩn cấp của Tỉnh ủy tại Nam Dương nhằm kiểm điểm, rút kinh nghiệm và củng cố lực lượng kháng chiến. Tại hội nghị, đồng chí Nguyễn Chí Thanh khẳng định: “Mất đất chưa phải là mất nước, chúng ta cần phải tranh thủ từng thôn, từng người dân, chết không rời cơ sở, chúng ta nhất định thắng”.
+
+Ngày 29 tháng 10 năm 2008, UBND tỉnh Thừa Thiên Huế ban hành Quyết định số 2466/QĐ-UBND, xếp hạng Địa điểm Hội nghị Nam Dương là Di tích lịch sử cách mạng cấp tỉnh. Tháng 4 năm 2013, chính quyền địa phương và nhân dân khánh thành nhà bia tưởng niệm tại nơi diễn ra hội nghị.
+
+Nhà bia được xây dựng theo mô-típ kiến trúc cung đình truyền thống Huế, kết cấu một gian bốn mái, cột trụ bê tông giả gỗ sơn màu nâu gụ. Mái lợp ngói âm dương màu liệt; bờ nóc và bờ quyết uốn cong, đắp họa tiết mây cách điệu. Nền nhà bia được tôn cao, bó vỉa đá xanh và có bậc cấp dẫn lên lối bái đường. Chính giữa là tấm bia đá khắc chữ sơn vàng, ghi bối cảnh, diễn biến hội nghị ngày 25 tháng 3 năm 1947 và lời hiệu triệu của đồng chí Nguyễn Chí Thanh.`,
+        value: `Di tích ghi dấu những quyết sách lịch sử nhằm củng cố phong trào kháng chiến chống Pháp sau khi mặt trận Huế bị vỡ, góp phần đưa cách mạng Thừa Thiên Huế bước sang giai đoạn mới.
+
+Địa điểm này tôn vinh quá trình hoạt động, cống hiến của Đại tướng Nguyễn Chí Thanh cùng các cán bộ chủ chốt như Nguyễn Sơn, Trần Quý Hai và Hoàng Anh. Ngày nay, di tích là một “địa chỉ đỏ” giáo dục truyền thống của địa phương; hằng năm diễn ra các buổi dâng hương, dâng hoa, kết nạp Đoàn và kết nạp Đảng cho học sinh, thế hệ trẻ, góp phần khơi dậy niềm tự hào dân tộc và tinh thần yêu nước.`
+    },
+    {
+        id: 'thach-binh',
+        name: 'Đình Thạch Bình',
+        short: 'Đình Thạch Bình',
+        type: 'vanhoa',
+        images: [
+'images/Đình Thạch Bình/Bình phong của đình (Ảnh của FB Di sản quanh ta).jpg',
+'images/Đình Thạch Bình/Bình phong của ngôi đình (Ảnh của FB Di sản quanh ta).jpg',
+'images/Đình Thạch Bình/Mặt chính diện đình với 03 hoành phi chữ Hán (Ảnh của FB Di sản quanh ta).jpg',
+'images/Đình Thạch Bình/Mặt tiền của Đình Thạch Bình (Ảnh của trang Fb Di sản quanh ta).jpg',
+],
+        category: 'Di tích lịch sử cấp tỉnh',
+        address: 'Thôn Thạch Bình, xã Quảng Điền, thành phố Huế (địa chỉ cũ: làng Thạch Bình, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Trước năm 1945, Thạch Bình là một trong năm làng thuộc địa bàn Ngũ xã gồm Thủ Lễ, Khuông Phò, Thạch Bình, Tráng Lực và An Gia, có địa vực cư trú kéo dài theo dải cồn cát ven biển đến đầm phá Tam Giang. Trước khi người Việt đến tụ cư, vùng đất này là nơi sinh sống của các lớp cư dân bản địa. Sau năm 1306, Thuận Hóa sáp nhập vào Đại Việt, mở đầu các đợt di dân vào Nam khai phá. Theo ghi chép của Ô châu cận lục, vào thế kỷ XVI, Thạch Bình đã có tên trên bản đồ hành chính Thuận Hóa với tư cách một xã thuộc huyện Đan Điền, phủ Triệu Phong. Do tư liệu bị hư hại bởi lụt bão và chiến tranh, không thể xác định chính xác thời điểm tụ cư lập làng.
+
+Tư liệu văn tế và thần vị phối thờ tại đình ghi nhận bốn họ khai khẩn và hai họ khai canh: Bùi Trọng Liên, Hoàng Lũ, Nguyễn Thanh, Đinh Khẩn là các họ khai khẩn; Phan Quốc và Lê Đắc Trú là các họ khai canh. Cư dân khai phá dải đất phù sa dọc các chi lưu sông Bồ. Dưới thời chúa Nguyễn, Thạch Bình cùng Khuông Phò, Thủ Lễ và An Gia được phép quản lý, khai thác một phần mặt nước phá Tam Giang. Người dân các làng đắp đê ngăn mặn, trưng khẩn vùng đầm Vịnh Sịa. Tài liệu năm 1815 ghi việc sáu xã Phò Lê, Tráng Lực, Thủ Lễ, Thạch Bình, An Gia và Mạc Gia cùng khai thác đầm Vịnh Sịa. Các văn bản đất đai năm 1658 và 1734 ghi Thạch Bình là một xã thuộc tổng Phò Lê, huyện Quảng Điền, phủ Triệu Phong. Dưới thời các chúa Nguyễn, dân đinh trong làng tham gia các đội thuyền thuộc lực lượng thủy binh như Tráng Nhất, Tráng Nhị, Tả Bính, Tả Thủy cơ và Thạch Bình thuyền.
+
+Đình làng ban đầu làm bằng gỗ, lợp tranh; đến giữa thế kỷ XVIII được lợp ngói. Theo các nguồn tư liệu và vật liệu cũ còn lại, đình được tái thiết quy mô năm 1818 dưới thời vua Gia Long, sau đó trùng tu vào các năm 1848 và 1927. Năm 1947, đình bị triệt giải theo chủ trương tiêu thổ kháng chiến. Năm 1966, đình được xây dựng lại với hậu tẩm bằng kèo cột gỗ, tiền đường đúc trụ xi măng. Năm 1975, một số hạng mục như cổng tam quan, hồ sen và bình phong tiền được sửa chữa. Năm 2008, đình được đại trùng tu; công trình khởi công ngày 4/4/2008, khánh thành ngày 17/7/2008, kinh phí 212.500.000 đồng do con em trong làng đóng góp.
+
+Đình tọa lạc trên thửa đất số 226, tờ bản đồ số 15, diện tích 4.615 m², quay mặt về hướng Đông. Quần thể gồm hồ nước, trụ biểu, la thành, bình phong, sân đình, tiền đường và hậu đình. Hồ nước hình vuông phía trước đình có diện tích 999,7 m², nguyên là giếng trời cung cấp nước sinh hoạt, sau này được xây la thành bao quanh và trồng sen. Hệ thống trụ biểu bằng xi măng cốt thép gồm bốn trụ cao 6,5 m, nối với la thành. Bình phong bằng xi măng có dạng cuốn thư, trang trí lưỡng long triều nhật, long mã tải đồ thư, tùng, mai và hoa lá. Sân đình lát gạch đỏ, hai bên trồng cây lưu niên.
+
+Tiền đường được xây dựng bằng xi măng cốt thép, kết hợp kèo, đòn tay, rui, lách bằng gỗ; có kết cấu ba gian hai chái, mái lợp ngói liệt. Trên nóc trang trí lưỡng long chầu nhật, tứ linh Long, Lân, Quy, Phụng và dòng chữ Hán “Quốc thái dân an”. Tiền đường có ba lối ra vào, các trụ vuông đắp câu đối chữ Hán và hoành phi khảm sành sứ. Hậu đình gồm ba gian hai chái, có 24 cột xi măng cốt sắt giả gỗ, hệ kèo và mái ngói liệt. Nội thất có ba án thờ sơn son thếp vàng, chạm khắc rồng, tứ linh, hoa lá; các khám thờ đặt bài vị thần Cao Các và các vị khai canh, khai khẩn của những dòng họ trong làng.`,
+        value: `Thạch Bình được xem là một làng lưu giữ những nét văn hóa đặc trưng của làng quê xứ Huế, thể hiện qua truyền thống nghi lễ, tế tự và hệ thống thiết chế văn hóa. Làng có truyền thống học tập, tiêu biểu là Tiến sĩ Trần Hữu Khác, đỗ Đệ Tam giáp đồng Tiến sĩ xuất thân khoa Đinh Sửu năm 1877. Làng còn bảo lưu các lễ hội đua thuyền, võ, vật, kéo co và các làn điệu dân ca như hò giã gạo, múa bông.
+
+Đình là nơi thờ Thành hoàng, thần Cao Các Đại vương, các vị khai canh, khai khẩn và thủy tổ những họ tộc đến sinh sống tại làng. Hằng năm, dân làng tổ chức tế lễ Xuân vào ngày 14 tháng Giêng âm lịch và Thu tế vào ngày 16 tháng Bảy âm lịch để cầu mưa thuận gió hòa, quốc thái dân an; ngoài ra còn có lễ cúng dịp Đông chí, Thượng nêu và Hạ nêu.
+
+Đình là biểu tượng văn hóa, tâm linh, tín ngưỡng và là nơi sinh hoạt của cộng đồng, đồng thời là chứng nhân cho lịch sử hình thành, khai phá và phát triển của làng Thạch Bình. Các hạng mục kiến trúc, hoành phi, câu đối, bình phong và án thờ phản ánh tập quán thờ tự, quan niệm phong thủy và nghệ thuật trang trí tại đình làng.`
+    },
+    {
+        id: 'tran-dinh-ba',
+        name: 'Lăng mộ và nhà thờ Trần Đình Bá',
+        short: 'Lăng mộ và nhà thờ Trần Đình Bá',
+        type: 'lichsu',
+        images: [
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Di ảnh cụ Trần Đình Bá tại nhà thờ (Ảnh của FB Di sản quanh ta).jpg',
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Bên trong nhà thờ (Ảnh của FB Di sản quanh ta).jpg',
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Từ đường danh nhân Trần Đình Bá (Ảnh của FB Di sản quanh ta).jpg',
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Bằng xếp hạng di tích (Ảnh của FB Di sản quanh ta).jpg',
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Toàn cảnh lăng mộ (Ảnh của FB Di sản quanh ta).jpg',
+'images/Lăng mộ, nhà thờ Trần Đình Bá/Di tích lăng mộ (Ảnh của FB Di sản quanh ta).jpg',
+],
+        category: 'Di tích lịch sử cấp tỉnh',
+        address: 'Lăng mộ tọa lạc tại làng Phú Lễ, xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế. Nhà thờ, tức từ đường danh nhân Phò Nam ninh Trần Đình Bá, tọa lạc tại làng Hiền Lương, xã Phong Hiền, huyện Phong Điền, tỉnh Thừa Thiên Huế. Theo tài liệu, hai địa điểm do UBND huyện Quảng Điền và UBND huyện Phong Điền quản lý.',
+        history: `Di tích gắn với cuộc đời và hành trạng của Đông Các Đại học sĩ Trần Đình Bá (1867–1933), còn gọi là Trần Đình Bách, tự Phước Trang, hiệu Tân Phủ. Ông sinh ra và lớn lên tại làng Hiền Lương, trong một gia đình làm nghề rèn. Thân phụ là Trần Văn Chương, từng giữ chức Chánh đội trưởng đội rèn dưới triều Thiệu Trị và Tự Đức; thân mẫu là Hoàng Thị Hòa. Từ nhỏ, ông ham học và theo học Tiến sĩ Trần Đạo Tiềm ở làng Đông Lâm Hạ. Năm 1897, ông đỗ Cử nhân và vào học tại Quốc Tử Giám. Năm 1898, ông đỗ Phó bảng trong kỳ thi Hội.
+
+Sau đó, ông lần lượt giữ các chức Sơ Thừa biện, Thừa chỉ, Tri huyện và nhiều chức vụ khác. Năm 1910, ông được bổ nhiệm làm Án sát tỉnh Thanh Hóa. Năm 1915, ông được tiến cử vào Hội đồng Bác vật khảo sát việc lập đường hỏa xa. Năm 1919, ông làm Tổng đốc An – Tĩnh (Nghệ An – Hà Tĩnh). Năm 1923, ông được triệu hồi về Huế giữ chức Thượng thư Bộ Hình và sung Đại thần Cơ mật viện.
+
+Trong hơn 20 năm làm quan, tài liệu ghi nhận ông giữ phẩm chất liêm chính, không tham ô, không tham quyền cố vị, không để bị mua chuộc và giữ khí tiết của một người làm quan yêu nước, thương dân. Tài liệu về cuộc họp liên quan đến việc vua Thành Thái bị đưa đến Bạch Dinh ghi lại việc Trần Đình Bá phản đối hành động mà ông cho là giam lỏng nhà vua, đồng thời yêu cầu tôn trọng Hòa ước năm 1884. Tài liệu cũng ghi nhận mối giao tình giữa ông với Phó bảng Nguyễn Sinh Huy (Nguyễn Sinh Sắc); ông từng bí mật giúp đỡ Nguyễn Sinh Khiêm và Nguyễn Thị Thanh trong thời gian ở Nghệ An và khi vào Huế.
+
+Năm 1923, sau khi trở về Huế, ông có điều kiện lo việc gia đình và giúp đỡ người dân hai làng Phú Lễ, Hiền Lương. Để tri ân công lao của ông với dân làng, người dân Phú Lễ nhượng một phần đất giáp làng Hiền Lương để làm sinh phần cho ông và gia đình. Sau khi có văn tự chuyển nhượng, ông cho xây thành quách bao quanh và xây lăng cho mình cùng thân mẫu Hoàng Thị Hòa. Lăng mộ của ông và mẹ được xây dựng cùng thời theo phong cách triều Nguyễn, với trụ biểu, la thành, bình phong và các họa tiết trang trí công phu, tinh xảo.
+
+Di tích được xếp hạng cấp tỉnh theo Quyết định số 3329/QĐ-UBND ngày 26 tháng 12 năm 2019 của UBND tỉnh Thừa Thiên Huế.`,
+        value: `Lăng mộ và nhà thờ lưu giữ dấu tích về cuộc đời, sự nghiệp và phẩm chất của danh nhân Trần Đình Bá, một vị quan triều Nguyễn có học vấn, từng đảm nhiệm nhiều chức vụ trong bộ máy triều đình. Tư liệu về việc ông phản đối việc phế truất vua Thành Thái và việc ông giúp đỡ gia đình Nguyễn Sinh Huy là những nội dung được tài liệu nghiên cứu dẫn lại từ các nguồn đã công bố.
+
+Khu lăng mộ còn lưu giữ kiến trúc theo phong cách triều Nguyễn, gồm thành quách, trụ biểu, la thành, bình phong và các họa tiết trang trí. Nhà thờ tại làng Hiền Lương là nơi thờ tự, tưởng niệm danh nhân. Hai địa điểm gắn với hai làng Phú Lễ và Hiền Lương, phản ánh mối quan hệ giữa danh nhân với quê hương, dòng họ và cộng đồng địa phương.`
     }
 ];
