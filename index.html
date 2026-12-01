@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="vi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#4b2226" name="theme-color"/><title>Trang chủ | Bảo tàng lịch sử số Quảng Điền</title><link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet"/><link href="css/style.css" rel="stylesheet"/></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#4b2226" name="theme-color"/><title>Trang chủ | Bảo tàng lịch sử số Quảng Điền</title><link href="css/style.css" rel="stylesheet"/></head>
 <body>
 <aside class="sidebar" id="sidebar"><a aria-label="Về trang chủ" class="brand sidebar-brand" href="#home"><span class="brand-mark">QD</span><span><strong>BẢO TÀNG</strong><small>LỊCH SỬ SỐ QUẢNG ĐIỀN</small></span></a><div class="sidebar-rule"></div><div class="sidebar-label">DANH MỤC CHÍNH</div><nav class="side-nav" id="mainNav"><a class="" href="#home"><span class="nav-icon">⌂</span><span>Trang chủ</span></a><a class="" href="#sites"><span class="nav-icon">▤</span><span>Danh mục di tích</span></a><a class="" href="#map"><span class="nav-icon">⌖</span><span>Bản đồ số</span></a><a class="" href="#images"><span class="nav-icon">▧</span><span>Thư viện hình ảnh</span></a><a class="" href="#videos"><span class="nav-icon">▷</span><span>Video tư liệu</span></a><a class="" href="#audio"><span class="nav-icon">♫</span><span>Thuyết minh AI</span></a><a class="" href="#qr"><span class="nav-icon">▦</span><span>Mã QR</span></a><a class="" href="#games"><span class="nav-icon">✳</span><span>Trò chơi lịch sử</span></a><a class="" href="#survey"><span class="nav-icon">✉</span><span>Khảo sát trực tuyến</span></a><a class="" href="#research"><span class="nav-icon">⌕</span><span>Nội dung nghiên cứu</span></a></nav><div class="sidebar-bottom"><div class="sidebar-bottom-mark">HUẾ · 2026</div><p>Kết nối di sản<br/>Lưu giữ lịch sử<br/>Lan tỏa giá trị văn hóa</p></div></aside>
 <header class="mobile-header"><a class="brand" href="#home"><span class="brand-mark">QD</span><span><strong>BẢO TÀNG</strong><small>LỊCH SỬ SỐ QUẢNG ĐIỀN</small></span></a><button aria-label="Mở danh mục" class="menu-toggle" id="menuToggle">☰</button></header>
@@ -115,14 +115,17 @@
 </div>
 <div class="map-panel">
 <div class="map-toolbar">
-<div><span class="map-live-dot"></span><strong>BẢN ĐỒ TƯƠNG TÁC</strong><small>QUẢNG ĐIỀN · HUẾ</small></div>
-<div class="map-mode-controls">
-<button aria-pressed="true" class="map-mode active" data-map-mode="street" type="button">Đường phố</button>
-<button aria-pressed="false" class="map-mode" data-map-mode="satellite" type="button">Vệ tinh</button>
+<div><span class="map-live-dot"></span><strong>BẢN ĐỒ DI SẢN QUẢNG ĐIỀN</strong><small>GOOGLE MY MAPS</small></div>
 </div>
-</div>
-<div id="map"></div>
-<div class="map-legend"><span><i class="legend-pin"></i> Di tích được giới thiệu</span><span>Chạm vào ghim để khám phá</span></div>
+<iframe
+    class="google-mymaps-frame"
+    src="https://www.google.com/maps/d/embed?mid=1r276S-5y5Ihifzt_GM6XZkZBFgr1JbA&amp;ehbc=2E312F"
+    title="Bản đồ di sản số Quảng Điền"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
+<div class="map-legend"><span><i class="legend-pin"></i> Bản đồ do Google My Maps cung cấp</span><span>Có thể phóng to và xem vị trí các di tích</span></div>
 </div>
 </section></div>
 <div class="page-panel" data-page="images"><section class="library-section section-block" id="library">
@@ -213,7 +216,7 @@
 </div>
 <div class="footer-bottom"><span>© 2026 BẢO TÀNG LỊCH SỬ SỐ QUẢNG ĐIỀN</span><span>MỘT SẢN PHẨM NGHIÊN CỨU KHOA HỌC KỸ THUẬT</span></div>
 </footer>
-<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+
 <script src="js/sites.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -67,17 +67,6 @@ button,input,select,textarea{font:inherit}
 .map-toolbar>div:first-child{display:grid;grid-template-columns:8px auto;column-gap:8px;align-items:center}
 .map-toolbar strong{font-size:9px;letter-spacing:1px}.map-toolbar small{grid-column:2;color:#8a938b;font-size:8px;letter-spacing:1px;margin-top:3px}
 .map-live-dot{width:7px;height:7px;background:#8caa79;border-radius:50%;box-shadow:0 0 0 4px #8caa7925}
-.map-mode-controls{display:flex;gap:5px}
-.map-mode{border:1px solid var(--line);background:#fffdf9;padding:8px 12px;font-size:9px;color:#637168;cursor:pointer}
-.map-mode.active{background:var(--green);color:white;border-color:var(--green)}
-#map{height:470px;width:100%;border-radius:2px;overflow:hidden}
-.map-legend{display:flex;justify-content:space-between;padding:12px 8px 3px;color:#879188;font-size:9px}
-.legend-pin{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px}
-.heritage-marker-wrap{display:flex;flex-direction:column;align-items:center;width:max-content;cursor:pointer}
-.heritage-marker-label{background:#fffdf8;color:#20352f;border:1px solid #c79b52;border-radius:3px;padding:5px 8px;margin-bottom:6px;font-size:10px;font-weight:700;text-align:center;max-width:180px;box-shadow:0 2px 8px #0002}
-.heritage-marker{width:29px;height:29px;background:#234d40;border:3px solid white;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);box-shadow:0 3px 12px #0004;display:flex;align-items:center;justify-content:center}
-.heritage-marker span{width:7px;height:7px;background:#e9c27c;border-radius:50%}
-.heritage-popup{min-width:180px;font-family:Arial,sans-serif;color:#20352f}.heritage-popup strong{font-size:14px}.heritage-popup p{font-size:11px;color:#68746c;margin:7px 0;line-height:1.55}.heritage-popup .heritage-overview{color:#35483e;font-size:12px}.popup-btn{border:0;background:#234d40;color:white;border-radius:4px;padding:8px 10px;margin-top:7px;cursor:pointer;font-size:11px}.maplibregl-popup-content{border-radius:5px;padding:13px}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feature-card{background:#fffdf9;border:1px solid var(--line)}
 .feature-art{height:175px;position:relative;overflow:hidden;background:#dfe5db}
@@ -369,28 +358,16 @@ body{font-size:16px}
         height: 260px;
     }
 }
-/* Phóng to video tư liệu */
-.media-video-item {
-    width: 100%;
-    margin: 24px 0;
-}
 
-.media-video-item iframe {
-    display: block;
-    width: 100%;
-    height: 520px;
-    border: none;
-    border-radius: 12px;
+/* Google My Maps embed */
+.google-mymaps-frame{
+  display:block;
+  width:100%;
+  height:620px;
+  border:0;
+  border-radius:2px;
+  background:#eee8df;
 }
-
-.media-video-item p {
-    margin-top: 10px;
-    font-size: 16px;
-    text-align: center;
-}
-
-@media (max-width: 768px) {
-    .media-video-item iframe {
-        height: 260px;
-    }
+@media(max-width:700px){
+  .google-mymaps-frame{height:470px}
 }

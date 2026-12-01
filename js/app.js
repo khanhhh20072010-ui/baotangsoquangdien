@@ -1,4 +1,4 @@
-let activeFilter='all', map=null, markers={};
+let activeFilter='all';
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -7,17 +7,6 @@ function visibleSites(){
   return (window.sites||[]).filter(s=>(activeFilter==='all'||s.type===activeFilter)&&(`${s.name} ${s.address} ${s.category}`).toLocaleLowerCase('vi').includes(q));
 }
 
-function updateMarkers(){
-  if(!map)return;
-  const ids=visibleSites().map(s=>s.id);
-  Object.entries(markers).forEach(([id,m])=>m.getElement().style.display=ids.includes(id)?'flex':'none');
-}
-
-function navigateToSiteFromMap(id){
-  document.querySelectorAll('.page-panel').forEach(p=>p.classList.toggle('is-active',p.dataset.page==='sites'));
-  const s=(window.sites||[]).find(x=>x.id===id);
-  if(s)showSite(s);
-}
 
 function showSite(s){
   const home=$('cards')?.closest('section'), detail=$('detail');
@@ -253,7 +242,6 @@ function renderCards(){
     };
   });
 
-  updateMarkers();
 }
 
 if($('search'))$('search').addEventListener('input',renderCards);
@@ -271,119 +259,6 @@ if($('back'))$('back').onclick=()=>{
   if(section)section.style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 };
-const streetStyle='https://tiles.openfreemap.org/styles/liberty';
-
-const satelliteStyle={
-  version:8,
-  sources:{
-    imagery:{
-      type:'raster',
-      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-      tileSize:256,
-      attribution:'Tiles © Esri'
-    },
-    transportation:{
-      type:'raster',
-      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
-      tileSize:256,
-      attribution:'Esri World Transportation'
-    },
-    places:{
-      type:'raster',
-      tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
-      tileSize:256,
-      attribution:'Esri Boundaries and Places'
-    }
-  },
-  layers:[
-    {id:'satellite-imagery',type:'raster',source:'imagery'},
-    {id:'satellite-transportation',type:'raster',source:'transportation'},
-    {id:'satellite-place-labels',type:'raster',source:'places'}
-  ]
-};
-
-if($('map')&&window.maplibregl){
-  map=new maplibregl.Map({
-    container:'map',
-    style:streetStyle,
-    center:[107.50,16.56],
-    zoom:11,
-    attributionControl:true
-  });
-
-  map.addControl(new maplibregl.NavigationControl(),'top-right');
-
-  map.on('load',()=>{
-    (window.sites||[]).forEach(s=>{
-      // Chỉ ghim những di tích có tọa độ đã được cung cấp trong dữ liệu hiện tại.
-      if(!Number.isFinite(s.lat)||!Number.isFinite(s.lng))return;
-
-      const el=document.createElement('div');
-      el.className='heritage-marker-wrap';
-
-      const label=document.createElement('div');
-      label.className='heritage-marker-label';
-      label.textContent=s.short||s.name;
-
-      const pin=document.createElement('div');
-      pin.className='heritage-marker';
-      pin.innerHTML='<span></span>';
-
-      el.append(label,pin);
-
-      const popupContent=document.createElement('div');
-      popupContent.className='heritage-popup';
-
-      const title=document.createElement('strong');
-      title.textContent=s.name;
-
-      const category=document.createElement('p');
-      category.textContent=s.category;
-
-      const overview=document.createElement('p');
-      overview.className='heritage-overview';
-      overview.textContent=s.value;
-
-      const link=document.createElement('a');
-      link.className='popup-btn';
-      link.textContent='Xem hồ sơ di tích →';
-      link.href='#sites';
-
-      link.addEventListener('click',e=>{
-        e.preventDefault();
-        navigateToSiteFromMap(s.id);
-      });
-
-      popupContent.append(title,category,overview,link);
-
-      const popup=new maplibregl.Popup({
-        offset:12,
-        closeButton:true,
-        maxWidth:'340px'
-      }).setDOMContent(popupContent);
-
-      markers[s.id]=new maplibregl.Marker({
-        element:el,
-        anchor:'bottom'
-      }).setLngLat([s.lng,s.lat]).setPopup(popup).addTo(map);
-    });
-
-    updateMarkers();
-  });
-
-  document.querySelectorAll('.map-mode').forEach(b=>b.addEventListener('click',()=>{
-    map.setStyle(b.dataset.mapMode==='satellite'?satelliteStyle:streetStyle);
-
-    document.querySelectorAll('.map-mode').forEach(x=>{
-      x.classList.toggle('active',x===b);
-      x.setAttribute('aria-pressed',x===b?'true':'false');
-    });
-  }));
-
-}else if($('map')){
-  $('map').innerHTML='<p class="map-error">Không tải được thư viện bản đồ. Hãy kiểm tra kết nối Internet.</p>';
-}
-
 if($('menuToggle')){
   $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('sidebar-open'));
 }
@@ -436,15 +311,6 @@ renderCards();
 
     window.scrollTo(0,0);
 
-    if(key==="map"&&map){
-      requestAnimationFrame(()=>{
-        map.resize();
-        setTimeout(()=>{
-          map.resize();
-          updateMarkers();
-        },250);
-      });
-    }
   }
 
   document.addEventListener("click",e=>{
