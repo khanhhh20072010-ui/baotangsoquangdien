@@ -440,3 +440,47 @@ if (document.body.dataset.detailPage) {
   }
 }
 
+/* CHỨC NĂNG PHÓNG TO ẢNH */
+document.addEventListener('click', function(e) {
+    const image = e.target.closest('.media-item img');
+
+    if (image) {
+        let lightbox = document.querySelector('.image-lightbox');
+
+        if (!lightbox) {
+            lightbox = document.createElement('div');
+            lightbox.className = 'image-lightbox';
+            lightbox.innerHTML = `
+                <button type="button" aria-label="Đóng">&times;</button>
+                <img src="" alt="">
+            `;
+            document.body.appendChild(lightbox);
+        }
+
+        const preview = lightbox.querySelector('img');
+        preview.src = image.src;
+        preview.alt = image.alt || 'Ảnh tư liệu';
+
+        lightbox.classList.add('active');
+        return;
+    }
+
+    const lightbox = document.querySelector('.image-lightbox');
+
+    if (lightbox && (
+        e.target === lightbox ||
+        e.target.closest('.image-lightbox button')
+    )) {
+        lightbox.classList.remove('active');
+    }
+});
+
+/* Đóng bằng phím ESC */
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        document.querySelector('.image-lightbox')
+            ?.classList.remove('active');
+    }
+});
+
+
