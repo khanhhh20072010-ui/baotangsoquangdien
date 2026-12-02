@@ -1,40 +1,76 @@
-let activeFilter='all';
-const $=id=>document.getElementById(id);
-const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
-function visibleSites(){
-  const input=$('search'), q=input?input.value.trim().toLocaleLowerCase('vi'):'';
-  return (window.sites||[]).filter(s=>(activeFilter==='all'||s.type===activeFilter)&&(`${s.name} ${s.address} ${s.category}`).toLocaleLowerCase('vi').includes(q));
+let activeFilter = 'all';
+
+const $ = id => document.getElementById(id);
+
+const escapeHTML = value =>
+  String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+
+function visibleSites() {
+  const input = $('search');
+  const q = input ? input.value.trim().toLocaleLowerCase('vi') : '';
+
+  return (window.sites || []).filter(s =>
+    (activeFilter === 'all' || s.type === activeFilter) &&
+    (`${s.name} ${s.address} ${s.category}`)
+      .toLocaleLowerCase('vi').includes(q)
+  );
 }
 
+function showSite(s) {
+  const home = $('cards')?.closest('section');
+  const detail = $('detail');
 
-function showSite(s){
-  const home=$('cards')?.closest('section'), detail=$('detail');
-  if(!detail||!s)return;
-  if(home)home.style.display='none';
-  detail.style.display='block';
+  if (!detail || !s) return;
 
-  const coords=Number.isFinite(s.lat)&&Number.isFinite(s.lng)
-    ? `<div class="coords">Tọa độ: ${s.lat.toFixed(6)}° N, ${s.lng.toFixed(6)}° E</div><a class="detail-map-link" href="https://www.google.com/maps?q=${s.lat},${s.lng}" target="_blank" rel="noopener">Mở vị trí trên Google Maps ↗</a>`
-    : `<p class="source-note">Tài liệu được cung cấp chưa nêu tọa độ địa lý của địa điểm này. Vì vậy, website chưa tự đặt ghim trên bản đồ.</p>`;
+  if (home) home.style.display = 'none';
+  detail.style.display = 'block';
 
-  const source=(s.sourceText||[]).map((para,i)=>{
-    const safe=escapeHTML(para);
-    const heading=/^(SỰ KIỆN|SINH HOẠT|KHẢO TẢ|QUÁ TRÌNH|ĐẶC ĐIỂM|DI TÍCH|VÀI NÉT|NGUỒN:|ĐỊA ĐIỂM:)/i.test(para.trim()) || (para.length<100 && para===para.toLocaleUpperCase('vi'));
-    return heading?`<h3 class="source-subheading">${safe}</h3>`:`<p class="source-paragraph">${safe}</p>`;
+  const coords = Number.isFinite(s.lat) && Number.isFinite(s.lng)
+    ? `
+      <div class="coords">
+        Tọa độ: ${s.lat.toFixed(6)}° N, ${s.lng.toFixed(6)}° E
+      </div>
+      <a class="detail-map-link"
+         href="https://www.google.com/maps?q=${s.lat},${s.lng}"
+         target="_blank" rel="noopener">
+        Mở vị trí trên Google Maps ↗
+      </a>
+    `
+    : `
+      <p class="source-note">
+        Tài liệu được cung cấp chưa nêu tọa độ địa lý của địa điểm này.
+        Vì vậy, website chưa tự đặt ghim trên bản đồ.
+      </p>
+    `;
+
+  const source = (s.sourceText || []).map(para => {
+    const safe = escapeHTML(para);
+
+    const heading =
+      /^(SỰ KIỆN|SINH HOẠT|KHẢO TẢ|QUÁ TRÌNH|ĐẶC ĐIỂM|DI TÍCH|VÀI NÉT|NGUỒN:|ĐỊA ĐIỂM:)/i.test(para.trim()) ||
+      (para.length < 100 && para === para.toLocaleUpperCase('vi'));
+
+    return heading
+      ? `<h3 class="source-subheading">${safe}</h3>`
+      : `<p class="source-paragraph">${safe}</p>`;
   }).join('');
 
-  // Lấy danh sách ảnh riêng của từng di tích.
-  const imageItems=Array.isArray(s.images)?s.images:[];
-  const videoItems=Array.isArray(s.videos)?s.videos:[];
+  // Danh sách ảnh riêng của từng di tích
+  const imageItems = Array.isArray(s.images) ? s.images : [];
 
-  // Hiển thị ảnh và tự động lấy tên file làm chú thích.
-  // Hỗ trợ tên thư mục và tên ảnh có dấu tiếng Việt, khoảng trắng.
-  const imageMarkup=imageItems.map((item,i)=>{
-    const src=typeof item==='string'?item:item?.src;
-    if(!src)return '';
+  // Hiển thị ảnh và tự động lấy tên file làm chú thích
+  const imageMarkup = imageItems.map(item => {
+    const src = typeof item === 'string' ? item : item?.src;
+    if (!src) return '';
 
-    const safeSrc=src.split('/').map(part=>{
+    const safeSrc = src.split('/').map(part => {
       try {
         return encodeURIComponent(decodeURIComponent(part));
       } catch {
@@ -42,8 +78,10 @@ function showSite(s){
       }
     }).join('/');
 
-    const fileName=src.split('/').pop();
-    const title=typeof item==='object'&&item?.title?item.title:fileName;
+    const fileName = src.split('/').pop();
+    const title = typeof item === 'object' && item?.title
+      ? item.title
+      : fileName;
 
     return `
       <figure class="media-item">
@@ -56,60 +94,12 @@ function showSite(s){
     `;
   }).join('');
 
-  // Lấy video riêng của từng di tích.
-  // Hỗ trợ MP4, YouTube và Vimeo.
-  const videoMarkup=videoItems.map((item,i)=>{
-    const src=typeof item==='string'?item:item?.src;
-    const title=typeof item==='object'&&item?.title?item.title:`Video ${i+1} - ${s.name}`;
-
-    if(!src)return '';
-
-    const safeSrc=escapeHTML(src);
-
-    if (/youtube\.com|youtu\.be|vimeo\.com/i.test(src)) {
-    let embedSrc = safeSrc;
-
-    // Chuyển link YouTube thường thành link nhúng
-    const youtubeMatch = src.match(
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
-    );
-
-    if (youtubeMatch) {
-        embedSrc = `https://www.youtube.com/embed/${youtubeMatch[1]}`;
-    }
-
-    return `
-        <div class="media-video-item">
-            <iframe
-                src="${escapeHTML(embedSrc)}"
-                title="${escapeHTML(title)}"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-            <p>${escapeHTML(title)}</p>
-        </div>
-    `;
-}
-
-    return `
-      <div class="media-video-item">
-        <video controls preload="metadata">
-          <source src="${safeSrc}" type="video/mp4">
-          Trình duyệt không hỗ trợ video.
-        </video>
-        <p>${escapeHTML(title)}</p>
-      </div>
-    `;
-  }).join('');
-
-  $('detailContent').innerHTML=`
+  $('detailContent').innerHTML = `
     <div class="detail-hero">
       <span class="eyebrow">HỒ SƠ DI SẢN · ${escapeHTML(s.category)}</span>
       <h1>${escapeHTML(s.name)}</h1>
       <p>${escapeHTML(s.address)}</p>
-      ${s.year?`<span class="detail-year">${escapeHTML(s.year)}</span>`:''}
+      ${s.year ? `<span class="detail-year">${escapeHTML(s.year)}</span>` : ''}
     </div>
 
     <div class="detail-grid">
@@ -117,13 +107,13 @@ function showSite(s){
       <section class="detail-block">
         <span class="eyebrow">01 · DẤU MỐC</span>
         <h2>Lịch sử hình thành</h2>
-        <p>${escapeHTML(s.researchHistory||s.history)}</p>
+        <p>${escapeHTML(s.researchHistory || s.history)}</p>
       </section>
 
       <section class="detail-block">
         <span class="eyebrow">02 · GIÁ TRỊ</span>
         <h2>Giá trị lịch sử, văn hóa</h2>
-        <p>${escapeHTML(s.researchValue||s.value)}</p>
+        <p>${escapeHTML(s.researchValue || s.value)}</p>
       </section>
 
       <section class="detail-block wide">
@@ -134,25 +124,17 @@ function showSite(s){
       </section>
 
       <section class="detail-block wide media-section">
-        <span class="eyebrow">04 · HÌNH ẢNH VÀ VIDEO</span>
-        <h2>Hình ảnh và video tư liệu</h2>
+        <span class="eyebrow">04 · HÌNH ẢNH</span>
+        <h2>Hình ảnh tư liệu</h2>
 
         <p class="source-intro">
-          Hình ảnh và video ghi lại kiến trúc, cảnh quan, hiện trạng
+          Hình ảnh ghi lại kiến trúc, cảnh quan, hiện trạng
           và những tư liệu liên quan đến di tích.
         </p>
 
         <div class="media-gallery">
-          <h3>Hình ảnh</h3>
           <div class="image-list">
             ${imageMarkup || '<p class="media-empty">Chưa có hình ảnh cho di tích này.</p>'}
-          </div>
-        </div>
-
-        <div class="media-videos">
-          <h3>Video</h3>
-          <div class="video-list">
-            ${videoMarkup || '<p class="media-empty">Chưa có video cho di tích này.</p>'}
           </div>
         </div>
       </section>
@@ -160,11 +142,13 @@ function showSite(s){
       <section class="detail-block wide detail-placeholder">
         <span class="eyebrow">05 · TRẢI NGHIỆM SỐ</span>
         <h2>Không gian trải nghiệm di tích</h2>
+
         <div class="detail-feature-row">
           <div class="detail-placeholder-box">
             360°
             <small>KHU VỰC TRẢI NGHIỆM ẢO</small>
           </div>
+
           <div>
             <h3>Trải nghiệm không gian 360°</h3>
             <p>Khu vực giao diện dành cho hình ảnh toàn cảnh của di tích.</p>
@@ -175,6 +159,7 @@ function showSite(s){
       <section class="detail-block wide detail-placeholder">
         <span class="eyebrow">06 · THUYẾT MINH</span>
         <h2>Thuyết minh tự động bằng AI</h2>
+
         <div class="audio-placeholder">
           <span class="audio-play">▶</span>
           <div>
@@ -185,27 +170,38 @@ function showSite(s){
         </div>
       </section>
 
-    </div>`;
+    </div>
+  `;
 
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderCards(){
-  const cards=$('cards');
-  if(!cards)return;
+function renderCards() {
+  const cards = $('cards');
+  if (!cards) return;
 
-  const arr=visibleSites();
-  $('count').textContent=`${arr.length}/10 địa điểm`;
+  const arr = visibleSites();
 
-  cards.innerHTML=arr.map(s=>`
-    <article class="site-card" tabindex="0" data-id="${escapeHTML(s.id)}">
+  if ($('count')) {
+    $('count').textContent = `${arr.length}/10 địa điểm`;
+  }
+
+  cards.innerHTML = arr.map(s => `
+    <article class="site-card"
+             tabindex="0"
+             data-id="${escapeHTML(s.id)}">
+
       <div class="card-topline">
-        <span>DI TÍCH ${String(window.sites.indexOf(s)+1).padStart(2,'0')}</span>
+        <span>DI TÍCH ${String(window.sites.indexOf(s) + 1).padStart(2, '0')}</span>
         <span class="card-arrow">↗</span>
       </div>
+
       <div class="card-category">${escapeHTML(s.category)}</div>
+
       <h3>${escapeHTML(s.name)}</h3>
+
       <p>${escapeHTML(s.value)}</p>
+
       <div class="card-bottom">
         <span>Khám phá hồ sơ đầy đủ</span>
         <b>→</b>
@@ -213,139 +209,197 @@ function renderCards(){
     </article>
   `).join('');
 
-  cards.querySelectorAll('.site-card').forEach(el=>{
-    const open=()=>{ window.location.href=`di-tich/${encodeURIComponent(el.dataset.id)}.html`; };
-    el.onclick=open;
-    el.onkeydown=e=>{
-      if(e.key==='Enter'||e.key===' '){
+  cards.querySelectorAll('.site-card').forEach(el => {
+    const open = () => {
+      window.location.href =
+        `di-tich/${encodeURIComponent(el.dataset.id)}.html`;
+    };
+
+    el.onclick = open;
+
+    el.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         open();
       }
     };
   });
-
 }
 
-if($('search'))$('search').addEventListener('input',renderCards);
-
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
-  activeFilter=b.dataset.filter;
-  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
-  renderCards();
-}));
-
-if($('back') && !document.body.dataset.detailPage)$('back').onclick=()=>{
-  const detail=$('detail');
-  detail.style.display='none';
-  const section=$('cards')?.closest('section');
-  if(section)section.style.display='block';
-  window.scrollTo({top:0,behavior:'smooth'});
-};
-if($('menuToggle')){
-  $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('sidebar-open'));
+if ($('search')) {
+  $('search').addEventListener('input', renderCards);
 }
 
-document.querySelectorAll('.side-nav a').forEach(a=>{
-  a.addEventListener('click',()=>$('sidebar')?.classList.remove('sidebar-open'));
+document.querySelectorAll('.filter').forEach(b => {
+  b.addEventListener('click', () => {
+    activeFilter = b.dataset.filter;
+
+    document.querySelectorAll('.filter').forEach(x => {
+      x.classList.toggle('active', x === b);
+    });
+
+    renderCards();
+  });
 });
 
-if($('surveyForm')){
-  $('surveyForm').addEventListener('submit',e=>{
+if ($('back') && !document.body.dataset.detailPage) {
+  $('back').onclick = () => {
+    const detail = $('detail');
+    detail.style.display = 'none';
+
+    const section = $('cards')?.closest('section');
+    if (section) section.style.display = 'block';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+}
+
+if ($('menuToggle')) {
+  $('menuToggle').addEventListener('click', () =>
+    $('sidebar').classList.toggle('sidebar-open')
+  );
+}
+
+document.querySelectorAll('.side-nav a').forEach(a => {
+  a.addEventListener('click', () =>
+    $('sidebar')?.classList.remove('sidebar-open')
+  );
+});
+
+if ($('surveyForm')) {
+  $('surveyForm').addEventListener('submit', e => {
     e.preventDefault();
-    $('surveyNotice').textContent='Đây là giao diện minh họa, chưa gửi dữ liệu khảo sát.';
+    $('surveyNotice').textContent =
+      'Đây là giao diện minh họa, chưa gửi dữ liệu khảo sát.';
   });
 }
 
 renderCards();
 
-/* Điều hướng bằng URL sạch, không dùng dấu #. */
-(()=>{
+/* Điều hướng bằng URL sạch, không dùng dấu # */
+(() => {
   if (document.body.dataset.detailPage) return;
 
-  const paths={
-    home:"/",
-    sites:"/di-tich",
-    map:"/ban-do",
-    images:"/hinh-anh",
-    videos:"/videos",
-    audio:"/audio",
-    qr:"/qr",
-    games:"/games",
-    survey:"/survey",
-    research:"/research"
+  const paths = {
+    home: '/',
+    sites: '/di-tich',
+    map: '/ban-do',
+    images: '/hinh-anh',
+    videos: '/videos',
+    audio: '/audio',
+    qr: '/qr',
+    games: '/games',
+    survey: '/survey',
+    research: '/research'
   };
 
-  const titles={
-    home:"Trang chủ",
-    sites:"Danh mục di tích",
-    map:"Bản đồ số",
-    images:"Thư viện hình ảnh",
-    videos:"Video tư liệu",
-    audio:"Thuyết minh AI",
-    qr:"Mã QR",
-    games:"Trò chơi lịch sử",
-    survey:"Khảo sát trực tuyến",
-    research:"Nội dung nghiên cứu"
+  const titles = {
+    home: 'Trang chủ',
+    sites: 'Danh mục di tích',
+    map: 'Bản đồ số',
+    images: 'Thư viện hình ảnh',
+    videos: 'Video tư liệu',
+    audio: 'Thuyết minh AI',
+    qr: 'Mã QR',
+    games: 'Trò chơi lịch sử',
+    survey: 'Khảo sát trực tuyến',
+    research: 'Nội dung nghiên cứu'
   };
 
-  const keyByPath=Object.fromEntries(
-    Object.entries(paths).map(([key,path])=>[path.replace(/\/$/,"")||"/",key])
+  const keyByPath = Object.fromEntries(
+    Object.entries(paths).map(([key, path]) => [
+      path.replace(/\/$/, '') || '/',
+      key
+    ])
   );
 
-  function currentKey(){
-    const path=location.pathname.replace(/\/$/,"")||"/";
-    return keyByPath[path]||"home";
+  function currentKey() {
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    return keyByPath[path] || 'home';
   }
 
-  function navigate(key,push=true){
-    if(!Object.prototype.hasOwnProperty.call(paths,key))key="home";
-
-    document.querySelectorAll(".page-panel").forEach(panel=>
-      panel.classList.toggle("is-active",panel.dataset.page===key)
-    );
-
-    document.querySelectorAll(".side-nav a").forEach(link=>{
-      const linkPath=new URL(link.href,location.origin).pathname.replace(/\/$/,"")||"/";
-      link.classList.toggle("active",linkPath===(paths[key].replace(/\/$/,"")||"/"));
-    });
-
-    document.title=titles[key]+" | Bảo tàng lịch sử số Quảng Điền";
-    document.getElementById("sidebar")?.classList.remove("sidebar-open");
-
-    if(push && location.pathname.replace(/\/$/,"")!==paths[key].replace(/\/$/,"")){
-      history.pushState({page:key},"",paths[key]);
+  function navigate(key, push = true) {
+    if (!Object.prototype.hasOwnProperty.call(paths, key)) {
+      key = 'home';
     }
 
-    window.scrollTo(0,0);
+    document.querySelectorAll('.page-panel').forEach(panel => {
+      panel.classList.toggle('is-active', panel.dataset.page === key);
+    });
+
+    document.querySelectorAll('.side-nav a').forEach(link => {
+      const linkPath =
+        new URL(link.href, location.origin).pathname.replace(/\/$/, '') || '/';
+
+      link.classList.toggle(
+        'active',
+        linkPath === (paths[key].replace(/\/$/, '') || '/')
+      );
+    });
+
+    document.title =
+      titles[key] + ' | Bảo tàng lịch sử số Quảng Điền';
+
+    document.getElementById('sidebar')?.classList.remove('sidebar-open');
+
+    if (
+      push &&
+      location.pathname.replace(/\/$/, '') !== paths[key].replace(/\/$/, '')
+    ) {
+      history.pushState({ page: key }, '', paths[key]);
+    }
+
+    window.scrollTo(0, 0);
   }
 
-  document.addEventListener("click",event=>{
-    const link=event.target.closest("a[href]");
-    if(!link || event.defaultPrevented || event.button!==0 ||
-       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
 
-    const url=new URL(link.href,location.href);
-    if(url.origin!==location.origin) return;
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) return;
 
-    const path=url.pathname.replace(/\/$/,"")||"/";
-    const key=keyByPath[path];
-    if(!key)return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin) return;
+
+    const path = url.pathname.replace(/\/$/, '') || '/';
+    const key = keyByPath[path];
+
+    if (!key) return;
 
     event.preventDefault();
     navigate(key);
   });
 
-  window.addEventListener("popstate",()=>navigate(currentKey(),false));
-  navigate(currentKey(),false);
+  window.addEventListener('popstate', () =>
+    navigate(currentKey(), false)
+  );
+
+  navigate(currentKey(), false);
 })();
+
 /* Trang hồ sơ riêng cho từng di tích */
 if (document.body.dataset.detailPage) {
-  const site = (window.sites || []).find(s => s.id === document.body.dataset.detailPage);
+  const site = (window.sites || []).find(
+    s => s.id === document.body.dataset.detailPage
+  );
+
   if (site) {
     showSite(site);
-    document.title = site.name + " | Bảo tàng lịch sử số Quảng Điền";
+    document.title =
+      site.name + ' | Bảo tàng lịch sử số Quảng Điền';
   } else {
-    const target = document.getElementById("detailContent");
-    if (target) target.innerHTML = '<p class="media-empty">Không tìm thấy hồ sơ di tích.</p>';
+    const target = document.getElementById('detailContent');
+
+    if (target) {
+      target.innerHTML =
+        '<p class="media-empty">Không tìm thấy hồ sơ di tích.</p>';
+    }
   }
 }
