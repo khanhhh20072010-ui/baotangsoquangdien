@@ -485,4 +485,59 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+const qrSites = [
+    {
+        name: 'Khu lưu niệm Đại tướng Nguyễn Chí Thanh',
+        image: 'images/qr/Khu lưu niệm Đại Tướng Nguyễn Chí Thanh.png'
+    },
+    {
+        name: 'Đình Thủ Lễ',
+        image: 'images/qr/Đình Thủ Lễ.png'
+    },
+    {
+        name: 'Mộ và miếu Đặng Hữu Phổ',
+        image: 'images/qr/Mộ và miếu Đặng Hữu Phổ.png'
+    },
+    {
+        name: 'Chùa Thiện Khánh',
+        image: 'images/qr/chùa Thiện Khánh.png'
+    },
+    {
+        name: 'Miếu thờ Nguyễn Hữu Dật',
+        image: 'images/qr/Miếu thờ Nguyễn Hữu Dật.png'
+    },
+    {
+        name: 'Chùa Thủ Lễ',
+        image: 'images/qr/Chùa Thủ Lễ.png'
+    },
+    {
+        name: 'Đình Thủy Lập',
+        image: 'images/qr/Đình Thủy Lập.png'
+    },
+    {
+        name: 'Di tích Hội nghị Nam Dương',
+        image: 'images/qr/Di tích Hội nghị Nam Dương.png'
+    },
+    {
+        name: 'Đình Thạch Bình',
+        image: 'images/qr/Đình Thạch Bình.png'
+    },
+    {
+        name: 'Lăng mộ và nhà thờ Trần Đình Bá',
+        image: 'images/qr/Lăng mộ và nhà thờ Trần Đình Bá.png'
+    }
+];
+
+const qrMarkup = qrSites.map(site => `
+    <article class="qr-item">
+        <img src="${site.image}"
+             alt="Mã QR ${site.name}"
+             loading="lazy">
+        <h3>${site.name}</h3>
+        <a href="${site.image}" download>
+            Tải mã QR
+        </a>
+    </article>
+`).join('');
+
 
