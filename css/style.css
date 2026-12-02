@@ -482,3 +482,29 @@ body,body *{color:#000000 !important}
 .page-panel.is-active {
     display: block !important;
 }
+/* TĂNG KÍCH THƯỚC VIDEO */
+.youtube-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.youtube-frame iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* TĂNG KÍCH THƯỚC BẢN ĐỒ */
+.map-container iframe,
+.map-panel iframe {
+    width: 100% !important;
+    height: 650px !important;
+    border: none;
+}
+
+/* TĂNG CHIỀU RỘNG KHU VỰC CHỨA */
+.video-gallery,
+.map-panel {
+    width: 100%;
+    max-width: 100%;
+}
