@@ -710,42 +710,58 @@ body * {
 }
 
 /* GIAO DIỆN MỤC QR */
+/* KHU VỰC QR */
 .qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
-    padding: 30px 20px;
-    text-align: center;
+    max-width: none;
+    padding: 35px 20px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .qr-section .section-heading {
+    width: 100%;
     text-align: center;
-    margin-bottom: 30px;
+    margin: 0 auto 30px;
 }
 
+/* LƯỚI QR */
 .qr-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    max-width: 1000px;
+    gap: 35px;
+    width: 100%;
+    max-width: 1100px;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
+/* TỪNG KHUNG QR */
 .qr-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    min-width: 0;
     padding: 25px;
+    margin: 0;
+    box-sizing: border-box;
     text-align: center;
     background: #fffdf8;
     border: 1px solid #ead7b8;
     border-radius: 14px;
 }
 
+/* ẢNH QR */
 .qr-item img {
     display: block;
-    width: 100%;
-    max-width: 350px;
-    height: 350px;
+    width: 420px;
+    max-width: 100%;
+    height: 420px;
     object-fit: contain;
     object-position: center;
     margin: 0 auto 20px;
@@ -753,9 +769,10 @@ body * {
 }
 
 .qr-item h3 {
+    width: 100%;
     text-align: center;
     font-size: 17px;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .qr-item a {
@@ -770,10 +787,11 @@ body * {
 @media (max-width: 600px) {
     .qr-list {
         grid-template-columns: 1fr;
+        max-width: 100%;
     }
 
     .qr-item img {
-        max-width: 300px;
-        height: 300px;
+        width: 350px;
+        height: 350px;
     }
 }
