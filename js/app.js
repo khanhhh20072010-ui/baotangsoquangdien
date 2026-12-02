@@ -136,12 +136,19 @@ function showSite(s) {
           <div class="image-list">
             ${imageMarkup || '<p class="media-empty">Chưa có hình ảnh cho di tích này.</p>'}
           </div>
+        </div>      </section>
+
+      <section class="detail-block wide media-section">
+        <span class="eyebrow">05 · VIDEO TƯ LIỆU</span>
+        <h2>Video về di tích</h2>
+
+        <div class="detail-video-list">
+          ${videoMarkup || '<p class="media-empty">Chưa có video cho di tích này.</p>'}
         </div>
       </section>
-      
 
       <section class="detail-block wide detail-placeholder">
-        <span class="eyebrow">05 · TRẢI NGHIỆM SỐ</span>
+        <span class="eyebrow">06 · TRẢI NGHIỆM SỐ</span>
         <h2>Không gian trải nghiệm di tích</h2>
 
         <div class="detail-feature-row">
