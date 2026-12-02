@@ -41,24 +41,6 @@ function showSite(s){
         return encodeURIComponent(part);
       }
     }).join('/');
-    const videoMarkup = videoItems.map((item, i) => {
-    const src = typeof item === 'string' ? item : item?.src;
-    const title = typeof item === 'object' && item?.title
-        ? item.title
-        : src.split('/').pop().replace(/\.[^/.]+$/, '');
-
-    if (!src) return '';
-
-    return `
-        <figure class="media-item">
-            <video controls preload="metadata">
-                <source src="${escapeHTML(src)}" type="video/mp4">
-                Trình duyệt không hỗ trợ video.
-            </video>
-            <figcaption>${escapeHTML(title)}</figcaption>
-        </figure>
-    `;
-}).join('');
 
     const fileName=src.split('/').pop();
     const title=typeof item==='object'&&item?.title?item.title:fileName;
@@ -276,8 +258,23 @@ if($('surveyForm')){
 
 renderCards();
 
-/* SPA menu: giữ nguyên các trang và chức năng điều hướng hiện có. */
+/* Điều hướng bằng URL sạch, không dùng dấu #. */
 (()=>{
+  if (document.body.dataset.detailPage) return;
+
+  const paths={
+    home:"/",
+    sites:"/di-tich",
+    map:"/ban-do",
+    images:"/hinh-anh",
+    videos:"/videos",
+    audio:"/audio",
+    qr:"/qr",
+    games:"/games",
+    survey:"/survey",
+    research:"/research"
+  };
+
   const titles={
     home:"Trang chủ",
     sites:"Danh mục di tích",
@@ -291,45 +288,56 @@ renderCards();
     research:"Nội dung nghiên cứu"
   };
 
+  const keyByPath=Object.fromEntries(
+    Object.entries(paths).map(([key,path])=>[path.replace(/\/$/,"")||"/",key])
+  );
+
+  function currentKey(){
+    const path=location.pathname.replace(/\/$/,"")||"/";
+    return keyByPath[path]||"home";
+  }
+
   function navigate(key,push=true){
-    if(!titles[key])key="home";
+    if(!Object.prototype.hasOwnProperty.call(paths,key))key="home";
 
-    document.querySelectorAll(".page-panel").forEach(p=>
-      p.classList.toggle("is-active",p.dataset.page===key)
+    document.querySelectorAll(".page-panel").forEach(panel=>
+      panel.classList.toggle("is-active",panel.dataset.page===key)
     );
 
-    document.querySelectorAll(".side-nav a").forEach(a=>
-      a.classList.toggle("active",a.getAttribute("href")==="#"+key)
-    );
+    document.querySelectorAll(".side-nav a").forEach(link=>{
+      const linkPath=new URL(link.href,location.origin).pathname.replace(/\/$/,"")||"/";
+      link.classList.toggle("active",linkPath===(paths[key].replace(/\/$/,"")||"/"));
+    });
 
     document.title=titles[key]+" | Bảo tàng lịch sử số Quảng Điền";
     document.getElementById("sidebar")?.classList.remove("sidebar-open");
 
-    if(push&&location.hash!=="#"+key){
-      history.pushState({page:key},"","#"+key);
+    if(push && location.pathname.replace(/\/$/,"")!==paths[key].replace(/\/$/,"")){
+      history.pushState({page:key},"",paths[key]);
     }
 
     window.scrollTo(0,0);
-
   }
 
-  document.addEventListener("click",e=>{
-    const a=e.target.closest('a[href^="#"]');
-    if(!a)return;
+  document.addEventListener("click",event=>{
+    const link=event.target.closest("a[href]");
+    if(!link || event.defaultPrevented || event.button!==0 ||
+       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    const key=a.getAttribute("href").slice(1);
-    if(!Object.prototype.hasOwnProperty.call(titles,key))return;
+    const url=new URL(link.href,location.href);
+    if(url.origin!==location.origin) return;
 
-    e.preventDefault();
+    const path=url.pathname.replace(/\/$/,"")||"/";
+    const key=keyByPath[path];
+    if(!key)return;
+
+    event.preventDefault();
     navigate(key);
   });
 
-  window.addEventListener("popstate",()=>navigate(location.hash.slice(1),false));
-  window.addEventListener("hashchange",()=>navigate(location.hash.slice(1),false));
-
-  navigate(location.hash.slice(1)||"home",false);
+  window.addEventListener("popstate",()=>navigate(currentKey(),false));
+  navigate(currentKey(),false);
 })();
-
 /* Trang hồ sơ riêng cho từng di tích */
 if (document.body.dataset.detailPage) {
   const site = (window.sites || []).find(s => s.id === document.body.dataset.detailPage);
