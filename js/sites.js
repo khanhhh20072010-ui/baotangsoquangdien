@@ -108,8 +108,17 @@ Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm l�
 ],
         category: 'Di tích lịch sử văn hóa',
         address: 'Làng Bác Vọng Tây, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
-        history: '',
-        value: ''
+        history: 'Cho đến bây giờ vẫn chưa ai khẳng định được chính xác thời gian mà chùa xuất hiện. Tuy nhiên, nhiều người phỏng đoán rằng nó ra đời vào thời chúa Nguyễn Phúc Chu - một vị chúa rất sùng bái đạo Phật - khi nhà chúa chuyển thủ phủ về Bác Vọng. Sự kiện này xảy ra vào năm 1712, nghĩa là đến nay, Chùa Thiện Khánh đã tồn tại trên dưới 300 năm. Chùa xây hướng nam, quay mặt ra dòng sông Bồ. Quá trình thám sát khảo cổ học cho thấy, chùa tọa lạc ngay phía trước phủ chính Bác Vọng. Ngoài thờ Phật, chùa còn thờ Quan Thánh, đồng thời là nơi bảo quản địa bộ, sắc phong, chúc văn... của làng. Nhiều hiện vật có giá trị hiện vẫn còn được nhà chùa lưu giữ như quả chuông đồng do thượng thư Đặng Văn Hòa cúng dường dưới thời Tự Đức, hoành phi, bia đá, các pho tượng phật, tượng hộ pháp…
+
+Chùa đã từng được trùng tu một số đợt dưới thời Tự Đức, vào năm 1963 và được sửa chữa, tôn tạo thêm vào các năm sau này. Giới nghiên cứu nhận định, Chùa Thiện Khánh không chỉ có giá trị trong việc tìm hiểu về lịch sử Phật giáo ở Đàng Trong, về các vị chúa Nguyễn... mà cùng với hệ thống các di tích lịch sử văn hóa như thành cổ Hóa Châu, khu di tích lưu niệm Đại tướng Nguyễn Chí Thanh, phá Tam Giang, phủ Phước Yên và các làng nghề… Đó còn là cơ sở để thiết kế nên các tour tham quan du lịch hấp dẫn ở Quảng Điền.
+
+Tháng 3/2011, Chùa Thiện Khánh được UBND tỉnh công nhận là Di tích Lịch sử Văn hoá cấp Tỉnh theo Quyết định số 608/QĐ-UBND./.',
+        value: 'Chùa Thiện Khánh là trung tâm sinh hoạt Phật giáo và văn hóa truyền thống của người dân làng Bác Vọng Tây. Ngôi chùa gắn bó với phong tục “Đông đình, Tây tự”, thể hiện mối quan hệ giữa đình làng và chùa trong đời sống cộng đồng.
+
+Đặc biệt, chùa còn lưu giữ hòm bộ của làng gồm địa bạ, sắc phong, chúc văn và những văn bản quan trọng. Các nghi lễ như nghinh hòm bộ, lễ Kỳ yên, Phật đản và Vu lan góp phần duy trì phong tục, tín ngưỡng và truyền thống tri ân tiền nhân.
+    Chùa Thiện Khánh gắn liền với vùng đất Bác Vọng, nơi từng giữ vai trò quan trọng trong lịch sử các chúa Nguyễn. Đây cũng là địa điểm có đóng góp trong phong trào đấu tranh cách mạng của quân và dân địa phương.
+
+Trong thời kỳ kháng chiến, chùa từng được sử dụng làm nơi hội họp bí mật, che chở cán bộ và cất giữ tài liệu phục vụ cách mạng. Những dấu tích kiến trúc, bia đá và tư liệu còn lưu giữ góp phần phản ánh lịch sử phát triển của địa phương.'
     },
     {
         id: 'nguyen-huu-dat',
@@ -123,7 +132,7 @@ Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm l�
 ],
         category: 'Di tích lịch sử văn hóa',
         address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
-        history: '',
+        history: 'Tọa lạc bên bờ sông Bồ tại làng Phước Yên, xã Quảng Điền, thành phố Huế, Miếu thờ Nguyễn Hữu Dật là di tích lịch sử văn hóa mang nhiều dấu ấn đặc biệt của vùng đất cố đô. Tiền thân của ngôi miếu được Chúa Nguyễn Phúc Lan cho xây dựng vào năm 1644 ngay tại khu vực trung tâm Phủ Phước Yên – nơi từng đóng vai trò là thủ phủ của xứ Đàng Trong giai đoạn 1626–1636 – nhằm thờ phụng thân phụ là Chúa Sãi Nguyễn Phúc Nguyên. Về sau, khi bài vị Chúa Nguyễn Phúc Nguyên được rước về thờ tại Kim Long, người dân và triều đình đã lập bài vị thờ danh tướng Nguyễn Hữu Dật (1603–1681) ngay tại ngôi miếu này để tri ân công lao phò tá ba đời chúa Nguyễn mở mang và giữ yên bờ cõi, đồng thời lưu giữ hồn thiêng của một vùng đất lịch sử. Trải qua nhiều biến cố thăng trầm và được nhân dân địa phương chung tay trùng tu tôn tạo vào năm 2000, ngôi miếu vẫn giữ được vẻ uy nghiêm, cổ kính dưới tán cây xanh mát và chính thức được công nhận là Di tích lịch sử văn hóa cấp tỉnh vào năm 2011.',
         value: ''
     },
     {
