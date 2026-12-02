@@ -26,8 +26,9 @@ function visibleSites() {
 function showSite(s) {
   const home = $('cards')?.closest('section');
   const detail = $('detail');
+  const detailContent = $('detailContent');
 
-  if (!detail || !s) return;
+  if (!detail || !detailContent || !s) return;
 
   if (home) home.style.display = 'none';
   detail.style.display = 'block';
@@ -50,6 +51,7 @@ function showSite(s) {
       </p>
     `;
 
+  // Nội dung tư liệu nghiên cứu
   const source = (s.sourceText || []).map(para => {
     const safe = escapeHTML(para);
 
@@ -65,7 +67,6 @@ function showSite(s) {
   // Danh sách ảnh riêng của từng di tích
   const imageItems = Array.isArray(s.images) ? s.images : [];
 
-  // Hiển thị ảnh và tự động lấy tên file làm chú thích
   const imageMarkup = imageItems.map(item => {
     const src = typeof item === 'string' ? item : item?.src;
     if (!src) return '';
@@ -94,7 +95,30 @@ function showSite(s) {
     `;
   }).join('');
 
-  $('detailContent').innerHTML = `
+  // Danh sách video riêng của từng di tích
+  const videoItems = Array.isArray(s.videos) ? s.videos : [];
+
+  const videoMarkup = videoItems.map(video => {
+    if (!video || !video.src) return '';
+
+    return `
+      <article class="detail-video">
+        <h3>${escapeHTML(video.title || 'Video tư liệu')}</h3>
+        <div class="detail-video-frame">
+          <iframe
+            src="${escapeHTML(video.src)}"
+            title="${escapeHTML(video.title || 'Video tư liệu')}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  detailContent.innerHTML = `
     <div class="detail-hero">
       <span class="eyebrow">HỒ SƠ DI SẢN · ${escapeHTML(s.category)}</span>
       <h1>${escapeHTML(s.name)}</h1>
@@ -136,7 +160,8 @@ function showSite(s) {
           <div class="image-list">
             ${imageMarkup || '<p class="media-empty">Chưa có hình ảnh cho di tích này.</p>'}
           </div>
-        </div>      </section>
+        </div>
+      </section>
 
       <section class="detail-block wide media-section">
         <span class="eyebrow">05 · VIDEO TƯ LIỆU</span>
@@ -165,7 +190,7 @@ function showSite(s) {
       </section>
 
       <section class="detail-block wide detail-placeholder">
-        <span class="eyebrow">06 · THUYẾT MINH</span>
+        <span class="eyebrow">07 · THUYẾT MINH</span>
         <h2>Thuyết minh tự động bằng AI</h2>
 
         <div class="audio-placeholder">
@@ -253,7 +278,7 @@ document.querySelectorAll('.filter').forEach(b => {
 if ($('back') && !document.body.dataset.detailPage) {
   $('back').onclick = () => {
     const detail = $('detail');
-    detail.style.display = 'none';
+    if (detail) detail.style.display = 'none';
 
     const section = $('cards')?.closest('section');
     if (section) section.style.display = 'block';
@@ -264,7 +289,7 @@ if ($('back') && !document.body.dataset.detailPage) {
 
 if ($('menuToggle')) {
   $('menuToggle').addEventListener('click', () =>
-    $('sidebar').classList.toggle('sidebar-open')
+    $('sidebar')?.classList.toggle('sidebar-open')
   );
 }
 
@@ -277,8 +302,11 @@ document.querySelectorAll('.side-nav a').forEach(a => {
 if ($('surveyForm')) {
   $('surveyForm').addEventListener('submit', e => {
     e.preventDefault();
-    $('surveyNotice').textContent =
-      'Đây là giao diện minh họa, chưa gửi dữ liệu khảo sát.';
+
+    if ($('surveyNotice')) {
+      $('surveyNotice').textContent =
+        'Đây là giao diện minh họa, chưa gửi dữ liệu khảo sát.';
+    }
   });
 }
 
@@ -411,3 +439,4 @@ if (document.body.dataset.detailPage) {
     }
   }
 }
+
