@@ -474,3 +474,11 @@ body,body *{color:#000000 !important}
 }
 .site-card:hover,.feature-card:hover,.game-card:hover,
 .library-tile:hover{border-color:rgba(255,255,255,.95)}
+/* Chỉ hiển thị trang đang được chọn */
+.page-panel {
+    display: none !important;
+}
+
+.page-panel.is-active {
+    display: block !important;
+}
