@@ -138,6 +138,14 @@ function showSite(s) {
           </div>
         </div>
       </section>
+      <section class="detail-block wide media-section">
+  <span class="eyebrow">05 · VIDEO TƯ LIỆU</span>
+  <h2>Video về di tích</h2>
+
+  <div class="detail-video-list">
+    ${videoMarkup || '<p class="media-empty">Chưa có video cho di tích này.</p>'}
+  </div>
+</section>
 
       <section class="detail-block wide detail-placeholder">
         <span class="eyebrow">05 · TRẢI NGHIỆM SỐ</span>
