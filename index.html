@@ -4,6 +4,23 @@
 <html lang="vi">
 <head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#4b2226" name="theme-color"/><title>Trang chủ | Bảo tàng lịch sử số Quảng Điền</title><link href="css/style.css" rel="stylesheet"/>
 <style>
+/* Video YouTube: chỉ hiển thị trong trang Video tư liệu */
+.youtube-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111;
+}
+.youtube-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Thư viện ảnh và video */
 .gallery-heading { margin: 34px 0 18px; }
 .gallery-heading h3 { margin: 8px 0; color: #4b2226; font-size: 23px; }
@@ -278,64 +295,7 @@
 </section>
 </div>
 <div class="page-panel" data-page="videos">
-    <section class="section-block library-section">
-
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">TƯ LIỆU HÌNH ẢNH ĐỘNG</span>
-                <h2>Video tư liệu</h2>
-            </div>
-            <p>Phim tư liệu, phóng sự và video về các di tích Quảng Điền.</p>
-        </div>
-
-        <div class="video-gallery">
-            <article class="video-card">
-                <div class="youtube-frame">
-                    <iframe
-                        src="https://www.youtube.com/embed/IYr8bAuWjr0"
-                        title="Video tư liệu Quảng Điền"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <h3>Video tư liệu Quảng Điền</h3>
-                <p>Video giới thiệu và tư liệu về vùng đất Quảng Điền.</p>
-            </article>
-        </div>
-
-    </section>
-</div>
-<section class="section-block library-section">
-    <div class="section-heading">
-        <div><span class="eyebrow">TƯ LIỆU HÌNH ẢNH ĐỘNG</span><h2>Video tư liệu</h2></div>
-        <p>Khu vực giới thiệu phim tư liệu, phóng sự và video ghi lại giá trị lịch sử – văn hóa của các di tích Quảng Điền.</p>
-    </div>
-    <div class="video-gallery">
-        <article class="video-card">
-            <video controls preload="metadata">
-                <source src="videos/video1.mp4" type="video/mp4">
-                Trình duyệt của bạn không hỗ trợ phát video.
-            </video>
-            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 01</span><h3>Video giới thiệu di tích</h3><p>Giới thiệu tổng quan về các di tích Quảng Điền.</p></div>
-        </article>
-        <article class="video-card">
-            <video controls preload="metadata">
-                <source src="videos/video2.mp4" type="video/mp4">
-                Trình duyệt của bạn không hỗ trợ phát video.
-            </video>
-            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 02</span><h3>Phóng sự lịch sử</h3><p>Những câu chuyện và dấu ấn lịch sử địa phương.</p></div>
-        </article>
-        <article class="video-card">
-            <video controls preload="metadata">
-                <source src="videos/video3.mp4" type="video/mp4">
-                Trình duyệt của bạn không hỗ trợ phát video.
-            </video>
-            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 03</span><h3>Hình ảnh di tích</h3><p>Tư liệu hình ảnh về các công trình di tích.</p></div>
-        </article>
-    </div>
-</section>
-</div>
-<div class="page-panel" data-page="audio"><section class="experience-section section-block" id="experience">
+    <div class="page-panel" data-page="audio"><section class="experience-section section-block" id="experience">
 <div class="section-heading">
 <div><span class="eyebrow">KHÔNG GIAN TRẢI NGHIỆM</span><h2>Thuyết minh AI</h2></div>
 <p>Mở rộng hành trình tìm hiểu bằng những hình thức trải nghiệm trực quan và tương tác.</p>
