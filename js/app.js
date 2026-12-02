@@ -539,5 +539,26 @@ const qrMarkup = qrSites.map(site => `
         </a>
     </article>
 `).join('');
+(() => {
+    const qrPage = document.querySelector(
+        '.page-panel[data-page="qr"]'
+    );
 
+    if (!qrPage) return;
+
+    const qrSection = document.createElement('section');
+    qrSection.className = 'qr-section';
+
+    qrSection.innerHTML = `
+        <div class="section-heading">
+            <span class="eyebrow">MÃ QR DI TÍCH</span>
+            <h2>Quét mã để khám phá di sản</h2>
+            <div class="qr-list">
+                ${qrMarkup}
+            </div>
+        </div>
+    `;
+
+    qrPage.appendChild(qrSection);
+})();
 
