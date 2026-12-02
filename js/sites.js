@@ -89,67 +89,83 @@ Do nằm sát triền sông Bồ và thường chịu ảnh hưởng của bão 
 
 Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm lòng trung nghĩa, bổ sung nguồn sử liệu về phong trào chống Pháp ở địa phương. Bến đò Quai Vạc – nơi dựng miếu – cùng vùng Cồn Miếu, Cồn Căng – nơi đặt phần mộ – là những địa điểm gắn với sự kiện và cuộc đời của ông. Cụm di tích là điểm đến “về nguồn”, góp phần hun đúc lòng tự hào dân tộc, sự tri ân tiền nhân và ý chí bảo vệ quê hương, đất nước.`
     },
-    {
+        {
         id: 'thien-khanh',
         name: 'Chùa Thiện Khánh',
         short: 'Chùa Thiện Khánh',
+        lat: 16.539815,
+        lng: 107.498856,
         type: 'vanhoa',
         images: [
-'images/Chùa Thiện Khánh/Quyết định xếp hạng di tích chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Không gian chính thờ Phật  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Tiền đường chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Chính điện theo kiểu nhà rường  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Kiến trúc chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Bên trong chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Quang cảnh chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
-'images/Chùa Thiện Khánh/Chùa Thiện Khánh (Ảnh của Journeys in Hue).jpg',
-],
-        category: 'Di tích lịch sử văn hóa',
+            'images/Chùa Thiện Khánh/Quyết định xếp hạng di tích chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Không gian chính thờ Phật  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Tiền đường chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Chính điện theo kiểu nhà rường  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Kiến trúc chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Bên trong chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Quang cảnh chùa Thiện Khánh  (Ảnh của Journeys in Hue).jpg',
+            'images/Chùa Thiện Khánh/Chùa Thiện Khánh (Ảnh của Journeys in Hue).jpg',
+        ],
+        category: 'Di tích lịch sử văn hóa cấp tỉnh',
         address: 'Làng Bác Vọng Tây, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
-        history: 'Cho đến bây giờ vẫn chưa ai khẳng định được chính xác thời gian mà chùa xuất hiện. Tuy nhiên, nhiều người phỏng đoán rằng nó ra đời vào thời chúa Nguyễn Phúc Chu - một vị chúa rất sùng bái đạo Phật - khi nhà chúa chuyển thủ phủ về Bác Vọng. Sự kiện này xảy ra vào năm 1712, nghĩa là đến nay, Chùa Thiện Khánh đã tồn tại trên dưới 300 năm. Chùa xây hướng nam, quay mặt ra dòng sông Bồ. Quá trình thám sát khảo cổ học cho thấy, chùa tọa lạc ngay phía trước phủ chính Bác Vọng. Ngoài thờ Phật, chùa còn thờ Quan Thánh, đồng thời là nơi bảo quản địa bộ, sắc phong, chúc văn... của làng. Nhiều hiện vật có giá trị hiện vẫn còn được nhà chùa lưu giữ như quả chuông đồng do thượng thư Đặng Văn Hòa cúng dường dưới thời Tự Đức, hoành phi, bia đá, các pho tượng phật, tượng hộ pháp…
+        history: `Chùa Thiện Khánh (còn gọi là chùa Bác Vọng Tây) tọa lạc bên bờ Bắc sông Bồ, ngay phía trước khu vực phủ chính Bác Vọng xưa. Dù chưa có tài liệu khẳng định chính xác năm khởi dựng, nhưng theo các nguồn sử liệu và giới nghiên cứu, chùa được xây dựng vào khoảng năm 1712, khi chúa Nguyễn Phúc Chu – một vị chúa rất sùng bái đạo Phật – dời thủ phủ xứ Đàng Trong về Bác Vọng (giai đoạn 1712–1738). Trong sách “Đại Nam nhất thống chí”, chùa được ghi nhận là một trong 36 ngôi chùa tiêu biểu của phủ Thừa Thiên.
 
-Chùa đã từng được trùng tu một số đợt dưới thời Tự Đức, vào năm 1963 và được sửa chữa, tôn tạo thêm vào các năm sau này. Giới nghiên cứu nhận định, Chùa Thiện Khánh không chỉ có giá trị trong việc tìm hiểu về lịch sử Phật giáo ở Đàng Trong, về các vị chúa Nguyễn... mà cùng với hệ thống các di tích lịch sử văn hóa như thành cổ Hóa Châu, khu di tích lưu niệm Đại tướng Nguyễn Chí Thanh, phá Tam Giang, phủ Phước Yên và các làng nghề… Đó còn là cơ sở để thiết kế nên các tour tham quan du lịch hấp dẫn ở Quảng Điền.
+Chùa được xây quay mặt về hướng Nam trông ra dòng sông Bồ, mang kết cấu kiến trúc nhà rường truyền thống của xứ Huế với Tiền đường và Chính điện nối liền. Trải qua biến thiên lịch sử, chùa từng được trùng tu nhiều đợt vào thời vua Tự Đức, năm 1963 và các giai đoạn sau này nhưng vẫn giữ được nét cổ kính. Hiện nay, chùa còn lưu giữ nhiều hiện vật có giá trị nghệ thuật và lịch sử như đại hồng chung bằng đồng do Thượng thư Đặng Văn Hòa cúng dường dưới triều Tự Đức, hệ thống hoành phi, câu đối, bia đá và các pho tượng Phật, tượng Hộ pháp chạm khắc tinh xảo.
 
-Tháng 3/2011, Chùa Thiện Khánh được UBND tỉnh công nhận là Di tích Lịch sử Văn hoá cấp Tỉnh theo Quyết định số 608/QĐ-UBND./.',
-        value: 'Chùa Thiện Khánh là trung tâm sinh hoạt Phật giáo và văn hóa truyền thống của người dân làng Bác Vọng Tây. Ngôi chùa gắn bó với phong tục “Đông đình, Tây tự”, thể hiện mối quan hệ giữa đình làng và chùa trong đời sống cộng đồng.
+Ngày 17 tháng 3 năm 2011, UBND tỉnh Thừa Thiên Huế ban hành Quyết định số 608/QĐ-UBND, công nhận Chùa Thiện Khánh là Di tích lịch sử văn hóa cấp tỉnh.`,
+        value: `Chùa Thiện Khánh là trung tâm sinh hoạt Phật giáo, tín ngưỡng và văn hóa truyền thống của cư dân làng Bác Vọng Tây. Ngôi chùa gắn liền với quy hoạch làng xã cổ truyền theo quan niệm “Đông đình, Tây tự”, thể hiện sự hòa quyện giữa Phật giáo và tín ngưỡng dân gian. Đặc biệt, chùa còn là nơi bảo quản hòm bộ của làng gồm địa bạ, sắc phong, chúc văn và nhiều văn bản hành chính cổ; hằng năm diễn ra các nghi lễ trang trọng như lễ Nghinh hòm bộ, lễ Kỳ yên, Phật đản và Vu lan.
 
-Đặc biệt, chùa còn lưu giữ hòm bộ của làng gồm địa bạ, sắc phong, chúc văn và những văn bản quan trọng. Các nghi lễ như nghinh hòm bộ, lễ Kỳ yên, Phật đản và Vu lan góp phần duy trì phong tục, tín ngưỡng và truyền thống tri ân tiền nhân.
-    Chùa Thiện Khánh gắn liền với vùng đất Bác Vọng, nơi từng giữ vai trò quan trọng trong lịch sử các chúa Nguyễn. Đây cũng là địa điểm có đóng góp trong phong trào đấu tranh cách mạng của quân và dân địa phương.
-
-Trong thời kỳ kháng chiến, chùa từng được sử dụng làm nơi hội họp bí mật, che chở cán bộ và cất giữ tài liệu phục vụ cách mạng. Những dấu tích kiến trúc, bia đá và tư liệu còn lưu giữ góp phần phản ánh lịch sử phát triển của địa phương.'
+Bên cạnh giá trị khảo cổ và tôn giáo gắn với dấu tích thủ phủ Bác Vọng thời chúa Nguyễn, chùa còn là một “địa chỉ đỏ” trong hai cuộc kháng chiến chống Pháp và chống Mỹ. Nơi đây từng là điểm hội họp bí mật, nuôi giấu cán bộ cách mạng và cất giữ tài liệu, góp phần giáo dục truyền thống yêu nước, lòng tự hào quê hương cho các thế hệ hôm nay.`
     },
     {
         id: 'nguyen-huu-dat',
         name: 'Miếu thờ Nguyễn Hữu Dật',
         short: 'Miếu thờ Nguyễn Hữu Dật',
+        lat: 16.554218,
+        lng: 107.503412,
         type: 'vanhoa',
         images: [
-'images/Miếu thờ N H Dật/Bên trong miếu thờ (Ảnh của FB Di sản quanh ta).jpg',
-'images/Miếu thờ N H Dật/751335826_1751379476308314_5875315741901181922_n.jpg',
-'images/Miếu thờ N H Dật/Miếu thờ Nguyễn Hữu Dật (Trang thông tin điện tử Quảng Điền).jpg',
-],
-        category: 'Di tích lịch sử văn hóa',
-        address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
-        history: 'Tọa lạc bên bờ sông Bồ tại làng Phước Yên, xã Quảng Điền, thành phố Huế, Miếu thờ Nguyễn Hữu Dật là di tích lịch sử văn hóa mang nhiều dấu ấn đặc biệt của vùng đất cố đô. Tiền thân của ngôi miếu được Chúa Nguyễn Phúc Lan cho xây dựng vào năm 1644 ngay tại khu vực trung tâm Phủ Phước Yên – nơi từng đóng vai trò là thủ phủ của xứ Đàng Trong giai đoạn 1626–1636 – nhằm thờ phụng thân phụ là Chúa Sãi Nguyễn Phúc Nguyên. Về sau, khi bài vị Chúa Nguyễn Phúc Nguyên được rước về thờ tại Kim Long, người dân và triều đình đã lập bài vị thờ danh tướng Nguyễn Hữu Dật (1603–1681) ngay tại ngôi miếu này để tri ân công lao phò tá ba đời chúa Nguyễn mở mang và giữ yên bờ cõi, đồng thời lưu giữ hồn thiêng của một vùng đất lịch sử. Trải qua nhiều biến cố thăng trầm và được nhân dân địa phương chung tay trùng tu tôn tạo vào năm 2000, ngôi miếu vẫn giữ được vẻ uy nghiêm, cổ kính dưới tán cây xanh mát và chính thức được công nhận là Di tích lịch sử văn hóa cấp tỉnh vào năm 2011.',
-        value: ''
+            'images/Miếu thờ N H Dật/Bên trong miếu thờ (Ảnh của FB Di sản quanh ta).jpg',
+            'images/Miếu thờ N H Dật/751335826_1751379476308314_5875315741901181922_n.jpg',
+            'images/Miếu thờ N H Dật/Miếu thờ Nguyễn Hữu Dật (Trang thông tin điện tử Quảng Điền).jpg',
+        ],
+        category: 'Di tích lịch sử văn hóa cấp tỉnh',
+        address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thôn Phước Yên, xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Miếu thờ Nguyễn Hữu Dật tọa lạc tại khu vực trung tâm Phủ Phước Yên xưa, cách bờ sông Bồ khoảng 160 mét. Lịch sử ngôi miếu gắn liền với giai đoạn Phước Yên được chúa Nguyễn Phúc Nguyên chọn làm thủ phủ của xứ Đàng Trong trong 10 năm (1626–1636). Theo sử liệu triều Nguyễn, tiền thân của ngôi miếu được chúa Nguyễn Phúc Lan cho xây dựng vào năm 1644 ngay trên nền phủ cũ để thờ phụng thân phụ là chúa Nguyễn Phúc Nguyên (Chúa Sãi).
+
+Về sau, khi bài vị chúa Nguyễn Phúc Nguyên được rước về thờ tại phủ Kim Long, triều đình và nhân dân địa phương đã lập bài vị thờ danh tướng Nguyễn Hữu Dật (1603–1681) – vị khai quốc công thần có công lớn phò tá ba đời chúa Nguyễn mở mang bờ cõi và giữ yên biên thùy phía Nam. Ngôi miếu quay mặt về hướng Tây Nam, ẩn mình dưới tán cây cổ thụ, gồm các hạng mục: bình phong cuốn thư đắp chữ Thọ, khoảng sân hẹp và tòa nhà miếu chính (gồm Tiền đường và Hậu điện).
+
+Trải qua chiến tranh và thiên tai khiến công trình xuống cấp, đến năm 2000, nhân dân làng Phước Yên đã chung tay đóng góp kinh phí để trùng tu, tôn tạo lại ngôi miếu khang trang nhưng vẫn giữ được nét uy nghiêm cổ kính. Ngày 17 tháng 3 năm 2011, UBND tỉnh Thừa Thiên Huế ban hành Quyết định số 606/QĐ-UBND, công nhận Miếu thờ Nguyễn Hữu Dật là Di tích lịch sử văn hóa cấp tỉnh.`,
+        value: `Miếu thờ Nguyễn Hữu Dật không chỉ là công trình kiến trúc tín ngưỡng dân gian mà còn là chứng tích quan trọng đánh dấu vị thế của vùng đất Phước Yên – thủ phủ thứ hai của các chúa Nguyễn trên hành trình định đô về Phú Xuân. Di tích lưu giữ ký ức lịch sử về thời kỳ khai mở, xây dựng và bảo vệ xứ Đàng Trong của các bậc tiền nhân ở thế kỷ XVII.
+
+Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xuất của Chiêu Vũ hầu Nguyễn Hữu Dật (thân phụ của Lễ Thành hầu Nguyễn Hữu Cảnh), thể hiện đạo lý “Uống nước nhớ nguồn” của cộng đồng cư dân làng Phước Yên. Hằng năm, vào các dịp lễ Tết và ngày kỵ của danh tướng, dân làng đều tổ chức dâng hương tế lễ trang nghiêm, góp phần gìn giữ bản sắc văn hóa làng quê và giáo dục truyền thống lịch sử cho thế hệ trẻ.`
     },
     {
         id: 'chua-thu-le',
         name: 'Chùa Thủ Lễ',
         short: 'Chùa Thủ Lễ',
+        lat: 16.571845,
+        lng: 107.510315,
         type: 'vanhoa',
         images: [
-'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ được phối theo kiểu ba gian hai chái với phần mái lợp ngói liệt  Ảnh Journeys in Hue).jpg',
-'images/Chùa Thủ Lễ/Chùa được xây dựng theo lối cổ lầu đặc sắc (Ảnh Journeys in Hue).jpg',
-'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh tự chụp).jpg',
-],
-        category: 'Di tích kiến trúc nghệ thuật',
-        address: 'Khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
-        history: '',
-        value: ''
+            'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ được phối theo kiểu ba gian hai chái với phần mái lợp ngói liệt  Ảnh Journeys in Hue).jpg',
+            'images/Chùa Thủ Lễ/Chùa được xây dựng theo lối cổ lầu đặc sắc (Ảnh Journeys in Hue).jpg',
+            'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh tự chụp).jpg',
+        ],
+        category: 'Di tích kiến trúc nghệ thuật cấp tỉnh',
+        address: 'Khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: khu vực Thủ Lễ Nam, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
+        history: `Chùa Thủ Lễ tọa lạc tại khu vực Thủ Lễ Nam, nằm trong quần thể di tích làng cổ Thủ Lễ kề bên phá Tam Giang. Làng Thủ Lễ được hình thành vào khoảng giữa thời Lê (trước năm 1558), cùng với quá trình lập ấp và ổn định đời sống, dân làng đã chung tay dựng chùa để đáp ứng nhu cầu sinh hoạt tâm linh, tín ngưỡng. Ngôi chùa gắn liền với truyền thuyết về tượng Phật lồi, phản ánh dấu ấn giao thoa văn hóa Việt – Chăm trong tiến trình khai phá vùng đất Thuận Hóa.
+
+Trải qua nhiều thế kỷ tồn tại, chùa đã được nhân dân địa phương nhiều lần tu bổ, tôn tạo nhưng vẫn bảo lưu trọn vẹn lối kiến trúc truyền thống đặc sắc của xứ Huế. Từ ngoài vào là cổng tam quan bề thế xây theo lối cổ lầu; khuôn viên chùa thoáng đãng với nhiều cây cổ thụ rợp bóng, nổi bật là gốc thị trăm tuổi. Gian chính điện được dựng theo kiểu nhà rường ba gian hai chái bố trí theo chiều dọc – một kiểu thức kiến trúc độc đáo và hiếm thấy ở Huế. Mái chùa lợp ngói liệt, bờ nóc và bờ quyết khảm sành sứ hình “tứ linh” (Long, Lân, Quy, Phụng).
+
+Ngày 4 tháng 5 năm 2012, UBND tỉnh Thừa Thiên Huế ban hành Quyết định số 761/QĐ-UBND, công nhận Chùa Thủ Lễ là Di tích kiến trúc nghệ thuật cấp tỉnh.`,
+        value: `Chùa Thủ Lễ là công trình có giá trị cao về mặt kiến trúc và nghệ thuật điêu khắc truyền thống thời Nguyễn. Hệ thống cột, kèo, xuyên, trến bằng gỗ cùng bốn cánh cửa giữa được các nghệ nhân xưa chạm khắc theo kỹ thuật chạm bong kênh tinh xảo với các đề tài “tứ bình”, “bát bửu”, “tứ linh” và “ngũ phúc”, thể hiện bàn tay tài hoa và tư duy thẩm mỹ của người thợ thủ công vùng đất cố đô.
+
+Cùng với Đình Thủ Lễ (Di tích cấp Quốc gia), Chùa Thủ Lễ tạo nên một chỉnh thể không gian văn hóa tâm linh hoàn chỉnh của làng cổ Thủ Lễ. Đây không chỉ là nơi lễ Phật vào các dịp sóc vọng, lễ Tết, cầu cho mưa thuận gió hòa của người dân địa phương mà còn là điểm tham quan tìm hiểu lịch sử, kiến trúc cổ tiêu biểu tại Quảng Điền.`
     },
+
     {
         id: 'thuy-lap',
         name: 'Đình Thủy Lập',
