@@ -712,74 +712,68 @@ body * {
 /* GIAO DIỆN MỤC QR */
 .qr-section {
     width: 100%;
-    padding: 24px 0;
+    padding: 30px 20px;
+    text-align: center;
 }
 
 .qr-section .section-heading {
-    margin-bottom: 24px;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 .qr-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .qr-item {
-    min-width: 0;
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
     text-align: center;
     background: #fffdf8;
     border: 1px solid #ead7b8;
-    border-radius: 12px;
+    border-radius: 14px;
 }
 
 .qr-item img {
     display: block;
     width: 100%;
-    max-width: 220px;
-    height: 220px;
+    max-width: 350px;
+    height: 350px;
     object-fit: contain;
-    margin: 0 auto 16px;
+    object-position: center;
+    margin: 0 auto 20px;
     cursor: zoom-in;
 }
 
 .qr-item h3 {
-    font-size: 16px;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 15px;
 }
 
 .qr-item a {
     display: inline-block;
-    padding: 9px 18px;
+    padding: 10px 22px;
     background: #d9953d;
     color: #000 !important;
     text-decoration: none;
     border-radius: 8px;
 }
 
-.qr-item a:hover {
-    background: #c9822d;
-}
-
 @media (max-width: 600px) {
     .qr-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .qr-item {
-        padding: 12px;
+        grid-template-columns: 1fr;
     }
 
     .qr-item img {
-        height: 150px;
-    }
-
-    .qr-item h3 {
-        font-size: 13px;
+        max-width: 300px;
+        height: 300px;
     }
 }
-
-
