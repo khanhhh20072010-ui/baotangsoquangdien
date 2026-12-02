@@ -709,4 +709,77 @@ body * {
     }
 }
 
+/* GIAO DIỆN MỤC QR */
+.qr-section {
+    width: 100%;
+    padding: 24px 0;
+}
+
+.qr-section .section-heading {
+    margin-bottom: 24px;
+}
+
+.qr-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.qr-item {
+    min-width: 0;
+    padding: 20px;
+    text-align: center;
+    background: #fffdf8;
+    border: 1px solid #ead7b8;
+    border-radius: 12px;
+}
+
+.qr-item img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 220px;
+    object-fit: contain;
+    margin: 0 auto 16px;
+    cursor: zoom-in;
+}
+
+.qr-item h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.qr-item a {
+    display: inline-block;
+    padding: 9px 18px;
+    background: #d9953d;
+    color: #000 !important;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.qr-item a:hover {
+    background: #c9822d;
+}
+
+@media (max-width: 600px) {
+    .qr-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .qr-item {
+        padding: 12px;
+    }
+
+    .qr-item img {
+        height: 150px;
+    }
+
+    .qr-item h3 {
+        font-size: 13px;
+    }
+}
+
 
