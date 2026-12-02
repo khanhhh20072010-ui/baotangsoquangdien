@@ -232,7 +232,7 @@ function renderCards(){
   `).join('');
 
   cards.querySelectorAll('.site-card').forEach(el=>{
-    const open=()=>showSite(window.sites.find(s=>s.id===el.dataset.id));
+    const open=()=>{ window.location.href=`di-tich/${encodeURIComponent(el.dataset.id)}.html`; };
     el.onclick=open;
     el.onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){
@@ -252,7 +252,7 @@ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
   renderCards();
 }));
 
-if($('back'))$('back').onclick=()=>{
+if($('back') && !document.body.dataset.detailPage)$('back').onclick=()=>{
   const detail=$('detail');
   detail.style.display='none';
   const section=$('cards')?.closest('section');
@@ -329,3 +329,15 @@ renderCards();
 
   navigate(location.hash.slice(1)||"home",false);
 })();
+
+/* Trang hồ sơ riêng cho từng di tích */
+if (document.body.dataset.detailPage) {
+  const site = (window.sites || []).find(s => s.id === document.body.dataset.detailPage);
+  if (site) {
+    showSite(site);
+    document.title = site.name + " | Bảo tàng lịch sử số Quảng Điền";
+  } else {
+    const target = document.getElementById("detailContent");
+    if (target) target.innerHTML = '<p class="media-empty">Không tìm thấy hồ sơ di tích.</p>';
+  }
+}
