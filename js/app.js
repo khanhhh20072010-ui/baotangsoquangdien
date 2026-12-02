@@ -442,7 +442,9 @@ if (document.body.dataset.detailPage) {
 
 /* CHỨC NĂNG PHÓNG TO ẢNH */
 document.addEventListener('click', function(e) {
-    const image = e.target.closest('.media-item img');
+    const image = e.target.closest(
+    '.media-item img, .photo-gallery img'
+);
 
     if (image) {
         let lightbox = document.querySelector('.image-lightbox');
