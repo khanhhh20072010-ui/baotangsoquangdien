@@ -800,191 +800,100 @@ body * {
    ADVANCED ANIMATION - BAO TANG SO
 ===================================== */
 
-html {
-    scroll-behavior: smooth;
-}
+/* =================================
+   ANIMATION MƯỢT - BẢO TÀNG SỐ
+================================= */
 
-/* 1. Chuyển trang */
-@keyframes pageReveal {
-    0% {
-        opacity: 0;
-        transform: translateY(45px) scale(0.97);
-        filter: blur(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-    }
-}
-
+/* Chuyển trang */
 .page-panel.is-active {
-    animation: pageReveal 0.8s cubic-bezier(.16,1,.3,1) both;
+    animation: pageSmooth .65s cubic-bezier(.22, 1, .36, 1) both;
 }
 
-/* 2. Tiêu đề xuất hiện */
-@keyframes titleReveal {
-    0% {
-        opacity: 0;
-        transform: translateX(-70px);
-        filter: blur(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-        filter: blur(0);
-    }
-}
-
-.section-heading {
-    animation: titleReveal 0.9s ease both;
-}
-
-/* 3. Thẻ di tích nổi lên */
-@keyframes cardReveal {
+@keyframes pageSmooth {
     from {
         opacity: 0;
-        transform: translateY(70px) rotateX(12deg) scale(.88);
+        transform: translateY(22px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) rotateX(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-.site-card,
-.qr-item,
-.media-item {
-    animation: cardReveal 0.8s cubic-bezier(.16,1,.3,1) both;
-    transition:
-        transform .45s ease,
-        box-shadow .45s ease,
-        border-color .45s ease;
-}
-
-.site-card:hover,
-.qr-item:hover,
-.media-item:hover {
-    transform: translateY(-14px) scale(1.035);
-    box-shadow: 0 20px 40px rgba(90, 48, 15, .24);
-    border-color: #d9953d;
-}
-
-/* 4. Ảnh phóng to */
-.site-card img,
-.media-item img,
-.qr-item img,
-.photo-gallery img {
-    transition: transform .65s cubic-bezier(.2,.8,.2,1);
-}
-
-.site-card:hover img,
-.media-item:hover img,
-.photo-gallery img:hover {
-    transform: scale(1.12);
-}
-
-/* 5. Ánh sáng chạy trên nút */
-button,
-.qr-item a {
-    position: relative;
+/* Thẻ di tích */
+.site-card {
     overflow: hidden;
-    transition: transform .3s ease, box-shadow .3s ease;
+    transform: translateZ(0);
+    transition:
+        transform .45s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .45s ease;
 }
 
-button::before,
-.qr-item a::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255,255,255,.65),
-        transparent
-    );
-    transform: skewX(-25deg);
-    transition: left .65s ease;
+.site-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(65, 38, 15, .18);
 }
 
-button:hover::before,
-.qr-item a:hover::before {
-    left: 150%;
+/* Khung ảnh: không cho ảnh tràn sang chữ */
+.site-card .site-card-image,
+.site-card .image-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ảnh chỉ phóng to bên trong khung */
+.site-card img {
+    display: block;
+    width: 100%;
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+    transform: scale(1);
+}
+
+.site-card:hover img {
+    transform: scale(1.07);
+}
+
+/* Chữ luôn nằm trên phần riêng, không bị ảnh che */
+.site-card h2,
+.site-card h3,
+.site-card p {
+    position: relative;
+    z-index: 2;
+}
+
+/* Nút */
+button,
+.site-card a,
+.qr-item a {
+    transition:
+        transform .3s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .3s ease,
+        filter .3s ease;
 }
 
 button:hover,
+.site-card a:hover,
 .qr-item a:hover {
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 10px 25px rgba(130, 75, 20, .25);
+    transform: translateY(-3px);
+    filter: brightness(1.08);
 }
 
-/* 6. Menu chuyển động */
-.sidebar a {
-    position: relative;
-    overflow: hidden;
-    transition: all .35s ease;
-}
-
-.sidebar a:hover {
-    transform: translateX(10px);
-    padding-left: 25px;
-    background: linear-gradient(
-        90deg,
-        rgba(255,255,255,.5),
-        rgba(255,255,255,.08)
-    );
-}
-
-/* 7. Đường sáng trang trí */
-@keyframes goldShine {
-    0%, 100% { opacity: .35; }
-    50% { opacity: 1; }
-}
-
-.section-heading .eyebrow {
-    animation: goldShine 2s ease-in-out infinite;
-}
-
-/* 8. Hiệu ứng nền chuyển động */
-@keyframes backgroundGlow {
-    0%, 100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-.site-card,
+/* Ảnh thư viện */
+.media-item,
 .qr-item {
-    background-size: 200% 200%;
-    animation:
-        cardReveal .8s cubic-bezier(.16,1,.3,1) both,
-        backgroundGlow 7s ease infinite;
+    overflow: hidden;
+    transition:
+        transform .4s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .4s ease;
 }
 
-/* 9. Hiệu ứng xuất hiện ảnh */
-@keyframes imageReveal {
-    from {
-        opacity: 0;
-        transform: scale(.85);
-        filter: blur(10px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-    }
+.media-item:hover,
+.qr-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(65, 38, 15, .16);
 }
 
-.photo-gallery img {
-    animation: imageReveal .9s ease both;
-}
-
-/* 10. Giảm chuyển động nếu người dùng yêu cầu */
+/* Tôn trọng giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -993,4 +902,3 @@ button:hover,
         transition: none !important;
     }
 }
-
