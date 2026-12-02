@@ -1,7 +1,63 @@
 <!DOCTYPE html>
+<!--
+  Bảo tàng lịch sử số Quảng Điền
+  Ảnh thư viện: images/anh1.jpg ... images/anh6.jpg
+  Video tư liệu: videos/video1.mp4 ... videos/video3.mp4
+  Giữ nguyên js/sites.js và js/app.js để dữ liệu di tích, điều hướng tiếp tục hoạt động.
+-->
 
 <html lang="vi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#4b2226" name="theme-color"/><title>Trang chủ | Bảo tàng lịch sử số Quảng Điền</title><link href="css/style.css" rel="stylesheet"/></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#4b2226" name="theme-color"/><title>Trang chủ | Bảo tàng lịch sử số Quảng Điền</title><link href="css/style.css" rel="stylesheet"/>
+<style>
+/* Thư viện ảnh và video */
+.gallery-heading { margin: 34px 0 18px; }
+.gallery-heading h3 { margin: 8px 0; color: #4b2226; font-size: 23px; }
+.gallery-heading p { color: #777; line-height: 1.7; }
+.photo-gallery, .video-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin: 22px 0 36px;
+}
+.photo-gallery figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.08);
+}
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+.photo-gallery figure:hover img { transform: scale(1.035); }
+.photo-gallery figcaption { padding: 12px 14px; color: #4b2226; font-weight: 600; }
+.video-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.08);
+}
+.video-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+    object-fit: contain;
+}
+.video-caption { padding: 16px 18px 18px; }
+.video-caption h3 { margin: 8px 0; color: #4b2226; }
+.video-caption p { margin: 0; color: #777; line-height: 1.6; }
+@media (max-width: 600px) {
+    .photo-gallery, .video-gallery { grid-template-columns: 1fr; }
+    .photo-gallery img { height: 220px; }
+}
+</style>
+</head>
 <body>
 <aside class="sidebar" id="sidebar"><a aria-label="Về trang chủ" class="brand sidebar-brand" href="/"><span class="brand-mark">QD</span><span><strong>BẢO TÀNG</strong><small>LỊCH SỬ SỐ QUẢNG ĐIỀN</small></span></a><div class="sidebar-rule"></div><div class="sidebar-label">DANH MỤC CHÍNH</div><nav class="side-nav" id="mainNav"><a class="" href="/"><span class="nav-icon">⌂</span><span>Trang chủ</span></a><a class="" href="/di-tich"><span class="nav-icon">▤</span><span>Danh mục di tích</span></a><a class="" href="/ban-do"><span class="nav-icon">⌖</span><span>Bản đồ số</span></a><a class="" href="/hinh-anh"><span class="nav-icon">▧</span><span>Thư viện hình ảnh</span></a><a class="" href="/videos"><span class="nav-icon">▷</span><span>Video tư liệu</span></a><a class="" href="/audio"><span class="nav-icon">♫</span><span>Thuyết minh AI</span></a><a class="" href="/qr"><span class="nav-icon">▦</span><span>Mã QR</span></a><a class="" href="/games"><span class="nav-icon">✳</span><span>Trò chơi lịch sử</span></a><a class="" href="/survey"><span class="nav-icon">✉</span><span>Khảo sát trực tuyến</span></a><a class="" href="/research"><span class="nav-icon">⌕</span><span>Nội dung nghiên cứu</span></a></nav><div class="sidebar-bottom"><div class="sidebar-bottom-mark">HUẾ · 2026</div><p>Kết nối di sản<br/>Lưu giữ lịch sử<br/>Lan tỏa giá trị văn hóa</p></div></aside>
 <header class="mobile-header"><a class="brand" href="/"><span class="brand-mark">QD</span><span><strong>BẢO TÀNG</strong><small>LỊCH SỬ SỐ QUẢNG ĐIỀN</small></span></a><button aria-label="Mở danh mục" class="menu-toggle" id="menuToggle">☰</button></header>
@@ -138,6 +194,20 @@
 <article class="library-tile image-library-item"><div class="library-icon">▤</div><div><h3>Văn bản</h3><span>Tài liệu · Hồ sơ di tích</span></div><b>↗</b></article>
 <article class="library-tile image-library-item"><div class="library-icon">✧</div><div><h3>Câu chuyện</h3><span>Nhân vật · Sự kiện lịch sử</span></div><b>↗</b></article>
 </div>
+
+<div class="gallery-heading">
+    <span class="eyebrow">BỘ SƯU TẬP ẢNH</span>
+    <h3>Hình ảnh các di tích Quảng Điền</h3>
+    <p>Hình ảnh tư liệu và các công trình di tích được giới thiệu trong bảo tàng số.</p>
+</div>
+<div class="photo-gallery">
+    <figure><img src="images/anh1.jpg" alt="Hình ảnh di tích Quảng Điền 1" loading="lazy"><figcaption>Hình ảnh di tích 1</figcaption></figure>
+    <figure><img src="images/anh2.jpg" alt="Hình ảnh di tích Quảng Điền 2" loading="lazy"><figcaption>Hình ảnh di tích 2</figcaption></figure>
+    <figure><img src="images/anh3.jpg" alt="Hình ảnh di tích Quảng Điền 3" loading="lazy"><figcaption>Hình ảnh di tích 3</figcaption></figure>
+    <figure><img src="images/anh4.jpg" alt="Hình ảnh di tích Quảng Điền 4" loading="lazy"><figcaption>Hình ảnh di tích 4</figcaption></figure>
+    <figure><img src="images/anh5.jpg" alt="Hình ảnh di tích Quảng Điền 5" loading="lazy"><figcaption>Hình ảnh di tích 5</figcaption></figure>
+    <figure><img src="images/anh6.jpg" alt="Hình ảnh di tích Quảng Điền 6" loading="lazy"><figcaption>Hình ảnh di tích 6</figcaption></figure>
+</div>
 </section>
 <section class="content-section knowledge-section">
 <div class="section-heading">
@@ -165,7 +235,37 @@
 </div>
 </section>
 </div>
-<div class="page-panel" data-page="videos"><section class="section-block library-section"><div class="section-heading"><div><span class="eyebrow">TƯ LIỆU HÌNH ẢNH ĐỘNG</span><h2>Video tư liệu</h2></div><p>Khu vực giới thiệu phim tư liệu, phóng sự và video ghi lại giá trị lịch sử – văn hóa của các di tích Quảng Điền.</p></div><div class="feature-grid"><article class="feature-card"><div class="feature-art qr-art"><div class="audio-disc">▷</div><span class="art-bottom">VIDEO TƯ LIỆU</span></div><div class="feature-body"><span class="feature-kicker">TƯ LIỆU 01</span><h3>Video giới thiệu di tích</h3><p>Khu vực bố trí video giới thiệu tổng quan về di tích và vùng đất Quảng Điền.</p><span class="placeholder-label">KHU VỰC TRÌNH CHIẾU VIDEO</span></div></article><article class="feature-card"><div class="feature-art panorama-art"><div class="audio-disc">▷</div><span class="art-bottom">PHÓNG SỰ · NHÂN VẬT</span></div><div class="feature-body"><span class="feature-kicker">TƯ LIỆU 02</span><h3>Phóng sự và câu chuyện lịch sử</h3><p>Khu vực lưu trữ các video phóng sự, câu chuyện nhân chứng và tư liệu thực tế.</p><span class="placeholder-label">KHU VỰC VIDEO TƯ LIỆU</span></div></article></div></section></div>
+<div class="page-panel" data-page="videos">
+<section class="section-block library-section">
+    <div class="section-heading">
+        <div><span class="eyebrow">TƯ LIỆU HÌNH ẢNH ĐỘNG</span><h2>Video tư liệu</h2></div>
+        <p>Khu vực giới thiệu phim tư liệu, phóng sự và video ghi lại giá trị lịch sử – văn hóa của các di tích Quảng Điền.</p>
+    </div>
+    <div class="video-gallery">
+        <article class="video-card">
+            <video controls preload="metadata">
+                <source src="videos/video1.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+            </video>
+            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 01</span><h3>Video giới thiệu di tích</h3><p>Giới thiệu tổng quan về các di tích Quảng Điền.</p></div>
+        </article>
+        <article class="video-card">
+            <video controls preload="metadata">
+                <source src="videos/video2.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+            </video>
+            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 02</span><h3>Phóng sự lịch sử</h3><p>Những câu chuyện và dấu ấn lịch sử địa phương.</p></div>
+        </article>
+        <article class="video-card">
+            <video controls preload="metadata">
+                <source src="videos/video3.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ phát video.
+            </video>
+            <div class="video-caption"><span class="feature-kicker">TƯ LIỆU 03</span><h3>Hình ảnh di tích</h3><p>Tư liệu hình ảnh về các công trình di tích.</p></div>
+        </article>
+    </div>
+</section>
+</div>
 <div class="page-panel" data-page="audio"><section class="experience-section section-block" id="experience">
 <div class="section-heading">
 <div><span class="eyebrow">KHÔNG GIAN TRẢI NGHIỆM</span><h2>Thuyết minh AI</h2></div>
