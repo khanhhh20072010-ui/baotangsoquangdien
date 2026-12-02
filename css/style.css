@@ -589,3 +589,55 @@ body * {
     }
 }
 
+/* PHÓNG TO ẢNH TƯ LIỆU */
+.media-item img {
+    cursor: zoom-in;
+}
+
+/* Lớp nền xem ảnh */
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.image-lightbox button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 38px;
+    color: white !important;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .image-lightbox {
+        padding: 10px;
+    }
+
+    .image-lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+}
+
