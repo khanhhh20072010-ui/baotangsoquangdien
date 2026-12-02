@@ -318,7 +318,11 @@ body{font-size:16px}
   .site-card p{font-size:14px}
   .section-heading h2{font-size:30px}
 }
-/* Phóng to ảnh tư liệu */
+
+/* =====================================
+   1. THƯ VIỆN ẢNH TƯ LIỆU
+===================================== */
+
 .image-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -328,17 +332,22 @@ body{font-size:16px}
 
 .media-item {
     width: 100%;
+    min-width: 0;
     margin: 0;
 }
 
+/* Ảnh có khung thống nhất, không cắt, không méo */
 .media-item img {
     display: block;
     width: 100%;
     height: 300px;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    background: #eee9e2;
     border-radius: 10px;
 }
 
+/* Chú thích ảnh */
 .media-item figcaption {
     margin-top: 10px;
     font-size: 15px;
@@ -346,15 +355,10 @@ body{font-size:16px}
     line-height: 1.5;
 }
 
-@media (max-width: 600px) {
-    .image-list {
-        grid-template-columns: 1fr;
-    }
+/* =====================================
+   2. VIDEO
+===================================== */
 
-    .media-item img {
-        height: 260px;
-    }
-}
 .media-item video {
     display: block;
     width: 100%;
@@ -364,151 +368,24 @@ body{font-size:16px}
     border-radius: 10px;
 }
 
-@media (max-width: 600px) {
-    .media-item video {
-        height: 260px;
-    }
-}
-/* ===== Chinh mau chu den va thay cac sac nau bang vang cam ===== */
-body{color:#000}
-.hero h1,.survey-copy h2{color:#000}
-.hero-copy>p,.intro-strip p,.section-heading>p,.site-card p,
-.detail-block p,.detail-block p,.source-paragraph,
-.research-overview p,.research-site-list span,.research-note,
-.survey-copy>p,.survey-form label{color:#000}
-.eyebrow,.feature-kicker,.card-topline,.game-card>span,.form-subtitle,
-.hero-stamp,.hero-caption span,.survey-decoration span,
-.audio-disc,.library-tile>b{color:#000}
-.text-link,.card-bottom,.detail-map-link,.back,.game-card a{color:#000}
-.hero-visual{background:linear-gradient(145deg,#e9c27b,#c8893e 55%,#9b5b24)}
-.panorama-art{background:linear-gradient(145deg,#f0d49b,#d99a4e 60%,#a9672c)}
-.intro-strip,.map-section,.survey-section{background:#f4e5c8}
-.site-footer{background:#49351f}
-.detail-hero{background:#a96a2b}
-.btn-primary,.filter.active,.filter:hover,.heritage-marker,.popup-btn,.qr-art,
-.audio-play{background:#a96a2b}
-.btn-primary:hover{background:#bd7b32}
-.btn-outline{color:#000}
-.text-link,.card-bottom,.detail-map-link{color:#000}
-.source-subheading{color:#000}
-.qr-copy .placeholder-label,.placeholder-label{color:#000}
-.mobile-header .brand strong{color:#000}
-.mobile-header .menu-toggle{color:#000}
-.mobile-header .brand-mark{color:#000}
-.sidebar{color:#000}
-.sidebar-brand strong,.sidebar-brand small,.sidebar-label,
-.side-nav a,.side-nav a:hover,.side-nav a.active,.nav-icon,
-.sidebar-bottom-mark,.sidebar-bottom p{color:#000}
-.side-nav a.active{border-left-color:#000}
-
-/* ===== Vien trang mo, giu nguyen bo cuc ===== */
-.sidebar-brand .brand-mark,
-.side-nav a,
-.sidebar-bottom,
-.hero-visual,
-.site-card,
-.feature-card,
-.game-card,
-.map-panel,
-.survey-form,
-.detail-hero,
-.detail-block,
-.library-tile,
-.qr-strip {
-    outline: 1px solid rgba(255, 255, 255, 0.42);
-    outline-offset: -1px;
-}
-.side-nav a:hover,
-.side-nav a.active {
-    outline-color: rgba(255, 255, 255, 0.68);
-}
-
-/* ===== Bang mau vang cam nhat + chu den + vien trang mo ===== */
-:root{
-  --ink:#000000;
-  --green:#bd7b32;
-  --deep:#a9672c;
-  --gold:#d99a3e;
-  --cream:#fff8eb;
-  --paper:#fffdf8;
-  --muted:#000000;
-  --line:#ead7b8;
-}
-
-/* Nền các khu vực chính */
-body{background:#fff8eb;color:#000000}
-.sidebar{background:#e8b96f;color:#000000}
-.intro-strip,.map-section,.survey-section{background:#f8e8c9}
-.site-footer{background:#edc47f;color:#000000}
-.detail-hero{background:#d9953d;color:#000000}
-.hero-visual{background:linear-gradient(145deg,#f2d69f,#dfa653 55%,#c17a32)}
-.panorama-art{background:linear-gradient(145deg,#f5dfb5,#e2ae65 60%,#bd7938)}
-
-/* Nút và chi tiết nhấn màu vàng cam */
-.btn-primary,.filter.active,.filter:hover,.heritage-marker,.popup-btn,.qr-art,.audio-play{background:#d9953d;border-color:#d9953d}
-.btn-primary:hover{background:#c9822d}
-.btn-outline{border-color:#d9a85f}
-.map-live-dot{background:#d9953d;box-shadow:0 0 0 4px #d9953d25}
-.heritage-marker-label{border-color:#e0ad62}
-.audio-disc{border-color:#d9a85f}
-
-/* Chữ màu đen trên toàn giao diện */
-body,body *{color:#000000 !important}
-.hero-seal,.hero-caption,.hero-caption span,.hero-caption strong,
-.art-chip,.art-bottom,.detail-hero,.audio-play,.qr-art,
-.btn-primary,.filter.active,.filter:hover,.heritage-marker,
-.popup-btn{color:#000000 !important}
-
-/* Viền trắng mờ, không làm thay đổi kích thước hay bố cục */
-.sidebar{border-right:1px solid rgba(255,255,255,.65)}
-.site-header,.mobile-header,.site-card,.feature-card,.game-card,
-.library-tile,.map-panel,.survey-form,.detail-hero,.detail-block,
-.research-overview,.research-site-list article,.qr-strip,
-.video-card,.search-box,.filter,.map-mode,.library-tile,
-.photo-gallery img,.media-item img,.youtube-frame{
-  border:1px solid rgba(255,255,255,.72);
-}
-.side-nav a,.sidebar-bottom,.sidebar-brand .brand-mark{
-  outline:1px solid rgba(255,255,255,.58);
-  outline-offset:-1px;
-}
-.site-card:hover,.feature-card:hover,.game-card:hover,
-.library-tile:hover{border-color:rgba(255,255,255,.95)}
-/* Chỉ hiển thị trang đang được chọn */
-.page-panel {
-    display: none !important;
-}
-
-.page-panel.is-active {
-    display: block !important;
-}
-/* TĂNG KÍCH THƯỚC VIDEO */
 .youtube-frame {
     width: 100%;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
 }
 
 .youtube-frame iframe {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
+    border: 0;
 }
 
-/* TĂNG KÍCH THƯỚC BẢN ĐỒ */
-.map-container iframe,
-.map-panel iframe {
-    width: 100% !important;
-    height: 650px !important;
-    border: none;
-}
-
-/* TĂNG CHIỀU RỘNG KHU VỰC CHỨA */
-.video-gallery,
-.map-panel {
-    width: 100%;
-    max-width: 100%;
-}
 .detail-video {
+    width: 100%;
+}
+
+.detail-video-list {
     width: 100%;
 }
 
@@ -520,12 +397,195 @@ body,body *{color:#000000 !important}
 }
 
 .detail-video-frame iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
-    display: block;
 }
 
-.detail-video-list {
-    width: 100%;
+/* =====================================
+   3. BẢN ĐỒ
+===================================== */
+
+.map-container iframe,
+.map-panel iframe {
+    width: 100% !important;
+    height: 650px !important;
+    border: none;
 }
+
+.video-gallery,
+.map-panel {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =====================================
+   4. MÀU SẮC CHỦ ĐẠO
+===================================== */
+
+:root {
+    --ink: #000000;
+    --green: #bd7b32;
+    --deep: #a9672c;
+    --gold: #d99a3e;
+    --cream: #fff8eb;
+    --paper: #fffdf8;
+    --muted: #000000;
+    --line: #ead7b8;
+}
+
+/* Nền chính */
+body {
+    background: #fff8eb;
+    color: #000;
+}
+
+.sidebar {
+    background: #e8b96f;
+    color: #000;
+}
+
+.intro-strip,
+.map-section,
+.survey-section {
+    background: #f8e8c9;
+}
+
+.site-footer {
+    background: #edc47f;
+    color: #000;
+}
+
+.detail-hero {
+    background: #d9953d;
+    color: #000;
+}
+
+.hero-visual {
+    background: linear-gradient(145deg, #f2d69f, #dfa653 55%, #c17a32);
+}
+
+.panorama-art {
+    background: linear-gradient(145deg, #f5dfb5, #e2ae65 60%, #bd7938);
+}
+
+/* Nút và chi tiết nhấn */
+.btn-primary,
+.filter.active,
+.filter:hover,
+.heritage-marker,
+.popup-btn,
+.qr-art,
+.audio-play {
+    background: #d9953d;
+    border-color: #d9953d;
+}
+
+.btn-primary:hover {
+    background: #c9822d;
+}
+
+.btn-outline {
+    border-color: #d9a85f;
+}
+
+.map-live-dot {
+    background: #d9953d;
+    box-shadow: 0 0 0 4px #d9953d25;
+}
+
+.heritage-marker-label {
+    border-color: #e0ad62;
+}
+
+.audio-disc {
+    border-color: #d9a85f;
+}
+
+/* Chữ màu đen */
+body,
+body * {
+    color: #000 !important;
+}
+
+/* =====================================
+   5. VIỀN TRẮNG MỜ
+===================================== */
+
+.sidebar {
+    border-right: 1px solid rgba(255,255,255,.65);
+}
+
+.site-header,
+.mobile-header,
+.site-card,
+.feature-card,
+.game-card,
+.library-tile,
+.map-panel,
+.survey-form,
+.detail-hero,
+.detail-block,
+.research-overview,
+.research-site-list article,
+.qr-strip,
+.video-card,
+.search-box,
+.filter,
+.map-mode,
+.photo-gallery img,
+.media-item img,
+.youtube-frame {
+    border: 1px solid rgba(255,255,255,.72);
+}
+
+.side-nav a,
+.sidebar-bottom,
+.sidebar-brand .brand-mark {
+    outline: 1px solid rgba(255,255,255,.58);
+    outline-offset: -1px;
+}
+
+.site-card:hover,
+.feature-card:hover,
+.game-card:hover,
+.library-tile:hover {
+    border-color: rgba(255,255,255,.95);
+}
+
+/* =====================================
+   6. ĐIỀU HƯỚNG TRANG
+===================================== */
+
+.page-panel {
+    display: none !important;
+}
+
+.page-panel.is-active {
+    display: block !important;
+}
+
+/* =====================================
+   7. GIAO DIỆN ĐIỆN THOẠI
+===================================== */
+
+@media (max-width: 600px) {
+    .image-list {
+        grid-template-columns: 1fr;
+    }
+
+    .media-item img {
+        height: 260px;
+    }
+
+    .media-item video {
+        height: 260px;
+    }
+
+    .map-container iframe,
+    .map-panel iframe {
+        height: 450px !important;
+    }
+}
+
