@@ -248,6 +248,12 @@ Trong thời kỳ chống Mỹ, giai đoạn 1965–1968, đình tiếp tục l�
     'images/Hội nghị Nam Dương/Nhà bia thuyết minh về di tích (Ảnh HS tự chụp).jpg'
 ],
         category: 'Di tích lịch sử cách mạng cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/BDypEnhT3R4'
+    }
+],    
         address: 'Thôn Nam Dương, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Vinh, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Sau khi mặt trận Huế bị vỡ, đầu năm 1947, tình thế cách mạng gặp nhiều khó khăn. Ngày 25 tháng 3 năm 1947, đồng chí Nguyễn Chí Thanh, lúc bấy giờ là Bí thư Tỉnh ủy Thừa Thiên Huế, trực tiếp chủ trì hội nghị khẩn cấp của Tỉnh ủy tại Nam Dương nhằm kiểm điểm, rút kinh nghiệm và củng cố lực lượng kháng chiến. Tại hội nghị, đồng chí Nguyễn Chí Thanh khẳng định: “Mất đất chưa phải là mất nước, chúng ta cần phải tranh thủ từng thôn, từng người dân, chết không rời cơ sở, chúng ta nhất định thắng”.
 
