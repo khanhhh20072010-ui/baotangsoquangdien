@@ -64,6 +64,12 @@ Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, 
     'images/Đình làng Thủ Lễ/Hội vật truyền thống năm 2025 (Ảnh của Festival Huế).jpg'
 ],
         type: 'vanhoa',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/LMLgPvZO3w0'
+    }
+],    
         category: 'Di tích kiến trúc nghệ thuật cấp Quốc gia',
         address: 'Số 43 đường Trần Trùng Quang, khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: tổ dân phố/khu vực Thủ Lễ Nam, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Làng Thủ Lễ hình thành vào khoảng giữa thời Lê, trước năm 1558, khi chúa Nguyễn Hoàng vào trấn thủ Thuận Hóa. Khi cuộc sống dần ổn định, tám vị khai canh – thủy tổ của tám dòng họ Lê, Nguyễn, Hồ Đăng, Phan Gia, Phan Ngọc, Phan Như, Ngô Văn và Ngô Thời – cùng dân làng chọn vị trí trung tâm làng để dựng đình. Ban đầu, đình được dựng đơn sơ bằng tranh, tre, nứa, lá.
