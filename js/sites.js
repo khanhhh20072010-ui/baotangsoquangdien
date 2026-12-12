@@ -104,6 +104,12 @@ Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 thá
     'images/Miếu thờ Đặng Hữu Phổ/Quang cảnh xung quanh khu di tích (Ảnh của hue.gov.vn).jpg'
 ],
         category: 'Di tích lịch sử',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/Is6HD-vChjA'
+    }
+], 
         address: 'Làng Bác Vọng, thôn Bác Vọng Đông, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế). Miếu thờ nằm cách lăng mộ khoảng một ki-lô-mét về phía Tây, hướng ra bến đò Quai Vạc, còn gọi là đò Ba Bến.',
         history: `Đặng Hữu Phổ (1854–1885) là người làng Bác Vọng. Sau sự kiện thất thủ Kinh đô ngày 5 tháng 7 năm 1885, hưởng ứng dụ Cần Vương, ông cùng thân phụ là Đặng Huy Cát và đại thần Tôn Thất Thuyết chiêu mộ nghĩa quân Đoàn Kiệt đứng lên đánh Pháp. Cuộc tập kích vào huyện nha Quảng Điền không thành, hai cha con ông bị bắt. Đặng Hữu Phổ bị xử tử tại bến đò Quai Vạc bên bờ sông Bồ khi mới 31 tuổi.
 
@@ -167,6 +173,12 @@ Bên cạnh giá trị khảo cổ và tôn giáo gắn với dấu tích thủ 
             'images/Miếu thờ N H Dật/Miếu thờ Nguyễn Hữu Dật (Trang thông tin điện tử Quảng Điền).jpg',
         ],
         category: 'Di tích lịch sử văn hóa cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/CZSpiUO_KRI'
+    }
+], 
         address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thôn Phước Yên, xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Miếu thờ Nguyễn Hữu Dật tọa lạc tại khu vực trung tâm Phủ Phước Yên xưa, cách bờ sông Bồ khoảng 160 mét. Lịch sử ngôi miếu gắn liền với giai đoạn Phước Yên được chúa Nguyễn Phúc Nguyên chọn làm thủ phủ của xứ Đàng Trong trong 10 năm (1626–1636). Theo sử liệu triều Nguyễn, tiền thân của ngôi miếu được chúa Nguyễn Phúc Lan cho xây dựng vào năm 1644 ngay trên nền phủ cũ để thờ phụng thân phụ là chúa Nguyễn Phúc Nguyên (Chúa Sãi).
 
@@ -190,6 +202,7 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
     'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ (Ảnh HS tự chụp).jpg'
 ],
         category: 'Di tích kiến trúc nghệ thuật cấp tỉnh',
+        
         address: 'Khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: khu vực Thủ Lễ Nam, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Chùa Thủ Lễ tọa lạc tại khu vực Thủ Lễ Nam, nằm trong quần thể di tích làng cổ Thủ Lễ kề bên phá Tam Giang. Làng Thủ Lễ được hình thành vào khoảng giữa thời Lê (trước năm 1558), cùng với quá trình lập ấp và ổn định đời sống, dân làng đã chung tay dựng chùa để đáp ứng nhu cầu sinh hoạt tâm linh, tín ngưỡng. Ngôi chùa gắn liền với truyền thuyết về tượng Phật lồi, phản ánh dấu ấn giao thoa văn hóa Việt – Chăm trong tiến trình khai phá vùng đất Thuận Hóa.
 
@@ -217,6 +230,12 @@ Cùng với Đình Thủ Lễ (Di tích cấp Quốc gia), Chùa Thủ Lễ tạ
 'images/Đình làng Thuỷ Lập/Di tích lịch sử cách mạng đình Thủy Lập (Ảnh của cand.vn).avif',
 ],
         category: 'Di tích lịch sử cách mạng cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/lYKs0agNd7I'
+    }
+], 
         address: 'Thôn Thủy Lập, xã Đan Điền, thành phố Huế (địa chỉ cũ: làng Thủy Lập, xã Quảng Lợi, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Vào khoảng cuối thế kỷ XVII – đầu thế kỷ XVIII, các bậc tiền nhân thuộc bốn họ Phạm, Nguyễn, Hà, Lê từ làng Bao La, tổng Phú Ốc, huyện Quảng Điền, phủ Triệu Phong, xứ Thuận Hóa di cư đến vùng đầm phá ven phá Tam Giang để khai phá đất đai, lập nên làng Thủy Lập. Đến giữa thế kỷ XIX, khi làng được triều đình nhà Nguyễn cho phép lập hương phổ và địa bạ, đình Thủy Lập được dựng lên theo kiểu nhà rường ba gian hai chái, mái lợp ngói liệt.
 
