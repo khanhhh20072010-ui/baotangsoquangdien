@@ -18,7 +18,7 @@ window.sites = [
     'images/Khu lưu niệm Đại tướng NCT/Nhà bia tưởng niệm (Ảnh HS tự chụp).jpg',
     'images/Khu lưu niệm Đại tướng NCT/Nhà trưng bày về Đại tướng (Ảnh HS tự chụp).jpg',
     'images/Khu lưu niệm Đại tướng NCT/Quang cảnh sân vườn ở Khu di tích (Ảnh HS tự chụp).jpg',
-    'images/Khu lưu niệm Đại tướng NCT/Tượng đài Đại tướng Nguyễn Chí Thanh (Ảnh HS tự chụp).jpg'
+    'images/Khu lưu niệm Đại tướng NCT/Tượng đài Đại tướng Nguyễn Chí Thanh (Ảnh HS tự chụp).jpg',
 ],
         videos: [
     {
@@ -61,7 +61,7 @@ Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, 
     'images/Đình làng Thủ Lễ/Các đô vật thi đấu (Ảnh của Báo Lao động).jpg',
     'images/Đình làng Thủ Lễ/Cổng Đình làng Thủ Lễ (Ảnh tự chụp).jpg',
     'images/Đình làng Thủ Lễ/Hội vật Thủ Lễ (Ảnh của Báo Lao động).jpg',
-    'images/Đình làng Thủ Lễ/Hội vật truyền thống năm 2025 (Ảnh của Festival Huế).jpg'
+    'images/Đình làng Thủ Lễ/Hội vật truyền thống năm 2025 (Ảnh của Festival Huế).jpg',
 ],
         type: 'vanhoa',
         videos: [
@@ -101,7 +101,7 @@ Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 thá
     'images/Miếu thờ Đặng Hữu Phổ/Di tích khu lăng mộ (Ảnh HS tự chụp).jpg',
     'images/Miếu thờ Đặng Hữu Phổ/Di tích lăng mộ và miếu thờ Đặng Hữu Phổ (Ảnh của hue.gov.vn).jpg',
     'images/Miếu thờ Đặng Hữu Phổ/Khu di tích lăng mộ và miếu thờ (Ảnh của hue.gov.vn).jpg',
-    'images/Miếu thờ Đặng Hữu Phổ/Quang cảnh xung quanh khu di tích (Ảnh của hue.gov.vn).jpg'
+    'images/Miếu thờ Đặng Hữu Phổ/Quang cảnh xung quanh khu di tích (Ảnh của hue.gov.vn).jpg',
 ],
         category: 'Di tích lịch sử',
         videos: [
@@ -147,7 +147,7 @@ Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm l�
     'images/Chùa Thiện Khánh/Quyết định xếp hạng di tích chùa Thiện Khánh  (Ảnh HS tự chụp).jpg',
     'images/Chùa Thiện Khánh/Thông tin về di tích (Ảnh HS tự chụp).jpg',
     'images/Chùa Thiện Khánh/Tượng Phật tại chùa (Ảnh HS tự chụp).jpg',
-    'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh (Ảnh HS tự chụp).jpg'
+    'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử văn hóa cấp tỉnh',
         address: 'Làng Bác Vọng Tây, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
@@ -168,10 +168,12 @@ Bên cạnh giá trị khảo cổ và tôn giáo gắn với dấu tích thủ 
         lng: 107.503412,
         type: 'vanhoa',
         images: [
-            'images/Miếu thờ N H Dật/Bên trong miếu thờ (Ảnh của FB Di sản quanh ta).jpg',
-            'images/Miếu thờ N H Dật/751335826_1751379476308314_5875315741901181922_n.jpg',
-            'images/Miếu thờ N H Dật/Miếu thờ Nguyễn Hữu Dật (Trang thông tin điện tử Quảng Điền).jpg',
-        ],
+    'images/Miếu thờ N H Dật/Quang cảnh di tích Miếu thờ (Ảnh HS tự chụp).jpg',
+    'images/Miếu thờ N H Dật/Di tích Miếu thờ Nguyễn Hữu Dật (Ảnh HS tự chụp).jpg',
+    'images/Miếu thờ N H Dật/Bên trong Miếu thờ (Ảnh HS tự chụp).webp',
+    'images/Miếu thờ N H Dật/Bảng nội quy di tích Miếu thờ (Ảnh HS tự chụp).jpg',
+    'images/Miếu thờ N H Dật/Bảng thông tin về di tích Miếu thờ (Ảnh HS tự chụp).jpg',
+],
         category: 'Di tích lịch sử văn hóa cấp tỉnh',
         videos: [
     {
@@ -199,7 +201,7 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
         images: [
     'images/Chùa Thủ Lễ/Chùa được xây dựng theo lối cổ lầu đặc sắc (Ảnh Journeys in Hue).jpg',
     'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
-    'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ (Ảnh HS tự chụp).jpg'
+    'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích kiến trúc nghệ thuật cấp tỉnh',
         
@@ -264,7 +266,7 @@ Trong thời kỳ chống Mỹ, giai đoạn 1965–1968, đình tiếp tục l�
     'images/Hội nghị Nam Dương/Di tích Hội nghị Nam Dương (Ảnh của thuathienhue.gov.vn).png',
     'images/Hội nghị Nam Dương/Di tích Hội nghị Nam Dương (Ảnh HS tự chụp).jpg',
     'images/Hội nghị Nam Dương/Khu di tích Hội nghị Nam Dương (Ảnh HS tự chụp).jpg',
-    'images/Hội nghị Nam Dương/Nhà bia thuyết minh về di tích (Ảnh HS tự chụp).jpg'
+    'images/Hội nghị Nam Dương/Nhà bia thuyết minh về di tích (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử cách mạng cấp tỉnh',
         videos: [
@@ -301,7 +303,7 @@ Nhà bia được xây dựng theo mô-típ kiến trúc cung đình truyền th
     'images/Đình Thạch Bình/Vật liệu xây dựng đình thời xa xưa (Ảnh HS tự chụp).jpg',
     'images/Đình Thạch Bình/Bình phong của đình (Ảnh HS tự chụp).jpg',
     'images/Đình Thạch Bình/Bình phong ngôi đình (Ảnh HS tự chụp).jpg',
-    'images/Đình Thạch Bình/Cận cảnh kiến trúc mái đình (Ảnh HS tự chụp).jpg'
+    'images/Đình Thạch Bình/Cận cảnh kiến trúc mái đình (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử cấp tỉnh',
         address: 'Thôn Thạch Bình, xã Quảng Điền, thành phố Huế (địa chỉ cũ: làng Thạch Bình, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
@@ -337,7 +339,7 @@ Tiền đường được xây dựng bằng xi măng cốt thép, kết hợp k
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Di tích lăng mộ (Ảnh HS tự chụp).jpg',
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Di tích lăng mộ cụ Trần Đình Bá (Ảnh HS tự chụp).jpg',
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Lăng mộ cụ Trần Đình Bá (Ảnh HS tự chụp).jpg',
-    'images/Lăng mộ, nhà thờ Trần Đình Bá/Phía trước khu lăng mộ (Ảnh HS tự chụp).jpg'
+    'images/Lăng mộ, nhà thờ Trần Đình Bá/Phía trước khu lăng mộ (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử cấp tỉnh',
         address: 'Lăng mộ tọa lạc tại làng Phú Lễ, xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế. Nhà thờ, tức từ đường danh nhân Phò Nam ninh Trần Đình Bá, tọa lạc tại làng Hiền Lương, xã Phong Hiền, huyện Phong Điền, tỉnh Thừa Thiên Huế. Theo tài liệu, hai địa điểm do UBND huyện Quảng Điền và UBND huyện Phong Điền quản lý.',
