@@ -978,3 +978,20 @@ button:hover::after,
     transform: translateY(-8px);
     box-shadow: 0 15px 30px rgba(80, 45, 15, .18);
 }
+/* Cho phép thanh mục lục cuộn lên xuống */
+.sidebar {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Hiển thị thanh cuộn khi cần */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
