@@ -995,3 +995,53 @@ button:hover::after,
     background: rgba(255, 255, 255, 0.3);
     border-radius: 10px;
 }
+/* SLIDESHOW ẢNH TRANG CHỦ */
+.hero-visual {
+    isolation: isolate;
+    background: #5b4933;
+}
+
+.hero-visual::before {
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        0deg,
+        rgba(18, 25, 17, .72),
+        rgba(18, 25, 17, .04) 72%
+    );
+}
+
+.hero-slide-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 1;
+    transition: opacity .65s ease;
+}
+
+.hero-slide-image.is-changing {
+    opacity: 0;
+}
+
+.hero-image-overlay {
+    display: none;
+}
+
+.hero-seal,
+.hero-caption {
+    z-index: 2;
+}
+
+.hero-caption {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-image {
+        transition: none;
+    }
+}
