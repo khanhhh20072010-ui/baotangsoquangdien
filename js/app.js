@@ -562,13 +562,10 @@ const qrMarkup = qrSites.map(site => `
     qrPage.appendChild(qrSection);
 })();
 /* SLIDESHOW TRANG CHỦ */
-document.addEventListener("DOMContentLoaded", function () {
+/* SLIDESHOW TRANG CHỦ */
+(() => {
     const slide = document.getElementById("heroSlideImage");
-
-    if (!slide) {
-        console.error("Không tìm thấy heroSlideImage");
-        return;
-    }
+    if (!slide) return;
 
     const images = [
         "images/slideshows/2aOboRGgXkJvkCVd4FY1OfIUzsUxKQIVhkl8q2Wu.jpg",
@@ -582,24 +579,36 @@ document.addEventListener("DOMContentLoaded", function () {
         "images/slideshows/2aOboRGgXf2kEYWQdgqz3titpGlFa2kDWNMLMrMu.jpg"
     ];
 
-    let index = 0;
+    let current = 0;
+    let busy = false;
 
-    setInterval(function () {
-        index = (index + 1) % images.length;
+    setInterval(() => {
+        if (busy) return;
+        busy = true;
 
-        slide.style.opacity = "0";
+        const next = (current + 1) % images.length;
+        const preload = new Image();
 
-        setTimeout(function () {
-            slide.src = images[index];
+        preload.onload = () => {
+            slide.classList.add("is-fading");
 
-            slide.onload = function () {
-                slide.style.opacity = "1";
-            };
+            setTimeout(() => {
+                slide.src = preload.src;
+                current = next;
 
-            slide.onerror = function () {
-                console.error("Không tải được ảnh:", images[index]);
-            };
-        }, 500);
+                requestAnimationFrame(() => {
+                    slide.classList.remove("is-fading");
+                    busy = false;
+                });
+            }, 600);
+        };
+
+        preload.onerror = () => {
+            console.error("Lỗi tải ảnh:", images[next]);
+            busy = false;
+        };
+
+        preload.src = images[next];
 
     }, 4500);
-});
+})();
