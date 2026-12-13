@@ -561,4 +561,45 @@ const qrMarkup = qrSites.map(site => `
 
     qrPage.appendChild(qrSection);
 })();
+/* SLIDESHOW TRANG CHỦ */
+document.addEventListener("DOMContentLoaded", function () {
+    const slide = document.getElementById("heroSlideImage");
 
+    if (!slide) {
+        console.error("Không tìm thấy heroSlideImage");
+        return;
+    }
+
+    const images = [
+        "images/slideshows/2aOboRGgXkJvkCVd4FY1OfIUzsUxKQIVhkl8q2Wu.jpg",
+        "images/slideshows/2aOboRGgXjnzbO33LE4WGISKr0gXpSaa9oNVqGQ4.jpg",
+        "images/slideshows/2aOboRGgXjLC4IunsoWIet3MvyzZZOze9t5pAen2.jpg",
+        "images/slideshows/2aOboRGgXiq50kEBj9OoFb4SG2L4Hbeauxl8WmSO.jpg",
+        "images/slideshows/2aOboRGgXiQUx2J1XlWFrqLzDg54ecJ8Fkv1zCFc.jpg",
+        "images/slideshows/2aOboRGgXhTlL2jX1v4HBFjVQBSjv5NIYIar8DiK.jpg",
+        "images/slideshows/2aOboRGgXggRYF91JuO95Z41ldloQbRa3l40DnvM.jpg",
+        "images/slideshows/2aOboRGgXfv5OWdSmHPZCjCD2HLKhiTqb4EwqDXE.jpg",
+        "images/slideshows/2aOboRGgXf2kEYWQdgqz3titpGlFa2kDWNMLMrMu.jpg"
+    ];
+
+    let index = 0;
+
+    setInterval(function () {
+        index = (index + 1) % images.length;
+
+        slide.style.opacity = "0";
+
+        setTimeout(function () {
+            slide.src = images[index];
+
+            slide.onload = function () {
+                slide.style.opacity = "1";
+            };
+
+            slide.onerror = function () {
+                console.error("Không tải được ảnh:", images[index]);
+            };
+        }, 500);
+
+    }, 4500);
+});
