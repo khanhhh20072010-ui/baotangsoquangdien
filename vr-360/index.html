@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Không gian tham quan di tích Quảng Điền bằng ảnh panorama 360 độ.">
+<title>Tham quan VR 360° | Bảo tàng số Quảng Điền</title>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+<style>
+:root {
+    --ink: #24241f;
+    --dark: #292820;
+    --gold: #bd8b35;
+    --gold-light: #e4bd70;
+    --paper: #f6f4ee;
+    --line: #e5dfd2;
+    --muted: #77756e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.site-header {
+    padding: 22px max(5%, calc((100% - 1200px)/2));
+    color: #fff;
+    background: var(--dark);
+    border-bottom: 3px solid var(--gold);
+}
+.back-link {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+.site-header h1 {
+    margin: 14px 0 7px;
+    font-size: clamp(23px, 3vw, 32px);
+    letter-spacing: .4px;
+}
+.site-header p {
+    margin: 0;
+    color: #d2d0c8;
+    line-height: 1.6;
+}
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 34px 0 55px;
+}
+.section-heading { margin-bottom: 22px; }
+.section-heading h2 {
+    margin: 0 0 9px;
+    font-size: 25px;
+}
+.section-heading p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+}
+.place-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.place-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+.place-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(35, 30, 20, .09);
+}
+.place-preview {
+    height: 185px;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    text-align: center;
+    color: #77736a;
+    background: linear-gradient(135deg, #e9e4d8, #d9d2c2);
+}
+.place-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.place-preview .placeholder-icon {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+.place-info { padding: 17px; }
+.place-info h3 {
+    min-height: 42px;
+    margin: 0 0 13px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+.open-viewer {
+    width: 100%;
+    padding: 11px 14px;
+    color: #fff;
+    background: var(--gold);
+    border: 0;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+.open-viewer:hover { background: #986d27; }
+.open-viewer:disabled {
+    color: #666;
+    background: #e5e2dc;
+    cursor: not-allowed;
+}
+.viewer-section {
+    display: none;
+    margin-top: 34px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.viewer-section.active { display: block; }
+.viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 17px 20px;
+}
+.viewer-header h2 {
+    margin: 0;
+    font-size: 21px;
+}
+.viewer-actions { display: flex; gap: 8px; }
+.viewer-actions button {
+    padding: 9px 13px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d9d4c9;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.viewer-actions button:hover { background: #f3f0e8; }
+#panorama {
+    width: 100%;
+    height: min(68vh, 650px);
+    min-height: 390px;
+    background: #242424;
+}
+.viewer-guide {
+    padding: 13px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.viewer-notice {
+    display: none;
+    margin: 14px 20px;
+    padding: 12px 14px;
+    color: #76531b;
+    background: #fff4dc;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+.viewer-notice.active { display: block; }
+.empty-state {
+    padding: 20px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px dashed #cfc7b7;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+.info-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0,0,0,.72);
+}
+.info-modal.active { display: flex; }
+.info-panel {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: 86vh;
+    overflow: auto;
+    padding: 24px;
+    color: #25241f;
+    background: #fff;
+    border-radius: 10px;
+}
+.info-panel h2 {
+    margin: 0 38px 12px 0;
+    color: #916a2b;
+    line-height: 1.35;
+}
+.info-panel img {
+    display: block;
+    width: 100%;
+    max-height: 310px;
+    margin: 12px 0;
+    object-fit: contain;
+    border-radius: 6px;
+}
+.info-panel p {
+    margin-bottom: 0;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+.close-info {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    color: #333;
+    background: #eee;
+    border: 0;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+}
+.site-footer {
+    padding: 20px;
+    color: #d3d0c7;
+    background: var(--dark);
+    text-align: center;
+    font-size: 13px;
+}
+@media (max-width: 850px) {
+    .place-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #panorama { height: 55vh; }
+}
+@media (max-width: 560px) {
+    .place-grid { grid-template-columns: 1fr; }
+    .container { width: 92%; padding-top: 25px; }
+    .place-preview { height: 200px; }
+    #panorama { height: 55vh; min-height: 330px; }
+    .viewer-header { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<header class="site-header">
+    <a class="back-link" href="/">← Quay lại Bảo tàng số Quảng Điền</a>
+    <h1>KHÔNG GIAN THAM QUAN VR 360°</h1>
+    <p>Khám phá các di tích lịch sử qua những góc nhìn toàn cảnh tương tác.</p>
+</header>
+
+<main class="container">
+    <section class="section-heading">
+        <h2>Danh mục không gian 360°</h2>
+        <p>
+            Chọn một di tích để tham quan. Khi được bổ sung ảnh panorama,
+            mỗi thẻ sẽ mở một không gian 360° riêng. Trong không gian,
+            bạn có thể xoay góc nhìn, phóng to, thu nhỏ và chọn các điểm
+            thông tin tương tác.
+        </p>
+    </section>
+
+    <div id="placeGrid" class="place-grid"></div>
+
+    <section id="viewerSection" class="viewer-section" aria-label="Trình xem panorama">
+        <div class="viewer-header">
+            <h2 id="viewerTitle">Không gian tham quan</h2>
+            <div class="viewer-actions">
+                <button type="button" id="resetViewButton">Đặt lại góc nhìn</button>
+                <button type="button" id="closeViewerButton">Đóng không gian</button>
+            </div>
+        </div>
+        <div id="panorama"></div>
+        <div id="viewerNotice" class="viewer-notice" role="status"></div>
+        <div class="viewer-guide">
+            Hướng dẫn: kéo chuột hoặc vuốt màn hình để xoay góc nhìn;
+            dùng con lăn chuột hoặc nút điều khiển để phóng to, thu nhỏ.
+            Bấm vào các điểm đánh dấu để xem hình ảnh và thông tin.
+        </div>
+    </section>
+</main>
+
+<div id="infoModal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="info-panel">
+        <button type="button" class="close-info" id="closeInfoButton" aria-label="Đóng">×</button>
+        <h2 id="infoTitle"></h2>
+        <img id="infoImage" alt="Ảnh minh họa thông tin" hidden>
+        <p id="infoDescription"></p>
+    </div>
+</div>
+
+<footer class="site-footer">
+    BẢO TÀNG LỊCH SỬ SỐ QUẢNG ĐIỀN · HUẾ
+</footer>
+
+<script>
+/*
+ * CẤU HÌNH ẢNH:
+ * Đưa các ảnh JPG vào thư mục: images/vr360/
+ * Đặt tên ảnh đúng như trường image bên dưới.
+ *
+ * Khi chưa có ảnh, thẻ di tích vẫn hiển thị nhưng nút tham quan
+ * sẽ báo chưa có ảnh. Không cần tạo thư mục con.
+ */
+
+const IMAGE_FOLDER = "../images/vr360/";
+
+const vrPlaces = [
+    { name: "Khu lưu niệm Nguyễn Chí Thanh", image: "nguyen-chi-thanh.jpg", hotspots: [] },
+    { name: "Đình Thủ Lễ", image: "dinh-thu-le.jpg", hotspots: [] },
+    { name: "Mộ và Miếu Đặng Hữu Phổ", image: "mo-mieu-dang-huu-pho.jpg", hotspots: [] },
+    { name: "Chùa Thiện Khánh", image: "chua-thien-khanh.jpg", hotspots: [] },
+    { name: "Miếu Nguyễn Hữu Dật", image: "mieu-nguyen-huu-dat.jpg", hotspots: [] },
+    { name: "Chùa Thủ Lễ", image: "chua-thu-le.jpg", hotspots: [] },
+    { name: "Đình Thủy Lập", image: "dinh-thuy-lap.jpg", hotspots: [] },
+    { name: "Hội nghị Nam Dương", image: "hoi-nghi-nam-duong.jpg", hotspots: [] },
+    { name: "Đình Thạch Bình", image: "dinh-thach-binh.jpg", hotspots: [] },
+    { name: "Lăng mộ và nhà thờ Trần Đình Bá", image: "lang-mo-tran-dinh-ba.jpg", hotspots: [] }
+];
+
+let panoramaViewer = null;
+
+const placeGrid = document.getElementById("placeGrid");
+const viewerSection = document.getElementById("viewerSection");
+const viewerNotice = document.getElementById("viewerNotice");
+const infoModal = document.getElementById("infoModal");
+
+/* Tạo các thẻ di tích và kiểm tra ảnh có tồn tại hay không. */
+function createPlaceCards() {
+    placeGrid.innerHTML = "";
+
+    vrPlaces.forEach((place, index) => {
+        const card = document.createElement("article");
+        card.className = "place-card";
+
+        const preview = document.createElement("div");
+        preview.className = "place-preview";
+        preview.innerHTML =
+            '<div><span class="placeholder-icon">◉</span><span>Đang kiểm tra ảnh 360°...</span></div>';
+
+        const info = document.createElement("div");
+        info.className = "place-info";
+
+        const title = document.createElement("h3");
+        title.textContent = place.name;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "open-viewer";
+        button.disabled = true;
+        button.textContent = "Đang kiểm tra ảnh...";
+
+        info.append(title, button);
+        card.append(preview, info);
+        placeGrid.appendChild(card);
+
+        const testImage = new Image();
+        testImage.onload = () => {
+            const thumbnail = document.createElement("img");
+            thumbnail.src = testImage.src;
+            thumbnail.alt = "Ảnh panorama " + place.name;
+            preview.replaceChildren(thumbnail);
+
+            button.disabled = false;
+            button.textContent = "Khám phá VR 360°";
+            button.addEventListener("click", () => openPlace(index));
+        };
+        testImage.onerror = () => {
+            preview.innerHTML =
+                '<div><span class="placeholder-icon">＋</span><span>Chưa có ảnh panorama 360°</span></div>';
+            button.disabled = true;
+            button.textContent = "Chưa có ảnh";
+        };
+        testImage.src = IMAGE_FOLDER + place.image;
+    });
+}
+
+/* Mở ảnh panorama của di tích được chọn. */
+function openPlace(index) {
+    const place = vrPlaces[index];
+    const imageUrl = IMAGE_FOLDER + place.image;
+
+    viewerSection.classList.add("active");
+    document.getElementById("viewerTitle").textContent = place.name;
+    viewerNotice.classList.remove("active");
+    viewerNotice.textContent = "";
+
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+
+    const testImage = new Image();
+
+    testImage.onload = () => {
+        /*
+         * Tỉ lệ 2:1 là chuẩn thường gặp của ảnh equirectangular.
+         * Với ảnh có tỉ lệ khác, vaov được tính theo kích thước ảnh.
+         * Nếu ảnh không phải ảnh equirectangular 360° đầy đủ,
+         * cần xuất lại đúng chế độ panorama 360° từ phần mềm nguồn.
+         */
+        const verticalFov = 360 * testImage.naturalHeight / testImage.naturalWidth;
+
+        panoramaViewer = pannellum.viewer("panorama", {
+            type: "equirectangular",
+            panorama: imageUrl,
+            autoLoad: true,
+            showZoomCtrl: true,
+            showFullscreenCtrl: true,
+            compass: false,
+            haov: 360,
+            vaov: Math.min(verticalFov, 180),
+            vOffset: 0,
+            hotSpots: place.hotspots || []
+        });
+
+        viewerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    testImage.onerror = () => {
+        viewerNotice.textContent =
+            "Không tải được ảnh. Hãy kiểm tra tên file và đường dẫn trong images/vr360/.";
+        viewerNotice.classList.add("active");
+    };
+
+    testImage.src = imageUrl;
+}
+
+/* Đóng trình xem. */
+function closeViewer() {
+    if (panoramaViewer) {
+        panoramaViewer.destroy();
+        panoramaViewer = null;
+    }
+    viewerSection.classList.remove("active");
+    placeGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* Đặt lại góc nhìn ban đầu. */
+function resetView() {
+    if (!panoramaViewer) return;
+    panoramaViewer.setPitch(0);
+    panoramaViewer.setYaw(0);
+    panoramaViewer.setHfov(100);
+}
+
+/*
+ * Hàm mở bảng thông tin cho hotspot.
+ * Có thể gọi hàm này trong clickHandlerFunc của từng hotspot.
+ */
+function showInfo(title, image, description) {
+    document.getElementById("infoTitle").textContent = title;
+    document.getElementById("infoDescription").textContent = description;
+
+    const infoImage = document.getElementById("infoImage");
+    if (image) {
+        infoImage.src = image;
+        infoImage.hidden = false;
+    } else {
+        infoImage.removeAttribute("src");
+        infoImage.hidden = true;
+    }
+
+    infoModal.classList.add("active");
+}
+
+function closeInfo() {
+    infoModal.classList.remove("active");
+}
+
+/* Sự kiện giao diện. */
+document.getElementById("resetViewButton").addEventListener("click", resetView);
+document.getElementById("closeViewerButton").addEventListener("click", closeViewer);
+document.getElementById("closeInfoButton").addEventListener("click", closeInfo);
+
+infoModal.addEventListener("click", event => {
+    if (event.target === infoModal) closeInfo();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeInfo();
+});
+
+createPlaceCards();
+</script>
+</body>
+</html>
