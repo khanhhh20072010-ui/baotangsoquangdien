@@ -199,9 +199,16 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
         lng: 107.510315,
         type: 'vanhoa',
         images: [
-    'images/Chùa Thủ Lễ/Chùa được xây dựng theo lối cổ lầu đặc sắc (Ảnh Journeys in Hue).jpg',
-    'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Bằng xếp hạng Di tích chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Di tích chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Chánh điện chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Tượng Phật Bà Quan Âm phía trước sân chùa (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Chùa Thủ Lễ với kiến trúc cổ kính (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Gian thờ tự trung tâm chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Cổng chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Bảng chỉ dẫn đến Di tích chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
     'images/Chùa Thủ Lễ/Phần chánh điện của chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
+    'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích kiến trúc nghệ thuật cấp tỉnh',
         
