@@ -691,5 +691,5 @@ const qrMarkup = qrSites.map(site => `
     }
 
     heartbeat();
-    setInterval(heartbeat, 20000);
+    setInterval(heartbeat, 5000);
 })();
