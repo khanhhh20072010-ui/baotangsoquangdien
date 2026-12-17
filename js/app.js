@@ -621,7 +621,7 @@ const qrMarkup = qrSites.map(site => `
     box.id = "visitor-counter";
 
     box.innerHTML = `
-        <div style="font-weight:700;margin-bottom:8px">
+        <div style="font-weight:700;margin-bottom:4px;font-size:11px">
             THỐNG KÊ TRUY CẬP
         </div>
         <div>👁 Tổng lượt truy cập: <b id="visit-total">...</b></div>
@@ -629,18 +629,18 @@ const qrMarkup = qrSites.map(site => `
     `;
 
     Object.assign(box.style, {
-        position: "fixed",
-        right: "18px",
-        bottom: "18px",
-        zIndex: "9999",
-        background: "#fff",
-        color: "#222",
-        padding: "12px 16px",
-        borderRadius: "10px",
-        boxShadow: "0 2px 12px #0003",
-        fontSize: "13px",
-        lineHeight: "1.8"
-    });
+    position: "fixed",
+    right: "18px",
+    top: "18px",
+    zIndex: "9999",
+    background: "#fff",
+    color: "#222",
+    padding: "7px 10px",
+    borderRadius: "8px",
+    boxShadow: "0 2px 8px #0002",
+    fontSize: "11px",
+    lineHeight: "1.5"
+});
 
     document.body.appendChild(box);
 
