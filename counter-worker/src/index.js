@@ -51,7 +51,11 @@ export class CounterDO {
     }
 
     if (request.method === "POST") {
-      const data = await request.json();
+  let data = {};
+
+  if (url.pathname === "/heartbeat" || url.pathname === "/leave") {
+    data = await request.json();
+  }
 
       if (url.pathname === "/visit") {
         total++;
