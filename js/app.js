@@ -691,5 +691,15 @@ const qrMarkup = qrSites.map(site => `
     }
 
     heartbeat();
-    setInterval(heartbeat, 5000);
+setInterval(heartbeat, 5000);
+
+// Báo Worker khi đóng tab hoặc rời trang
+window.addEventListener("pagehide", () => {
+    const data = new Blob(
+        [JSON.stringify({ id: visitorId })],
+        { type: "text/plain" }
+    );
+
+    navigator.sendBeacon(`${API}/leave`, data);
+});
 })();
