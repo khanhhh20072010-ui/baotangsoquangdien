@@ -612,3 +612,84 @@ const qrMarkup = qrSites.map(site => `
 
     }, 4500);
 })();
+/* THỐNG KÊ LƯỢT TRUY CẬP */
+(() => {
+    const API = "https://baotang-counter.khanhhh20072010.workers.dev";
+
+    // Tạo bảng hiển thị
+    const box = document.createElement("div");
+    box.id = "visitor-counter";
+
+    box.innerHTML = `
+        <div style="font-weight:700;margin-bottom:8px">
+            THỐNG KÊ TRUY CẬP
+        </div>
+        <div>👁 Tổng lượt truy cập: <b id="visit-total">...</b></div>
+        <div>🟢 Đang trực tuyến: <b id="visit-online">...</b></div>
+    `;
+
+    Object.assign(box.style, {
+        position: "fixed",
+        right: "18px",
+        bottom: "18px",
+        zIndex: "9999",
+        background: "#fff",
+        color: "#222",
+        padding: "12px 16px",
+        borderRadius: "10px",
+        boxShadow: "0 2px 12px #0003",
+        fontSize: "13px",
+        lineHeight: "1.8"
+    });
+
+    document.body.appendChild(box);
+
+    // Mã nhận diện phiên truy cập
+    let visitorId = sessionStorage.getItem("visitor_id");
+
+    if (!visitorId) {
+        visitorId = crypto.randomUUID();
+        sessionStorage.setItem("visitor_id", visitorId);
+    }
+
+    // Chỉ tăng lượt truy cập một lần mỗi phiên
+    if (!sessionStorage.getItem("counted")) {
+        fetch(`${API}/visit`, { method: "POST" })
+            .then(() => {
+                sessionStorage.setItem("counted", "1");
+                updateStats();
+            })
+            .catch(console.error);
+    }
+
+    // Cập nhật trạng thái trực tuyến
+    async function heartbeat() {
+        try {
+            await fetch(`${API}/heartbeat`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: visitorId })
+            });
+
+            updateStats();
+        } catch (error) {
+            console.error("Lỗi thống kê:", error);
+        }
+    }
+
+    // Lấy số liệu
+    async function updateStats() {
+        try {
+            const response = await fetch(`${API}/stats`);
+            const data = await response.json();
+
+            document.getElementById("visit-total").textContent = data.total;
+            document.getElementById("visit-online").textContent = data.online;
+        } catch (error) {
+            console.error("Không lấy được thống kê:", error);
+        }
+    }
+
+    heartbeat();
+    setInterval(heartbeat, 20000);
+})();
