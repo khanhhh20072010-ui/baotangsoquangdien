@@ -612,39 +612,15 @@ const qrMarkup = qrSites.map(site => `
 
     }, 4500);
 })();
-/* THỐNG KÊ LƯỢT TRUY CẬP */
+/* THỐNG KÊ LƯỢT TRUY CẬP TRÊN SIDEBAR */
 (() => {
     const API = "https://baotang-counter.khanhhh20072010.workers.dev";
 
-    // Tạo bảng hiển thị
-    const box = document.createElement("div");
-    box.id = "visitor-counter";
+    const totalElement = document.getElementById("visit-total");
+    const onlineElement = document.getElementById("visit-online");
 
-    box.innerHTML = `
-        <div style="font-weight:700;margin-bottom:4px;font-size:11px">
-            THỐNG KÊ TRUY CẬP
-        </div>
-        <div>👁 Tổng lượt truy cập: <b id="visit-total">...</b></div>
-        <div>🟢 Đang trực tuyến: <b id="visit-online">...</b></div>
-    `;
+    if (!totalElement || !onlineElement) return;
 
-    Object.assign(box.style, {
-    position: "fixed",
-    right: "18px",
-    top: "18px",
-    zIndex: "9999",
-    background: "#fff",
-    color: "#222",
-    padding: "7px 10px",
-    borderRadius: "8px",
-    boxShadow: "0 2px 8px #0002",
-    fontSize: "11px",
-    lineHeight: "1.5"
-});
-
-    document.body.appendChild(box);
-
-    // Mã nhận diện phiên truy cập
     let visitorId = sessionStorage.getItem("visitor_id");
 
     if (!visitorId) {
@@ -652,17 +628,18 @@ const qrMarkup = qrSites.map(site => `
         sessionStorage.setItem("visitor_id", visitorId);
     }
 
-    // Chỉ tăng lượt truy cập một lần mỗi phiên
-    if (!sessionStorage.getItem("counted")) {
-        fetch(`${API}/visit`, { method: "POST" })
-            .then(() => {
-                sessionStorage.setItem("counted", "1");
-                updateStats();
-            })
-            .catch(console.error);
+    async function updateStats() {
+        try {
+            const response = await fetch(`${API}/stats`);
+            const data = await response.json();
+
+            totalElement.textContent = data.total;
+            onlineElement.textContent = data.online;
+        } catch (error) {
+            console.error("Lỗi thống kê:", error);
+        }
     }
 
-    // Cập nhật trạng thái trực tuyến
     async function heartbeat() {
         try {
             await fetch(`${API}/heartbeat`, {
@@ -671,35 +648,29 @@ const qrMarkup = qrSites.map(site => `
                 body: JSON.stringify({ id: visitorId })
             });
 
-            updateStats();
+            await updateStats();
         } catch (error) {
-            console.error("Lỗi thống kê:", error);
+            console.error("Lỗi heartbeat:", error);
         }
     }
 
-    // Lấy số liệu
-    async function updateStats() {
-        try {
-            const response = await fetch(`${API}/stats`);
-            const data = await response.json();
-
-            document.getElementById("visit-total").textContent = data.total;
-            document.getElementById("visit-online").textContent = data.online;
-        } catch (error) {
-            console.error("Không lấy được thống kê:", error);
-        }
+    if (!sessionStorage.getItem("counted")) {
+        fetch(`${API}/visit`, { method: "POST" })
+            .then(() => {
+                sessionStorage.setItem("counted", "1");
+                updateStats();
+            });
     }
 
     heartbeat();
-setInterval(heartbeat, 5000);
+    setInterval(heartbeat, 5000);
 
-// Báo Worker khi đóng tab hoặc rời trang
-window.addEventListener("pagehide", () => {
-    const data = new Blob(
-        [JSON.stringify({ id: visitorId })],
-        { type: "text/plain" }
-    );
+    window.addEventListener("pagehide", () => {
+        const data = new Blob(
+            [JSON.stringify({ id: visitorId })],
+            { type: "text/plain" }
+        );
 
-    navigator.sendBeacon(`${API}/leave`, data);
-});
+        navigator.sendBeacon(`${API}/leave`, data);
+    });
 })();
