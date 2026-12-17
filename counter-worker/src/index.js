@@ -47,7 +47,7 @@ export class CounterDO {
     let online = await this.ctx.storage.get("online") || {};
 
     for (const [id, time] of Object.entries(online)) {
-      if (now - time > 60000) delete online[id];
+      if (now - time > 10000) delete online[id];
     }
 
     if (request.method === "POST") {
