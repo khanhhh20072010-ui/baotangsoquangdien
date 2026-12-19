@@ -368,6 +368,12 @@ Tiền đường được xây dựng bằng xi măng cốt thép, kết hợp k
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Phía trước khu lăng mộ (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/a4p39Mlw5C8'
+    }
+],  
         address: 'Lăng mộ tọa lạc tại làng Phú Lễ, xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế. Nhà thờ, tức từ đường danh nhân Phò Nam ninh Trần Đình Bá, tọa lạc tại làng Hiền Lương, xã Phong Hiền, huyện Phong Điền, tỉnh Thừa Thiên Huế. Theo tài liệu, hai địa điểm do UBND huyện Quảng Điền và UBND huyện Phong Điền quản lý.',
         history: `Di tích gắn với cuộc đời và hành trạng của Đông Các Đại học sĩ Trần Đình Bá (1867–1933), còn gọi là Trần Đình Bách, tự Phước Trang, hiệu Tân Phủ. Ông sinh ra và lớn lên tại làng Hiền Lương, trong một gia đình làm nghề rèn. Thân phụ là Trần Văn Chương, từng giữ chức Chánh đội trưởng đội rèn dưới triều Thiệu Trị và Tự Đức; thân mẫu là Hoàng Thị Hòa. Từ nhỏ, ông ham học và theo học Tiến sĩ Trần Đạo Tiềm ở làng Đông Lâm Hạ. Năm 1897, ông đỗ Cử nhân và vào học tại Quốc Tử Giám. Năm 1898, ông đỗ Phó bảng trong kỳ thi Hội.
 
