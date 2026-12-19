@@ -23,7 +23,7 @@ window.sites = [
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://www.youtube.com/embed/IYr8bAuWjr0'
+        src: 'https://youtube.com/embed/op5hBzbOIq4'
     }
 ],        
         category: 'Di tích lịch sử cấp Quốc gia',
@@ -67,7 +67,7 @@ Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, 
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://youtube.com/embed/LMLgPvZO3w0'
+        src: 'https://youtube.com/embed/ZK7Oiu4fASk'
     }
 ],    
         category: 'Di tích kiến trúc nghệ thuật cấp Quốc gia',
@@ -107,7 +107,7 @@ Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 thá
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://youtube.com/embed/Is6HD-vChjA'
+        src: 'https://youtube.com/embed/5lkXX7OyT64'
     }
 ], 
         address: 'Làng Bác Vọng, thôn Bác Vọng Đông, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế). Miếu thờ nằm cách lăng mộ khoảng một ki-lô-mét về phía Tây, hướng ra bến đò Quai Vạc, còn gọi là đò Ba Bến.',
@@ -150,6 +150,12 @@ Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm l�
     'images/Chùa Thiện Khánh/Chuông chùa Thiện Khánh (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử văn hóa cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/ysVXO2x5WPU'
+    }
+], 
         address: 'Làng Bác Vọng Tây, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Phú, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Chùa Thiện Khánh (còn gọi là chùa Bác Vọng Tây) tọa lạc bên bờ Bắc sông Bồ, ngay phía trước khu vực phủ chính Bác Vọng xưa. Dù chưa có tài liệu khẳng định chính xác năm khởi dựng, nhưng theo các nguồn sử liệu và giới nghiên cứu, chùa được xây dựng vào khoảng năm 1712, khi chúa Nguyễn Phúc Chu – một vị chúa rất sùng bái đạo Phật – dời thủ phủ xứ Đàng Trong về Bác Vọng (giai đoạn 1712–1738). Trong sách “Đại Nam nhất thống chí”, chùa được ghi nhận là một trong 36 ngôi chùa tiêu biểu của phủ Thừa Thiên.
 
@@ -178,7 +184,7 @@ Bên cạnh giá trị khảo cổ và tôn giáo gắn với dấu tích thủ 
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://youtube.com/embed/CZSpiUO_KRI'
+        src: 'https://youtube.com/embed/kDa9LP-NQmo'
     }
 ], 
         address: 'Thôn Phước Yên, xã Quảng Điền, thành phố Huế (địa chỉ cũ: thôn Phước Yên, xã Quảng Thọ, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
@@ -211,7 +217,12 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
     'images/Chùa Thủ Lễ/Chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích kiến trúc nghệ thuật cấp tỉnh',
-        
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/oZRr5fvGCY8'
+    }
+], 
         address: 'Khu vực Thủ Lễ Nam, xã Quảng Điền, thành phố Huế (địa chỉ cũ: khu vực Thủ Lễ Nam, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Chùa Thủ Lễ tọa lạc tại khu vực Thủ Lễ Nam, nằm trong quần thể di tích làng cổ Thủ Lễ kề bên phá Tam Giang. Làng Thủ Lễ được hình thành vào khoảng giữa thời Lê (trước năm 1558), cùng với quá trình lập ấp và ổn định đời sống, dân làng đã chung tay dựng chùa để đáp ứng nhu cầu sinh hoạt tâm linh, tín ngưỡng. Ngôi chùa gắn liền với truyền thuyết về tượng Phật lồi, phản ánh dấu ấn giao thoa văn hóa Việt – Chăm trong tiến trình khai phá vùng đất Thuận Hóa.
 
@@ -242,7 +253,7 @@ Cùng với Đình Thủ Lễ (Di tích cấp Quốc gia), Chùa Thủ Lễ tạ
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://youtube.com/embed/lYKs0agNd7I'
+        src: 'https://youtube.com/embed/s6miG0KktG8'
     }
 ], 
         address: 'Thôn Thủy Lập, xã Đan Điền, thành phố Huế (địa chỉ cũ: làng Thủy Lập, xã Quảng Lợi, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
@@ -279,7 +290,7 @@ Trong thời kỳ chống Mỹ, giai đoạn 1965–1968, đình tiếp tục l�
         videos: [
     {
         title: 'Video tư liệu',
-        src: 'https://youtube.com/embed/BDypEnhT3R4'
+        src: 'https://youtube.com/embed/0HbT5aZqnC0'
     }
 ],    
         address: 'Thôn Nam Dương, xã Đan Điền, thành phố Huế (địa chỉ cũ: xã Quảng Vinh, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
@@ -313,6 +324,12 @@ Nhà bia được xây dựng theo mô-típ kiến trúc cung đình truyền th
     'images/Đình Thạch Bình/Cận cảnh kiến trúc mái đình (Ảnh HS tự chụp).jpg',
 ],
         category: 'Di tích lịch sử cấp tỉnh',
+        videos: [
+    {
+        title: 'Video tư liệu',
+        src: 'https://youtube.com/embed/LUiU-mXVZbw'
+    }
+],   
         address: 'Thôn Thạch Bình, xã Quảng Điền, thành phố Huế (địa chỉ cũ: làng Thạch Bình, thị trấn Sịa, huyện Quảng Điền, tỉnh Thừa Thiên Huế).',
         history: `Trước năm 1945, Thạch Bình là một trong năm làng thuộc địa bàn Ngũ xã gồm Thủ Lễ, Khuông Phò, Thạch Bình, Tráng Lực và An Gia, có địa vực cư trú kéo dài theo dải cồn cát ven biển đến đầm phá Tam Giang. Trước khi người Việt đến tụ cư, vùng đất này là nơi sinh sống của các lớp cư dân bản địa. Sau năm 1306, Thuận Hóa sáp nhập vào Đại Việt, mở đầu các đợt di dân vào Nam khai phá. Theo ghi chép của Ô châu cận lục, vào thế kỷ XVI, Thạch Bình đã có tên trên bản đồ hành chính Thuận Hóa với tư cách một xã thuộc huyện Đan Điền, phủ Triệu Phong. Do tư liệu bị hư hại bởi lụt bão và chiến tranh, không thể xác định chính xác thời điểm tụ cư lập làng.
 
