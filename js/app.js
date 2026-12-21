@@ -500,7 +500,7 @@ const qrSites = [
     },
     {
         name: 'Chùa Thiện Khánh',
-        image: 'images/qr/chùa Thiện Khánh.png'
+        image: 'images/qr/Chùa Thiện Khánh.png'
     },
     {
         name: 'Miếu thờ Nguyễn Hữu Dật',
