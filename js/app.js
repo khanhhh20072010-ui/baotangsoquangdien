@@ -307,29 +307,75 @@ function loadSurveyStats() {
   if (!stats) return;
 
   window.surveyStatsCallback = function(data) {
-    let html = `
-      <h3>THỐNG KÊ KHẢO SÁT</h3>
-      <p><strong>Tổng số lượt đánh giá:</strong> ${data.total}</p>
-      <h4>Đánh giá giao diện</h4>
+    const escapeHTML = value =>
+      String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+
+    function renderRating(title, ratings) {
+      const entries = Object.entries(ratings || {});
+      const total = entries.reduce((sum, item) => sum + item[1], 0);
+
+      if (!total) {
+        return `<section class="survey-chart">
+          <h4>${title}</h4>
+          <p>Chưa có dữ liệu.</p>
+        </section>`;
+      }
+
+      return `
+        <section class="survey-chart">
+          <h4>${title}</h4>
+          ${entries.map(([name, count]) => {
+            const percent = Math.round(count / total * 100);
+
+            return `
+              <div class="survey-rating">
+                <div class="survey-rating-info">
+                  <span>${escapeHTML(name)}</span>
+                  <strong>${count} lượt · ${percent}%</strong>
+                </div>
+                <div class="survey-bar">
+                  <div class="survey-bar-fill"
+                       style="width:${percent}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+      `;
+    }
+
+    stats.innerHTML = `
+      <div class="survey-stats-heading">
+        <span class="survey-stats-label">KẾT QUẢ KHẢO SÁT</span>
+        <h3>Ý KIẾN CỘNG ĐỒNG</h3>
+        <div class="survey-total">${data.total || 0}</div>
+        <p>Tổng số lượt đánh giá</p>
+      </div>
+
+      ${renderRating('Đánh giá giao diện', data.interface)}
+      ${renderRating('Đánh giá nội dung', data.content)}
+
+      <p class="survey-updated">
+        Số liệu được cập nhật tự động mỗi 10 giây.
+      </p>
     `;
-
-    for (const [rating, count] of Object.entries(data.interface)) {
-      html += `<p>${rating}: <strong>${count}</strong> lượt</p>`;
-    }
-
-    html += '<h4>Đánh giá nội dung</h4>';
-
-    for (const [rating, count] of Object.entries(data.content)) {
-      html += `<p>${rating}: <strong>${count}</strong> lượt</p>`;
-    }
-
-    stats.innerHTML = html;
   };
 
   const script = document.createElement('script');
-  script.src = SURVEY_API + '?callback=surveyStatsCallback&t=' + Date.now();
+  script.src = SURVEY_API +
+    '?callback=surveyStatsCallback&t=' + Date.now();
+
+  script.onload = () => script.remove();
+
   script.onerror = () => {
-    stats.innerHTML = '<h3>THỐNG KÊ KHẢO SÁT</h3><p>Không thể tải dữ liệu.</p>';
+    script.remove();
+    stats.innerHTML = '<p>Không thể tải dữ liệu thống kê.</p>';
   };
 
   document.body.appendChild(script);
@@ -368,6 +414,9 @@ if ($('surveyForm')) {
 
 // Tải thống kê khi mở trang
 loadSurveyStats();
+
+// Tự động cập nhật mỗi 10 giây
+setInterval(loadSurveyStats, 10000);
 
 renderCards();
 
