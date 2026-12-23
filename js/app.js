@@ -299,16 +299,75 @@ document.querySelectorAll('.side-nav a').forEach(a => {
   );
 });
 
+const SURVEY_API = 'https://script.google.com/macros/s/AKfycbxmgXuu0znCzbAZ4rYtjyHRCE0x3Df0F1VU2N2PyULnhCuAQos3t63qzNL-iaJLC4F5hg/exec';
+
+// Tải thống kê khảo sát
+function loadSurveyStats() {
+  const stats = $('surveyStats');
+  if (!stats) return;
+
+  window.surveyStatsCallback = function(data) {
+    let html = `
+      <h3>THỐNG KÊ KHẢO SÁT</h3>
+      <p><strong>Tổng số lượt đánh giá:</strong> ${data.total}</p>
+      <h4>Đánh giá giao diện</h4>
+    `;
+
+    for (const [rating, count] of Object.entries(data.interface)) {
+      html += `<p>${rating}: <strong>${count}</strong> lượt</p>`;
+    }
+
+    html += '<h4>Đánh giá nội dung</h4>';
+
+    for (const [rating, count] of Object.entries(data.content)) {
+      html += `<p>${rating}: <strong>${count}</strong> lượt</p>`;
+    }
+
+    stats.innerHTML = html;
+  };
+
+  const script = document.createElement('script');
+  script.src = SURVEY_API + '?callback=surveyStatsCallback&t=' + Date.now();
+  script.onerror = () => {
+    stats.innerHTML = '<h3>THỐNG KÊ KHẢO SÁT</h3><p>Không thể tải dữ liệu.</p>';
+  };
+
+  document.body.appendChild(script);
+}
+
+// Gửi khảo sát
 if ($('surveyForm')) {
-  $('surveyForm').addEventListener('submit', e => {
+  $('surveyForm').addEventListener('submit', async e => {
     e.preventDefault();
 
-    if ($('surveyNotice')) {
-      $('surveyNotice').textContent =
-        'Đây là giao diện minh họa, chưa gửi dữ liệu khảo sát.';
+    const form = e.target;
+    const notice = $('surveyNotice');
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    notice.textContent = 'Đang gửi đánh giá...';
+
+    try {
+      await fetch(SURVEY_API, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new URLSearchParams(new FormData(form))
+      });
+
+      notice.textContent = 'Cảm ơn bạn! Đánh giá đã được gửi.';
+      form.reset();
+
+      setTimeout(loadSurveyStats, 2000);
+    } catch (error) {
+      notice.textContent = 'Gửi đánh giá thất bại. Vui lòng thử lại.';
+    } finally {
+      button.disabled = false;
     }
   });
 }
+
+// Tải thống kê khi mở trang
+loadSurveyStats();
 
 renderCards();
 
