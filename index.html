@@ -609,13 +609,47 @@
 <div class="page-panel" data-page="survey"><section class="survey-section section-block" id="survey">
 <div class="survey-copy"><span class="eyebrow">CÙNG HOÀN THIỆN BẢO TÀNG</span><h2>Ý kiến của bạn<br/><em>rất có ý nghĩa.</em></h2><p>Khu vực tiếp nhận đánh giá về giao diện, nội dung và trải nghiệm sử dụng bảo tàng số.</p><div class="survey-decoration">QD<span>✳</span></div></div>
 <form class="survey-form" id="surveyForm">
-<h3>Khảo sát trải nghiệm</h3><p class="form-subtitle">GIAO DIỆN MINH HỌA PHIẾU ĐÁNH GIÁ</p>
-<label>Đánh giá giao diện<select><option>Chọn mức đánh giá</option><option>Rất hài lòng</option><option>Hài lòng</option><option>Bình thường</option><option>Chưa hài lòng</option></select></label>
-<label>Đánh giá nội dung<select><option>Chọn mức đánh giá</option><option>Rất hữu ích</option><option>Hữu ích</option><option>Bình thường</option><option>Cần bổ sung</option></select></label>
-<label>Ý kiến đóng góp<textarea placeholder="Chia sẻ ý kiến của bạn..." rows="3"></textarea></label>
-<button class="btn btn-primary" type="submit">Gửi đánh giá <span>↗</span></button>
-<small id="surveyNotice">Bản giao diện minh họa – chưa kết nối hệ thống thu thập dữ liệu.</small>
+  <h3>Khảo sát trải nghiệm</h3>
+  <p class="form-subtitle">PHIẾU ĐÁNH GIÁ BẢO TÀNG SỐ</p>
+
+  <label>
+    Đánh giá giao diện
+    <select name="interface" required>
+      <option value="">Chọn mức đánh giá</option>
+      <option value="Rất hài lòng">Rất hài lòng</option>
+      <option value="Hài lòng">Hài lòng</option>
+      <option value="Bình thường">Bình thường</option>
+      <option value="Chưa hài lòng">Chưa hài lòng</option>
+    </select>
+  </label>
+
+  <label>
+    Đánh giá nội dung
+    <select name="content" required>
+      <option value="">Chọn mức đánh giá</option>
+      <option value="Rất hữu ích">Rất hữu ích</option>
+      <option value="Hữu ích">Hữu ích</option>
+      <option value="Bình thường">Bình thường</option>
+      <option value="Cần bổ sung">Cần bổ sung</option>
+    </select>
+  </label>
+
+  <label>
+    Ý kiến đóng góp
+    <textarea name="comment" placeholder="Chia sẻ ý kiến của bạn..." rows="3"></textarea>
+  </label>
+
+  <button class="btn btn-primary" type="submit">
+    Gửi đánh giá <span>↗</span>
+  </button>
+
+  <small id="surveyNotice">Ý kiến của bạn sẽ được ghi nhận để cải thiện bảo tàng số.</small>
 </form>
+
+<div id="surveyStats" class="survey-stats">
+  <h3>THỐNG KÊ KHẢO SÁT</h3>
+  <p>Đang tải dữ liệu khảo sát...</p>
+</div>
 </section></div>
 </main>
 <footer class="site-footer">
