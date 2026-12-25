@@ -190,20 +190,28 @@ function showSite(s) {
       </section>
 
       <section class="detail-block wide detail-placeholder">
-        <span class="eyebrow">07 · THUYẾT MINH</span>
-        <h2>Thuyết minh tự động bằng AI</h2>
+  <span class="eyebrow">07 · THUYẾT MINH</span>
+  <h2>Thuyết minh tự động bằng AI</h2>
 
-        <div class="audio-placeholder">
-          <span class="audio-play">▶</span>
-          <div>
-            <strong>${escapeHTML(s.name)}</strong>
-            <small>KHU VỰC GIAO DIỆN TRÌNH PHÁT THUYẾT MINH</small>
-          </div>
-          <span class="audio-duration">--:--</span>
-        </div>
-      </section>
-
+  <div class="audio-player">
+    <div class="audio-player-info">
+      <span class="audio-icon">♫</span>
+      <div>
+        <strong>${escapeHTML(s.name)}</strong>
+        <small>THUYẾT MINH DI TÍCH</small>
+      </div>
     </div>
+
+    ${
+      s.audio
+        ? `<audio controls preload="none" class="site-audio">
+             <source src="${escapeHTML(s.audio)}" type="audio/mpeg">
+             Trình duyệt không hỗ trợ phát âm thanh.
+           </audio>`
+        : '<p class="media-empty">Chưa có file thuyết minh cho di tích này.</p>'
+    }
+  </div>
+</section>
   `;
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
