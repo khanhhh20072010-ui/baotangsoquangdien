@@ -672,7 +672,359 @@
 <div class="qr-copy"><span class="eyebrow">QUÉT ĐỂ KHÁM PHÁ</span><h3>Mỗi địa điểm – một mã QR riêng</h3><p>Khu vực dành cho mã QR và đường dẫn đến hồ sơ giới thiệu tương ứng của từng di tích.</p><span class="placeholder-label">KHU VỰC HIỂN THỊ MÃ QR</span></div>
 </div>
 </section></div>
-<div class="page-panel" data-page="games"><section class="game-section section-block" id="games">
+<div class="page-panel" data-page="games">
+<section class="game-section section-block" id="games">
+
+<div class="section-heading">
+  <div>
+    <span class="eyebrow">HỌC MÀ CHƠI · CHƠI MÀ HỌC</span>
+    <h2>Trò chơi tương tác lịch sử</h2>
+  </div>
+  <p>Khám phá lịch sử và tìm hiểu những giá trị di sản tại Quảng Điền.</p>
+</div>
+
+<div class="game-grid">
+  <article class="game-card">
+    <div class="game-symbol">?</div>
+    <span>THỬ THÁCH 01</span>
+    <h3>Trắc nghiệm di tích Quảng Điền</h3>
+    <p>28 câu hỏi về lịch sử, kiến trúc và các di tích tiêu biểu tại Quảng Điền.</p>
+    <a href="#quiz-game">Bắt đầu thử thách <b>→</b></a>
+  </article>
+
+  <article class="game-card">
+    <div class="game-symbol">▦</div>
+    <span>THỬ THÁCH 02</span>
+    <h3>Ô chữ di sản</h3>
+    <p>Giao diện giải mã từ khóa lịch sử.</p>
+    <a href="/games">Khu vực trò chơi <b>→</b></a>
+  </article>
+
+  <article class="game-card">
+    <div class="game-symbol">⌖</div>
+    <span>THỬ THÁCH 03</span>
+    <h3>Săn tìm di tích</h3>
+    <p>Giao diện thử thách khám phá địa điểm.</p>
+    <a href="/games">Khu vực trò chơi <b>→</b></a>
+  </article>
+</div>
+
+<!-- GAME TRẮC NGHIỆM 28 CÂU -->
+<div class="quiz-box" id="quiz-game">
+  <div class="quiz-top">
+    <span class="quiz-tag">THỬ THÁCH KIẾN THỨC DI SẢN</span>
+    <h3>Trắc nghiệm di tích Quảng Điền</h3>
+    <p>Khám phá và kiểm tra kiến thức về các di tích lịch sử tại Quảng Điền.</p>
+  </div>
+
+  <div id="quiz-start" class="quiz-start">
+    <div class="quiz-icon">?</div>
+    <h3>Sẵn sàng thử thách?</h3>
+    <p>28 câu hỏi · 4 phương án · Tính điểm sau khi hoàn thành</p>
+    <button onclick="startQuiz()" class="quiz-btn">Bắt đầu làm bài →</button>
+  </div>
+
+  <div id="quiz-content" style="display:none">
+    <div class="quiz-info">
+      <span id="quiz-number">Câu 1/28</span>
+      <span id="quiz-score">Điểm: 0</span>
+    </div>
+    <div class="quiz-progress"><div id="quiz-progress-bar"></div></div>
+    <h3 id="quiz-question"></h3>
+    <div id="quiz-options" class="quiz-options"></div>
+    <div id="quiz-feedback"></div>
+    <button id="quiz-next" class="quiz-btn" onclick="nextQuestion()" style="display:none">Câu tiếp theo →</button>
+  </div>
+
+  <div id="quiz-result" style="display:none" class="quiz-result">
+    <div class="quiz-icon">✓</div>
+    <span class="quiz-tag">HOÀN THÀNH THỬ THÁCH</span>
+    <h3>Kết quả của bạn</h3>
+    <div id="quiz-final-score" class="quiz-final-score"></div>
+    <p id="quiz-result-text"></p>
+    <button onclick="startQuiz()" class="quiz-btn">Làm lại từ đầu ↻</button>
+  </div>
+</div>
+
+<style>
+.quiz-box {
+  max-width:850px;
+  margin:50px auto 30px;
+  padding:30px;
+  background:#fffdf9;
+  border:1px solid var(--line);
+  scroll-margin-top:30px;
+}
+.quiz-top {margin-bottom:28px}
+.quiz-tag {
+  color:#a17b40;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+.quiz-top h3 {
+  font:600 27px 'Playfair Display',serif;
+  margin:10px 0;
+}
+.quiz-top p,.quiz-start p,.quiz-result p {
+  color:#758078;
+  font-size:13px;
+  line-height:1.7;
+}
+.quiz-start,.quiz-result {
+  text-align:center;
+  padding:35px 10px;
+}
+.quiz-icon {
+  width:65px;
+  height:65px;
+  margin:0 auto 18px;
+  display:grid;
+  place-items:center;
+  background:#e9ede5;
+  color:var(--green);
+  font:600 34px 'Playfair Display',serif;
+}
+.quiz-start h3,.quiz-result h3 {
+  font:600 25px 'Playfair Display',serif;
+}
+.quiz-btn {
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:13px 24px;
+  margin-top:20px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+.quiz-btn:hover {background:#a17b40}
+.quiz-info {
+  display:flex;
+  justify-content:space-between;
+  color:#758078;
+  font-size:12px;
+  font-weight:700;
+}
+.quiz-progress {
+  height:7px;
+  background:#e9ede5;
+  margin:13px 0 28px;
+  overflow:hidden;
+}
+#quiz-progress-bar {
+  height:100%;
+  width:0;
+  background:#a17b40;
+  transition:width .3s;
+}
+#quiz-question {
+  font:600 20px 'Playfair Display',serif;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+.quiz-options {
+  display:grid;
+  gap:11px;
+}
+.quiz-option {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  width:100%;
+  padding:15px;
+  text-align:left;
+  background:#fff;
+  border:1px solid var(--line);
+  color:#39483f;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.6;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color:#a17b40;
+  background:#faf7ef;
+}
+.quiz-option:disabled {cursor:default}
+.quiz-option.correct {
+  background:#e9f3e8;
+  border-color:#4d8954;
+}
+.quiz-option.wrong {
+  background:#f9e9e6;
+  border-color:#bd6256;
+}
+.quiz-letter {
+  min-width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  background:#e9ede5;
+  font-weight:700;
+}
+#quiz-feedback {
+  margin-top:18px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.6;
+}
+#quiz-next {display:block;margin-left:auto}
+.quiz-final-score {
+  font:600 48px 'Playfair Display',serif;
+  color:#a17b40;
+  margin:20px 0;
+}
+@media(max-width:600px) {
+  .quiz-box {padding:18px}
+  .quiz-top h3 {font-size:23px}
+  #quiz-question {font-size:17px}
+  .quiz-option {font-size:12px}
+}
+</style>
+
+<script>
+const quizQuestions = [
+{q:"Khu lưu niệm Đại tướng Nguyễn Chí Thanh tọa lạc tại địa chỉ (cũ) nào sau đây?",a:["Thôn Nam Dương, xã Quảng Vinh, huyện Quảng Điền","Thôn Niêm Phò, xã Quảng Thọ, huyện Quảng Điền","Thôn Thành Trung, xã Quảng Thành, huyện Quảng Điền","Thôn Thủy Lập, xã Quảng Lợi, huyện Quảng Điền"],c:1},
+{q:"Nguyên mẫu ban đầu của Khu lưu niệm Đại tướng Nguyễn Chí Thanh là ngôi nhà rường do ai xây dựng?",a:["Cụ Nguyễn Hán (thân sinh của Đại tướng)","Đại tướng Nguyễn Chí Thanh","Thượng tướng Nguyễn Chí Vịnh","Nhân dân thôn Niêm Phò"],c:0},
+{q:"Khu lưu niệm Đại tướng Nguyễn Chí Thanh đã được Bộ Văn hóa, Thể thao và Du lịch xếp hạng là loại di tích nào?",a:["Di tích kiến trúc nghệ thuật cấp Quốc gia","Di tích lịch sử cách mạng cấp tỉnh","Di tích lịch sử cấp Quốc gia","Di sản văn hóa phi vật thể quốc gia"],c:2},
+{q:"Công trình nào trong Khu lưu niệm Đại tướng Nguyễn Chí Thanh có chức năng ghi tóm tắt tiểu sử và sự nghiệp lừng lẫy của Đại tướng?",a:["Nhà trưng bày","Nhà bia tưởng niệm","Tiền đường","Hậu tẩm"],c:1},
+{q:"Khu lưu niệm Đại tướng Nguyễn Chí Thanh được xem là gì của Cách mạng tại xã Quảng Điền?",a:["“Địa chỉ đỏ” của Cách mạng","“Bảo tàng dưới lòng đất”","“Trọng trấn quân sự”","“Hậu cứ kinh tế”"],c:0},
+{q:"Đình làng Thủ Lễ tọa lạc tại địa chỉ (cũ) nào sau đây?",a:["Thôn Phố Nam, xã Quảng Thành, huyện Quảng Điền","Số 43 đường Trần Trùng Quang, thị trấn Sịa, huyện Quảng Điền","Làng Bác Vọng, xã Quảng Phú, huyện Quảng Điền","Thôn Niêm Phò, xã Quảng Thọ, huyện Quảng Điền"],c:1},
+{q:"Đình làng Thủ Lễ phụng thờ Thành Hoàng Bản Thổ và bao nhiêu vị khai canh của làng?",a:["4 vị khai canh","6 vị khai canh","8 vị khai canh","10 vị khai canh"],c:2},
+{q:"Tên gọi đình “Thủ Lễ” mang ý nghĩa gì?",a:["Bảo vệ vùng biên","Giữ gìn lễ nghĩa","Đoàn kết dân làng","Cầu mùa bội thu"],c:1},
+{q:"Kết cấu nhà rường Huế hoàn chỉnh của Đình làng Thủ Lễ hiện nay gồm bao nhiêu gian, bao nhiêu chái và bao nhiêu cột gỗ lớn?",a:["3 gian 2 chái, 36 cột gỗ lớn","5 gian 2 chái, 48 cột gỗ lớn","3 gian 2 chái, 24 cột gỗ lớn","5 gian 2 chái, 32 cột gỗ lớn"],c:1},
+{q:"Đình làng Thủ Lễ nằm ở vị trí giao thoa, kết nối giữa hai trung tâm chính trị - quân sự vang bóng một thời nào?",a:["Thành Hóa Châu và Phủ Phước Yên","Thành cổ Quảng Trị và Kinh thành Huế","Phú Xuân và Ái Tử","Thành Cụt và Bãi Nổi"],c:0},
+{q:"Đình làng Thủ Lễ được Bộ Văn hóa - Thông tin xếp hạng là loại di tích nào?",a:["Di tích lịch sử cách mạng cấp tỉnh","Di tích kiến trúc nghệ thuật cấp Quốc gia","Di tích khảo cổ học cấp Quốc gia","Di tích lịch sử cấp tỉnh"],c:1},
+{q:"Hoạt động truyền thống nào thường diễn ra tại sân Đình làng Thủ Lễ nhằm gìn giữ tinh thần thượng võ?",a:["Hội đua ghe","Hát Bả Trạo","Hội vật truyền thống","Lễ tế Bà Tơ"],c:2},
+{q:"Di tích lịch sử cách mạng địa điểm Hội nghị Nam Dương tọa lạc tại địa chỉ (cũ) nào?",a:["Thôn Nam Dương, xã Quảng Vinh, huyện Quảng Điền","Thôn Niêm Phò, xã Quảng Thọ, huyện Quảng Điền","Thôn Thủy Lập, xã Quảng Lợi, huyện Quảng Điền","Thôn Thành Trung, xã Quảng Thành, huyện Quảng Điền"],c:0},
+{q:"Ai là người đã chủ trì Hội nghị Tỉnh ủy tại thôn Nam Dương sau khi mặt trận Huế bị vỡ?",a:["Đồng chí Nguyễn Chí Thanh","Đồng chí Nguyễn Sơn","Đồng chí Trần Quý Hai","Đồng chí Hoàng Anh"],c:0},
+{q:"Công trình nhà bia tưởng niệm Hội nghị Nam Dương được đặt trong khuôn viên của địa điểm nào?",a:["Sân đình làng Nam Dương","Khuôn viên trường học cũ của thôn Nam Dương","Bên bờ sông Bồ gần bến đò Quai Vạc","Trung tâm thị trấn Sịa"],c:1},
+{q:"Câu nói đanh thép nào của đồng chí Nguyễn Chí Thanh được khắc chìm bằng chữ sơn vàng trên tấm bia đá tại Di tích Hội nghị Nam Dương?",a:["“Quyết tử cho Tổ quốc quyết sinh”","“Mất đất chưa phải là mất nước, chúng ta cần phải tranh thủ từng thôn, từng người dân, chết không rời cơ sở, chúng ta nhất định thắng”","“Không có gì quý hơn độc lập, tự do”","“Toàn dân đoàn kết, kháng chiến nhất định thành công”"],c:1},
+{q:"Mục đích chính của Hội nghị Tỉnh ủy tại Nam Dương là gì?",a:["Khai hoang phục hóa, phát triển kinh tế","Kiểm điểm, rút kinh nghiệm và củng cố lực lượng kháng chiến","Tổ chức lễ hội Sóng nước Tam Giang","Thành lập huyện ủy Quảng Điền"],c:1},
+{q:"Di tích Hội nghị Nam Dương được UBND tỉnh Thừa Thiên Huế xếp hạng là loại di tích nào?",a:["Di tích lịch sử cách mạng cấp tỉnh","Di tích kiến trúc nghệ thuật cấp Quốc gia","Di tích lịch sử cấp Quốc gia","Di tích văn hóa tâm linh cấp tỉnh"],c:0},
+{q:"Lăng mộ Đặng Hữu Phổ hiện nay tọa lạc tại địa bàn nào của thành phố Huế?",a:["Làng Bác Vọng, xã Đan Điền, thành phố Huế","Thôn Phố Nam, phường Hóa Châu, thành phố Huế","Thị trấn Sịa, xã Quảng Điền, thành phố Huế","Thôn Thành Trung, phường Hóa Châu, thành phố Huế"],c:0},
+{q:"Đặng Hữu Phổ cùng cha là Đặng Huy Cát và đại thần Tôn Thất Thuyết đã chiêu mộ nghĩa quân nào để đánh Pháp hưởng ứng dụ Cần Vương?",a:["Nghĩa quân Lam Sơn","Nghĩa quân Đoàn kiệt","Nghĩa quân Cần Vương","Nghĩa quân Bãi Sậy"],c:1},
+{q:"Ngôi mộ của Đặng Hữu Phổ được đặt nằm cạnh mộ của mẹ ông, người có thân phận là ai?",a:["Công chúa Tĩnh Hòa (con gái thứ 34 của Vua Minh Mạng)","Công chúa Ngọc Hân","Công chúa Huyền Trân","Thái hậu Từ Dũ"],c:0},
+{q:"Nhân dân làng Bác Vọng đã lập miếu thờ ngay tại nơi Đặng Hữu Phổ hy sinh với tên gọi là gì?",a:["Miếu Bà Tơ","Thị độc miếu","Miếu Thành Hoàng","Miếu Quan Đế"],c:1},
+{q:"Trước mặt ngôi miếu thờ Đặng Hữu Phổ là bến đò nào bên bờ sông Bồ?",a:["Bến đò Cồn Tộc","Bến đò Quai Vạc (đò 3 bến)","Bến đò Thanh Hà","Bến đò Kim Đôi"],c:1},
+{q:"Trong đợt tu bổ, tôn tạo miếu thờ Đặng Hữu Phổ, vì sao cốt nền sân miếu lại được nâng cao bằng bê tông?",a:["Để mở rộng nơi tổ chức lễ hội đua ghe","Nhằm hạn chế tình trạng xâm lấn đất đai và ngập lụt mùa mưa bão","Để xây dựng thêm nhà trưng bày hiện vật","Để làm bãi đỗ xe cho khách du lịch"],c:1},
+{q:"Các bậc tiền nhân khai phá đất đai và lập làng Thủy Lập thuộc bốn dòng họ nào?",a:["Phạm, Nguyễn, Hà, Lê","Đào, Trần, Nguyễn, Lê","Lê, Nguyễn, Hồ, Phan","Đặng, Nguyễn, Ngô, Trần"],c:0},
+{q:"Bốn dòng họ khai canh lập làng Thủy Lập có nguồn gốc di cư từ làng nào của huyện Quảng Điền?",a:["Làng Thủ Lễ","Làng Bao La","Làng Bác Vọng","Làng Kim Đôi"],c:1},
+{q:"Trong kháng chiến chống thực dân Pháp, đình Thủy Lập từng là nơi cất giấu tài liệu, phương tiện máy móc từ Huế ra theo đường Tam Giang trước khi chuyển lên chiến khu nào?",a:["Chiến khu Hòa Mỹ","Chiến khu Việt Bắc","Chiến khu Dương Hòa","Chiến khu Ba Lòng"],c:0},
+{q:"Đình làng Thủy Lập đã được UBND tỉnh Thừa Thiên Huế công nhận là loại di tích nào?",a:["Di tích kiến trúc nghệ thuật cấp Quốc gia","Di tích lịch sử cách mạng cấp tỉnh","Di tích lịch sử cấp Quốc gia","Di tích khảo cổ học cấp tỉnh"],c:1}
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  document.getElementById("quiz-start").style.display = "none";
+  document.getElementById("quiz-result").style.display = "none";
+  document.getElementById("quiz-content").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+  quizAnswered = false;
+  const q = quizQuestions[quizIndex];
+
+  document.getElementById("quiz-number").textContent =
+    `Câu ${quizIndex + 1}/${quizQuestions.length}`;
+  document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}`;
+  document.getElementById("quiz-progress-bar").style.width =
+    `${(quizIndex / quizQuestions.length) * 100}%`;
+  document.getElementById("quiz-question").textContent = q.q;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-next").style.display = "none";
+
+  const options = document.getElementById("quiz-options");
+  options.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+
+    const letter = document.createElement("span");
+    letter.className = "quiz-letter";
+    letter.textContent = "ABCD"[i];
+
+    const content = document.createElement("span");
+    content.textContent = answer;
+
+    button.append(letter, content);
+    button.onclick = () => chooseAnswer(i);
+    options.appendChild(button);
+  });
+}
+
+function chooseAnswer(choice) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = quizQuestions[quizIndex];
+  const buttons = document.querySelectorAll("#quiz-options .quiz-option");
+  const feedback = document.getElementById("quiz-feedback");
+
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if (i === q.c) button.classList.add("correct");
+    if (i === choice && choice !== q.c) button.classList.add("wrong");
+  });
+
+  if (choice === q.c) {
+    quizScore++;
+    feedback.textContent = "✓ Chính xác! Bạn đã chọn đúng đáp án.";
+    feedback.style.color = "#39804a";
+  } else {
+    feedback.textContent = "✗ Chưa chính xác! Đáp án đúng là " +
+      "ABCD"[q.c] + ". " + q.a[q.c];
+    feedback.style.color = "#b44f43";
+  }
+
+  document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}`;
+  document.getElementById("quiz-next").style.display = "block";
+  document.getElementById("quiz-next").textContent =
+    quizIndex === quizQuestions.length - 1
+      ? "Xem kết quả →"
+      : "Câu tiếp theo →";
+}
+
+function nextQuestion() {
+  if (!quizAnswered) return;
+  quizIndex++;
+
+  if (quizIndex < quizQuestions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz-content").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+
+  const total = quizQuestions.length;
+  const percent = Math.round(quizScore / total * 100);
+
+  document.getElementById("quiz-progress-bar").style.width = "100%";
+  document.getElementById("quiz-final-score").textContent =
+    `${quizScore}/${total}`;
+
+  document.getElementById("quiz-result-text").textContent =
+    `Bạn trả lời đúng ${quizScore} câu, sai ${total - quizScore} câu (${percent}%). ` +
+    (percent >= 90 ? "Xuất sắc! Bạn có kiến thức rất tốt về các di tích." :
+     percent >= 70 ? "Khá tốt! Hãy tiếp tục tìm hiểu thêm về di sản Quảng Điền." :
+     percent >= 50 ? "Bạn đã nắm được một phần kiến thức. Hãy thử lại nhé!" :
+     "Hãy tìm hiểu thêm về các di tích và thử sức lần nữa nhé!");
+}
+</script>
+
+</section>
+</div><div class="page-panel" data-page="games"><section class="game-section section-block" id="games">
 <div class="section-heading">
 <div><span class="eyebrow">HỌC MÀ CHƠI · CHƠI MÀ HỌC</span><h2>Trò chơi tương tác lịch sử</h2></div>
 <p>Khu vực giao diện dành cho hoạt động ôn tập và khám phá kiến thức lịch sử.</p>
