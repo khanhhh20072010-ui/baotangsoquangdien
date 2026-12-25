@@ -42,7 +42,7 @@ Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, 
         id: 'thu-le',
         name: 'Đình Thủ Lễ',
         short: 'Đình Thủ Lễ',
-        audio: 'dinh thu le.',
+        audio: 'dinh thu le.mp3',
         lat: 16.572279,
         lng: 107.5109213,
         images: [
