@@ -172,22 +172,26 @@ function showSite(s) {
         </div>
       </section>
 
-      <section class="detail-block wide detail-placeholder">
-        <span class="eyebrow">06 · TRẢI NGHIỆM SỐ</span>
-        <h2>Không gian trải nghiệm di tích</h2>
+      <section class="detail-block wide vr360-detail">
+  <span class="eyebrow">06 · TRẢI NGHIỆM SỐ</span>
+  <h2>Tham quan không gian VR 360°</h2>
 
-        <div class="detail-feature-row">
-          <div class="detail-placeholder-box">
-            360°
-            <small>KHU VỰC TRẢI NGHIỆM ẢO</small>
-          </div>
+  <p class="vr360-description">
+    Khám phá không gian di tích qua hình ảnh toàn cảnh 360°.
+    Bạn có thể xoay góc nhìn và phóng to, thu nhỏ để quan sát.
+  </p>
 
-          <div>
-            <h3>Trải nghiệm không gian 360°</h3>
-            <p>Khu vực giao diện dành cho hình ảnh toàn cảnh của di tích.</p>
-          </div>
-        </div>
-      </section>
+  <div id="site-panorama" class="site-panorama"></div>
+
+  <p id="site-panorama-notice" class="site-panorama-notice">
+    Đang tải không gian 360°...
+  </p>
+
+  <div class="vr360-guide">
+    Hướng dẫn: Kéo chuột hoặc vuốt màn hình để xoay góc nhìn.
+    Sử dụng nút điều khiển để phóng to, thu nhỏ.
+  </div>
+</section>
 
       <section class="detail-block wide detail-placeholder">
   <span class="eyebrow">07 · THUYẾT MINH</span>
@@ -214,9 +218,120 @@ function showSite(s) {
 </section>
   `;
 
+    initSitePanorama(s);
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+// Danh sách ảnh VR 360° của 10 di tích
+const vr360Images = {
+  'Khu lưu niệm Đại tướng Nguyễn Chí Thanh': 'nguyen-chi-thanh.jpg',
+  'Đình Thủ Lễ': 'dinh-thu-le.jpg',
+  'Mộ và Miếu Đặng Hữu Phổ': 'mo-mieu-dang-huu-pho.jpg',
+  'Chùa Thiện Khánh': 'chua-thien-khanh.jpg',
+  'Miếu Nguyễn Hữu Dật': 'mieu-nguyen-huu-dat.jpg',
+  'Chùa Thủ Lễ': 'chua-thu-le.jpg',
+  'Đình Thủy Lập': 'dinh-thuy-lap.jpg',
+  'Hội nghị Nam Dương': 'hoi-nghi-nam-duong.jpg',
+  'Đình Thạch Bình': 'dinh-thach-binh.jpg',
+  'Lăng mộ và nhà thờ Trần Đình Bá': 'lang-mo-tran-dinh-ba.jpg'
+};
 
+// Tải thư viện Pannellum
+function loadPannellum() {
+  if (window.pannellum) return Promise.resolve();
+
+  if (window.pannellumLoading) {
+    return window.pannellumLoading;
+  }
+
+  if (!document.getElementById('pannellum-css')) {
+    const css = document.createElement('link');
+    css.id = 'pannellum-css';
+    css.rel = 'stylesheet';
+    css.href = 'https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css';
+    document.head.appendChild(css);
+  }
+
+  window.pannellumLoading = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+
+    script.src = 'https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js';
+    script.onload = resolve;
+    script.onerror = reject;
+
+    document.head.appendChild(script);
+  });
+
+  return window.pannellumLoading;
+}
+
+// Khởi tạo VR 360° cho từng di tích
+function initSitePanorama(site) {
+  const container = document.getElementById('site-panorama');
+  const notice = document.getElementById('site-panorama-notice');
+
+  if (!container || !notice) return;
+
+  // Hủy trình xem cũ nếu chuyển sang di tích khác
+  if (window.sitePanoramaViewer) {
+    window.sitePanoramaViewer.destroy();
+    window.sitePanoramaViewer = null;
+  }
+
+  container.innerHTML = '';
+
+  const imageName = vr360Images[site.name];
+
+  if (!imageName) {
+    notice.textContent = 'Chưa có ảnh VR 360° cho di tích này.';
+    return;
+  }
+
+  const imageUrl = '/images/vr360/' + imageName;
+  const testImage = new Image();
+
+  notice.textContent = 'Đang tải không gian 360°...';
+
+  testImage.onload = async () => {
+    try {
+      await loadPannellum();
+
+      const verticalFov = Math.min(
+        360 * testImage.naturalHeight / testImage.naturalWidth,
+        180
+      );
+
+      window.sitePanoramaViewer = window.pannellum.viewer(
+        'site-panorama',
+        {
+          type: 'equirectangular',
+          panorama: imageUrl,
+          autoLoad: true,
+          showZoomCtrl: true,
+          showFullscreenCtrl: true,
+          compass: false,
+          haov: 360,
+          vaov: verticalFov,
+          vOffset: 0,
+          hotSpots: []
+        }
+      );
+
+      notice.textContent =
+        'Đã tải không gian 360°. Hãy kéo hoặc vuốt để khám phá.';
+
+    } catch (error) {
+      console.error(error);
+      notice.textContent = 'Không thể khởi tạo trình xem VR 360°.';
+    }
+  };
+
+  testImage.onerror = () => {
+    notice.textContent = 'Chưa tìm thấy ảnh VR 360° của di tích này.';
+  };
+
+  testImage.src = imageUrl;
+}
 function renderCards() {
   const cards = $('cards');
   if (!cards) return;
