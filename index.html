@@ -917,19 +917,41 @@ const quizQuestions = [
 let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
+let currentQuestions = [];
+const QUESTIONS_PER_GAME = 10;
 
 function startQuiz() {
   quizIndex = 0;
   quizScore = 0;
+
+  currentQuestions = [...quizQuestions]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, QUESTIONS_PER_GAME)
+    .map(q => {
+      const answers = q.a.map((answer, index) => ({
+        text: answer,
+        correct: index === q.c
+      }));
+
+      answers.sort(() => Math.random() - 0.5);
+
+      return {
+        q: q.q,
+        a: answers.map(item => item.text),
+        c: answers.findIndex(item => item.correct)
+      };
+    });
+
   document.getElementById("quiz-start").style.display = "none";
   document.getElementById("quiz-result").style.display = "none";
   document.getElementById("quiz-content").style.display = "block";
+
   showQuestion();
 }
 
 function showQuestion() {
-  quizAnswered = false;
-  const q = quizQuestions[quizIndex];
+  currentQuestions = false;
+  const q = currentQuestions[quizIndex];
 
   document.getElementById("quiz-number").textContent =
     `Câu ${quizIndex + 1}/${quizQuestions.length}`;
@@ -964,7 +986,7 @@ function chooseAnswer(choice) {
   if (quizAnswered) return;
   quizAnswered = true;
 
-  const q = quizQuestions[quizIndex];
+  const q = currentQuestions[quizIndex];
   const buttons = document.querySelectorAll("#quiz-options .quiz-option");
   const feedback = document.getElementById("quiz-feedback");
 
@@ -996,7 +1018,7 @@ function nextQuestion() {
   if (!quizAnswered) return;
   quizIndex++;
 
-  if (quizIndex < quizQuestions.length) {
+  if (quizIndex < currentQuestions.length) {
     showQuestion();
   } else {
     showResult();
@@ -1007,7 +1029,7 @@ function showResult() {
   document.getElementById("quiz-content").style.display = "none";
   document.getElementById("quiz-result").style.display = "block";
 
-  const total = quizQuestions.length;
+  const total = currentQuestions.length;
   const percent = Math.round(quizScore / total * 100);
 
   document.getElementById("quiz-progress-bar").style.width = "100%";
