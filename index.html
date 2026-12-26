@@ -914,6 +914,7 @@ const quizQuestions = [
 {q:"Đình làng Thủy Lập đã được UBND tỉnh Thừa Thiên Huế công nhận là loại di tích nào?",a:["Di tích kiến trúc nghệ thuật cấp Quốc gia","Di tích lịch sử cách mạng cấp tỉnh","Di tích lịch sử cấp Quốc gia","Di tích khảo cổ học cấp tỉnh"],c:1}
 ];
 
+
 let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
@@ -923,7 +924,9 @@ const QUESTIONS_PER_GAME = 10;
 function startQuiz() {
   quizIndex = 0;
   quizScore = 0;
+  quizAnswered = false;
 
+  // Chọn ngẫu nhiên 10 câu trong 28 câu
   currentQuestions = [...quizQuestions]
     .sort(() => Math.random() - 0.5)
     .slice(0, QUESTIONS_PER_GAME)
@@ -933,6 +936,7 @@ function startQuiz() {
         correct: index === q.c
       }));
 
+      // Đảo thứ tự đáp án
       answers.sort(() => Math.random() - 0.5);
 
       return {
@@ -950,14 +954,19 @@ function startQuiz() {
 }
 
 function showQuestion() {
-  currentQuestions = false;
+  quizAnswered = false;
+
   const q = currentQuestions[quizIndex];
 
   document.getElementById("quiz-number").textContent =
-    `Câu ${quizIndex + 1}/${quizQuestions.length}`;
-  document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}`;
+    `Câu ${quizIndex + 1}/${currentQuestions.length}`;
+
+  document.getElementById("quiz-score").textContent =
+    `Điểm: ${quizScore}`;
+
   document.getElementById("quiz-progress-bar").style.width =
-    `${(quizIndex / quizQuestions.length) * 100}%`;
+    `${(quizIndex / currentQuestions.length) * 100}%`;
+
   document.getElementById("quiz-question").textContent = q.q;
   document.getElementById("quiz-feedback").textContent = "";
   document.getElementById("quiz-next").style.display = "none";
@@ -978,6 +987,7 @@ function showQuestion() {
 
     button.append(letter, content);
     button.onclick = () => chooseAnswer(i);
+
     options.appendChild(button);
   });
 }
@@ -992,8 +1002,11 @@ function chooseAnswer(choice) {
 
   buttons.forEach((button, i) => {
     button.disabled = true;
+
     if (i === q.c) button.classList.add("correct");
-    if (i === choice && choice !== q.c) button.classList.add("wrong");
+    if (i === choice && choice !== q.c) {
+      button.classList.add("wrong");
+    }
   });
 
   if (choice === q.c) {
@@ -1001,21 +1014,27 @@ function chooseAnswer(choice) {
     feedback.textContent = "✓ Chính xác! Bạn đã chọn đúng đáp án.";
     feedback.style.color = "#39804a";
   } else {
-    feedback.textContent = "✗ Chưa chính xác! Đáp án đúng là " +
+    feedback.textContent =
+      "✗ Chưa chính xác! Đáp án đúng là " +
       "ABCD"[q.c] + ". " + q.a[q.c];
+
     feedback.style.color = "#b44f43";
   }
 
-  document.getElementById("quiz-score").textContent = `Điểm: ${quizScore}`;
+  document.getElementById("quiz-score").textContent =
+    `Điểm: ${quizScore}`;
+
   document.getElementById("quiz-next").style.display = "block";
+
   document.getElementById("quiz-next").textContent =
-    quizIndex === quizQuestions.length - 1
+    quizIndex === currentQuestions.length - 1
       ? "Xem kết quả →"
       : "Câu tiếp theo →";
 }
 
 function nextQuestion() {
   if (!quizAnswered) return;
+
   quizIndex++;
 
   if (quizIndex < currentQuestions.length) {
@@ -1033,16 +1052,21 @@ function showResult() {
   const percent = Math.round(quizScore / total * 100);
 
   document.getElementById("quiz-progress-bar").style.width = "100%";
+
   document.getElementById("quiz-final-score").textContent =
     `${quizScore}/${total}`;
 
   document.getElementById("quiz-result-text").textContent =
     `Bạn trả lời đúng ${quizScore} câu, sai ${total - quizScore} câu (${percent}%). ` +
-    (percent >= 90 ? "Xuất sắc! Bạn có kiến thức rất tốt về các di tích." :
-     percent >= 70 ? "Khá tốt! Hãy tiếp tục tìm hiểu thêm về di sản Quảng Điền." :
-     percent >= 50 ? "Bạn đã nắm được một phần kiến thức. Hãy thử lại nhé!" :
-     "Hãy tìm hiểu thêm về các di tích và thử sức lần nữa nhé!");
+    (percent >= 90
+      ? "Xuất sắc! Bạn có kiến thức rất tốt về các di tích."
+      : percent >= 70
+      ? "Khá tốt! Hãy tiếp tục tìm hiểu thêm về di sản Quảng Điền."
+      : percent >= 50
+      ? "Bạn đã nắm được một phần kiến thức. Hãy thử lại nhé!"
+      : "Hãy tìm hiểu thêm về các di tích và thử sức lần nữa nhé!");
 }
+
 </script>
 
 </section>
