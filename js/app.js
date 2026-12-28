@@ -905,3 +905,272 @@ const qrMarkup = qrSites.map(site => `
         navigator.sendBeacon(`${API}/leave`, data);
     });
 })();
+// ===============================
+// TRÒ CHƠI Ô CHỮ DI SẢN QUẢNG ĐIỀN
+// ===============================
+
+const crosswordData = [
+  {
+    q: 'Kiểu nhà truyền thống là nguyên mẫu ban đầu của Khu lưu niệm Đại tướng Nguyễn Chí Thanh.',
+    a: 'NHÀ RƯỜNG',
+    n: 8
+  },
+  {
+    q: 'Bến đò bên bờ sông Bồ, nơi lập “Thị độc miếu” tưởng nhớ ông Đặng Hữu Phổ.',
+    a: 'QUAI VẠC',
+    n: 7
+  },
+  {
+    q: 'Vùng phá ven bờ gắn với lễ hội đua ghe sông nước và địa bàn hoạt động của Đình làng Thủy Lập.',
+    a: 'TAM GIANG',
+    n: 8
+  },
+  {
+    q: 'Điển tích gồm Long, Ly, Quy, Phụng được chạm khắc tỉ mỉ trên các đường xà mộc tại Đình làng Thủ Lễ.',
+    a: 'TỨ LINH',
+    n: 6
+  },
+  {
+    q: 'Ngôi đình gắn với các mảng chạm khắc “tứ linh”, “tứ quý” và hội vật truyền thống.',
+    a: 'THỦ LỄ',
+    n: 5
+  },
+  {
+    q: 'Ngôi làng gắn với quê hương của Đặng Hữu Phổ.',
+    a: 'BÁC VỌNG',
+    n: 7
+  },
+  {
+    q: 'Dòng sông chảy qua khu vực bến đò Quai Vạc, nơi lập “Thị độc miếu”.',
+    a: 'SÔNG BỒ',
+    n: 6
+  },
+  {
+    q: 'Đội nghĩa binh do Đặng Hữu Phổ cùng cha chiêu mộ để chống Pháp.',
+    a: 'ĐOÀN KIỆT',
+    n: 8
+  },
+  {
+    q: 'Tên công chúa (mẹ của Đặng Hữu Phổ) có mộ nằm cạnh lăng mộ ông.',
+    a: 'TĨNH HÒA',
+    n: 7
+  },
+  {
+    q: 'Tên thôn nơi diễn ra Hội nghị Tỉnh ủy do đồng chí Nguyễn Chí Thanh chủ trì.',
+    a: 'NAM DƯƠNG',
+    n: 8
+  },
+  {
+    q: 'Xứ đất nơi thi thể ông Đặng Hữu Phổ được nhân dân và gia đình bí mật đưa đi an táng.',
+    a: 'CỒN MIẾU',
+    n: 7
+  },
+  {
+    q: 'Tên chiến khu tiếp nhận tài liệu, phương tiện máy móc chuyển lên từ Đình làng Thủy Lập.',
+    a: 'HÒA MỸ',
+    n: 5
+  },
+  {
+    q: 'Ngôi làng gốc của các dòng họ di cư đến lập nên Đình làng Thủy Lập.',
+    a: 'BAO LA',
+    n: 5
+  },
+  {
+    q: 'Lễ hội truyền thống tổ chức hằng năm vào ngày 2/9 tại Đình làng Thủy Lập.',
+    a: 'THU TẾ',
+    n: 5
+  },
+  {
+    q: 'Tên thôn cũ gắn với Khu lưu niệm Đại tướng Nguyễn Chí Thanh.',
+    a: 'NIÊM PHÒ',
+    n: 7
+  }
+];
+
+let crosswordIndex = 0;
+let crosswordScore = 0;
+let crosswordFinished = [];
+let crosswordLocked = false;
+
+function normalizeCrosswordAnswer(value) {
+  return value.trim().toLocaleUpperCase('vi').replace(/\s+/g, '');
+}
+
+function renderCrossword() {
+  const area = document.getElementById('crossword-questions');
+  const feedback = document.getElementById('crossword-feedback');
+  const result = document.getElementById('crossword-result');
+
+  if (!area) return;
+
+  feedback.textContent = '';
+  result.style.display = 'none';
+
+  if (crosswordIndex >= crosswordData.length) {
+    finishCrossword();
+    return;
+  }
+
+  const item = crosswordData[crosswordIndex];
+
+  area.innerHTML = `
+    <div class="crossword-question">
+      <span class="eyebrow">
+        HÀNG NGANG ${crosswordIndex + 1} · ${item.n} CHỮ CÁI
+      </span>
+
+      <h3>${item.q}</h3>
+
+      <div class="crossword-cells" id="crossword-cells">
+        ${Array.from({ length: item.n }, () =>
+          '<span class="crossword-cell">_</span>'
+        ).join('')}
+      </div>
+
+      <input
+        type="text"
+        id="crossword-answer"
+        placeholder="Nhập đáp án có dấu, viết liền..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+
+      <p class="crossword-hint">
+        Mỗi câu đúng được cộng 10 điểm.
+      </p>
+    </div>
+  `;
+
+  const input = document.getElementById('crossword-answer');
+
+  input.addEventListener('input', () => {
+    const letters = normalizeCrosswordAnswer(input.value);
+    const cells = document.querySelectorAll('.crossword-cell');
+
+    cells.forEach((cell, i) => {
+      cell.textContent = letters[i] || '_';
+    });
+  });
+
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') checkCrosswordAnswer();
+  });
+
+  updateCrosswordScore();
+  input.focus();
+}
+
+function checkCrosswordAnswer() {
+  if (crosswordLocked || crosswordIndex >= crosswordData.length) return;
+
+  const input = document.getElementById('crossword-answer');
+  const feedback = document.getElementById('crossword-feedback');
+
+  const answer = normalizeCrosswordAnswer(input.value);
+  const correct = normalizeCrosswordAnswer(
+    crosswordData[crosswordIndex].a
+  );
+
+  if (!answer) {
+    feedback.textContent = 'Bạn chưa nhập đáp án!';
+    return;
+  }
+
+  if (answer === correct) {
+    crosswordLocked = true;
+    crosswordScore += 10;
+    crosswordFinished.push(true);
+
+    feedback.textContent = '✓ Chính xác! Bạn được cộng 10 điểm.';
+    feedback.style.color = '#39804a';
+
+    input.disabled = true;
+    updateCrosswordScore();
+
+    document.getElementById('crossword-check').textContent = 'Câu tiếp theo';
+
+  } else {
+    feedback.textContent = 'Chưa chính xác! Hãy thử lại nhé.';
+    feedback.style.color = '#b44f43';
+  }
+}
+
+function skipCrossword() {
+  if (crosswordIndex >= crosswordData.length) return;
+
+  if (!crosswordLocked) {
+    crosswordFinished.push(false);
+  }
+
+  nextCrossword();
+}
+
+function nextCrossword() {
+  crosswordIndex++;
+  crosswordLocked = false;
+
+  document.getElementById('crossword-check').textContent =
+    'Kiểm tra đáp án';
+
+  renderCrossword();
+}
+
+function updateCrosswordScore() {
+  document.getElementById('crossword-score').textContent =
+    crosswordScore;
+
+  document.getElementById('crossword-progress').textContent =
+    `${crosswordFinished.length}/${crosswordData.length}`;
+
+  document.getElementById('crossword-progress-bar').style.width =
+    `${crosswordFinished.length / crosswordData.length * 100}%`;
+}
+
+function finishCrossword() {
+  document.getElementById('crossword-questions').innerHTML = '';
+
+  document.getElementById('crossword-check').style.display = 'none';
+  document.getElementById('crossword-skip').style.display = 'none';
+
+  const result = document.getElementById('crossword-result');
+  result.style.display = 'block';
+
+  document.getElementById('crossword-final-score').textContent =
+    `Bạn đạt ${crosswordScore}/150 điểm. ` +
+    `Trả lời đúng ${crosswordScore / 10}/15 câu.`;
+
+  document.getElementById('crossword-feedback').textContent =
+    'Cảm ơn bạn đã tham gia thử thách!';
+}
+
+function restartCrossword() {
+  crosswordIndex = 0;
+  crosswordScore = 0;
+  crosswordFinished = [];
+  crosswordLocked = false;
+
+  document.getElementById('crossword-check').style.display = '';
+  document.getElementById('crossword-skip').style.display = '';
+
+  document.getElementById('crossword-check').textContent =
+    'Kiểm tra đáp án';
+
+  renderCrossword();
+}
+
+document.getElementById('crossword-check')
+  ?.addEventListener('click', () => {
+    if (crosswordLocked) {
+      nextCrossword();
+    } else {
+      checkCrosswordAnswer();
+    }
+  });
+
+document.getElementById('crossword-skip')
+  ?.addEventListener('click', skipCrossword);
+
+document.getElementById('crossword-restart')
+  ?.addEventListener('click', restartCrossword);
+
+renderCrossword();
