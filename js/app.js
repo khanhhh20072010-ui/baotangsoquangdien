@@ -987,34 +987,107 @@ const crosswordData = [
   }
 ];
 
-let crosswordIndex = 0;
+let crosswordIndex = -1;
 let crosswordScore = 0;
 let crosswordFinished = [];
 let crosswordLocked = false;
+let crosswordSelected = -1;
 
 function normalizeCrosswordAnswer(value) {
   return value.trim().toLocaleUpperCase('vi').replace(/\s+/g, '');
 }
 
-function renderCrossword() {
+function renderCrosswordBoard() {
+  const board = document.getElementById('crossword-board');
+  if (!board) return;
+
+  board.innerHTML = crosswordData.map((item, index) => {
+    const solved = crosswordFinished[index] === true;
+    const skipped = crosswordFinished[index] === false;
+    const active = crosswordSelected === index;
+
+    const classes = [
+      'crossword-row',
+      solved ? 'solved' : '',
+      skipped ? 'skipped' : '',
+      active ? 'active' : ''
+    ].filter(Boolean).join(' ');
+
+    const cells = Array.from(
+      { length: item.n },
+      () => '<span class="crossword-board-cell">&nbsp;</span>'
+    ).join('');
+
+    const status = solved
+      ? '✓ Đã đúng'
+      : skipped
+        ? 'Đã bỏ qua'
+        : active
+          ? 'Đang chọn'
+          : '';
+
+    return `
+      <button
+        type="button"
+        class="${classes}"
+        data-crossword-row="${index}"
+        ${(solved || skipped) ? 'disabled' : ''}
+      >
+        <span class="crossword-row-number">
+          ${String(index + 1).padStart(2, '0')}
+        </span>
+
+        <span class="crossword-row-cells">
+          ${cells}
+        </span>
+
+        <span class="crossword-row-status">
+          ${status}
+        </span>
+      </button>
+    `;
+  }).join('');
+
+  board.querySelectorAll('[data-crossword-row]').forEach(button => {
+    button.addEventListener('click', () => {
+      selectCrosswordRow(Number(button.dataset.crosswordRow));
+    });
+  });
+}
+
+function selectCrosswordRow(index) {
+  if (
+    index < 0 ||
+    index >= crosswordData.length ||
+    crosswordFinished[index] === true
+  ) return;
+
+  crosswordSelected = index;
+  crosswordIndex = index;
+  crosswordLocked = false;
+
+  document.getElementById('crossword-check').textContent =
+    'Kiểm tra đáp án';
+
+  document.getElementById('crossword-feedback').textContent = '';
+
+  renderCrosswordBoard();
+  renderCrosswordQuestion();
+}
+
+function renderCrosswordQuestion() {
   const area = document.getElementById('crossword-questions');
-  const feedback = document.getElementById('crossword-feedback');
   const result = document.getElementById('crossword-result');
 
-  if (!area) return;
+  if (!area || crosswordIndex < 0) return;
 
-  feedback.textContent = '';
   result.style.display = 'none';
-
-  if (crosswordIndex >= crosswordData.length) {
-    finishCrossword();
-    return;
-  }
 
   const item = crosswordData[crosswordIndex];
 
   area.innerHTML = `
     <div class="crossword-question">
+
       <span class="eyebrow">
         HÀNG NGANG ${crosswordIndex + 1} · ${item.n} CHỮ CÁI
       </span>
@@ -1022,8 +1095,9 @@ function renderCrossword() {
       <h3>${item.q}</h3>
 
       <div class="crossword-cells" id="crossword-cells">
-        ${Array.from({ length: item.n }, () =>
-          '<span class="crossword-cell">_</span>'
+        ${Array.from(
+          { length: item.n },
+          () => '<span class="crossword-cell">_</span>'
         ).join('')}
       </div>
 
@@ -1038,6 +1112,7 @@ function renderCrossword() {
       <p class="crossword-hint">
         Mỗi câu đúng được cộng 10 điểm.
       </p>
+
     </div>
   `;
 
@@ -1045,28 +1120,35 @@ function renderCrossword() {
 
   input.addEventListener('input', () => {
     const letters = normalizeCrosswordAnswer(input.value);
-    const cells = document.querySelectorAll('.crossword-cell');
 
-    cells.forEach((cell, i) => {
+    document.querySelectorAll(
+      '#crossword-cells .crossword-cell'
+    ).forEach((cell, i) => {
       cell.textContent = letters[i] || '_';
     });
   });
 
   input.addEventListener('keydown', event => {
-    if (event.key === 'Enter') checkCrosswordAnswer();
+    if (event.key === 'Enter') {
+      checkCrosswordAnswer();
+    }
   });
 
-  updateCrosswordScore();
   input.focus();
 }
 
 function checkCrosswordAnswer() {
-  if (crosswordLocked || crosswordIndex >= crosswordData.length) return;
+  if (
+    crosswordLocked ||
+    crosswordIndex < 0 ||
+    crosswordFinished[crosswordIndex] !== undefined
+  ) return;
 
   const input = document.getElementById('crossword-answer');
   const feedback = document.getElementById('crossword-feedback');
 
   const answer = normalizeCrosswordAnswer(input.value);
+
   const correct = normalizeCrosswordAnswer(
     crosswordData[crosswordIndex].a
   );
@@ -1079,55 +1161,91 @@ function checkCrosswordAnswer() {
   if (answer === correct) {
     crosswordLocked = true;
     crosswordScore += 10;
-    crosswordFinished.push(true);
+    crosswordFinished[crosswordIndex] = true;
 
-    feedback.textContent = '✓ Chính xác! Bạn được cộng 10 điểm.';
+    feedback.textContent =
+      '✓ Chính xác! Bạn được cộng 10 điểm.';
+
     feedback.style.color = '#39804a';
 
     input.disabled = true;
-    updateCrosswordScore();
 
-    document.getElementById('crossword-check').textContent = 'Câu tiếp theo';
+    updateCrosswordScore();
+    renderCrosswordBoard();
+
+    document.getElementById('crossword-check').textContent =
+      'Chọn hàng tiếp theo';
+
+    if (
+      crosswordFinished.filter(
+        value => value !== undefined
+      ).length === crosswordData.length
+    ) {
+      finishCrossword();
+    }
 
   } else {
-    feedback.textContent = 'Chưa chính xác! Hãy thử lại nhé.';
+    feedback.textContent =
+      'Chưa chính xác! Hãy thử lại nhé.';
+
     feedback.style.color = '#b44f43';
   }
 }
 
 function skipCrossword() {
-  if (crosswordIndex >= crosswordData.length) return;
+  if (
+    crosswordIndex < 0 ||
+    crosswordFinished[crosswordIndex] !== undefined
+  ) return;
 
-  if (!crosswordLocked) {
-    crosswordFinished.push(false);
-  }
-
-  nextCrossword();
-}
-
-function nextCrossword() {
-  crosswordIndex++;
+  crosswordFinished[crosswordIndex] = false;
   crosswordLocked = false;
+
+  document.getElementById('crossword-feedback').textContent =
+    'Đã bỏ qua hàng này. Bạn có thể chọn hàng khác.';
+
+  document.getElementById('crossword-feedback').style.color =
+    '#8a6b3d';
+
+  document.getElementById('crossword-questions').innerHTML =
+    '<div class="crossword-empty">Đã bỏ qua hàng này. Hãy chọn một hàng ngang khác.</div>';
+
+  crosswordSelected = -1;
+  crosswordIndex = -1;
 
   document.getElementById('crossword-check').textContent =
     'Kiểm tra đáp án';
 
-  renderCrossword();
+  updateCrosswordScore();
+  renderCrosswordBoard();
+
+  if (
+    crosswordFinished.filter(
+      value => value !== undefined
+    ).length === crosswordData.length
+  ) {
+    finishCrossword();
+  }
 }
 
 function updateCrosswordScore() {
   document.getElementById('crossword-score').textContent =
     crosswordScore;
 
+  const completed = crosswordFinished.filter(
+    value => value !== undefined
+  ).length;
+
   document.getElementById('crossword-progress').textContent =
-    `${crosswordFinished.length}/${crosswordData.length}`;
+    `${completed}/${crosswordData.length}`;
 
   document.getElementById('crossword-progress-bar').style.width =
-    `${crosswordFinished.length / crosswordData.length * 100}%`;
+    `${completed / crosswordData.length * 100}%`;
 }
 
 function finishCrossword() {
-  document.getElementById('crossword-questions').innerHTML = '';
+  document.getElementById('crossword-questions').innerHTML =
+    '<div class="crossword-empty">Bạn đã hoàn thành tất cả các hàng ngang!</div>';
 
   document.getElementById('crossword-check').style.display = 'none';
   document.getElementById('crossword-skip').style.display = 'none';
@@ -1136,15 +1254,15 @@ function finishCrossword() {
   result.style.display = 'block';
 
   document.getElementById('crossword-final-score').textContent =
-    `Bạn đạt ${crosswordScore}/150 điểm. ` +
-    `Trả lời đúng ${crosswordScore / 10}/15 câu.`;
+    `Bạn đạt ${crosswordScore}/150 điểm. Trả lời đúng ${crosswordScore / 10}/15 câu.`;
 
   document.getElementById('crossword-feedback').textContent =
     'Cảm ơn bạn đã tham gia thử thách!';
 }
 
 function restartCrossword() {
-  crosswordIndex = 0;
+  crosswordIndex = -1;
+  crosswordSelected = -1;
   crosswordScore = 0;
   crosswordFinished = [];
   crosswordLocked = false;
@@ -1155,13 +1273,35 @@ function restartCrossword() {
   document.getElementById('crossword-check').textContent =
     'Kiểm tra đáp án';
 
-  renderCrossword();
+  document.getElementById('crossword-questions').innerHTML =
+    '<div class="crossword-empty">← Hãy chọn một hàng ngang để bắt đầu.</div>';
+
+  document.getElementById('crossword-feedback').textContent = '';
+
+  document.getElementById('crossword-result').style.display = 'none';
+
+  updateCrosswordScore();
+  renderCrosswordBoard();
 }
 
 document.getElementById('crossword-check')
   ?.addEventListener('click', () => {
+
     if (crosswordLocked) {
-      nextCrossword();
+      crosswordIndex = -1;
+      crosswordSelected = -1;
+      crosswordLocked = false;
+
+      document.getElementById('crossword-questions').innerHTML =
+        '<div class="crossword-empty">Hãy chọn một hàng ngang khác.</div>';
+
+      document.getElementById('crossword-check').textContent =
+        'Kiểm tra đáp án';
+
+      document.getElementById('crossword-feedback').textContent = '';
+
+      renderCrosswordBoard();
+
     } else {
       checkCrosswordAnswer();
     }
@@ -1173,4 +1313,5 @@ document.getElementById('crossword-skip')
 document.getElementById('crossword-restart')
   ?.addEventListener('click', restartCrossword);
 
-renderCrossword();
+updateCrosswordScore();
+renderCrosswordBoard();
