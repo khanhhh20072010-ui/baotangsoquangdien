@@ -1523,3 +1523,103 @@ button:hover::after,
     grid-template-columns: 1fr;
   }
 }
+/* TĂNG CỠ CHỮ TOÀN WEBSITE */
+
+/* Nội dung chung */
+body {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Menu điều hướng */
+nav a,
+.nav a,
+.nav-link {
+  font-size: 16px;
+}
+
+/* Tiêu đề chính */
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  font-size: 25px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+/* Đoạn văn */
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Nút bấm */
+button,
+.btn,
+a.button {
+  font-size: 16px;
+}
+
+/* Thẻ di tích */
+.site-card h3,
+.site-card p {
+  font-size: 17px;
+}
+
+/* Nội dung chi tiết di tích */
+.detail-block p,
+.detail-block li {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Nhãn và thông tin phụ */
+.eyebrow,
+.caption,
+figcaption {
+  font-size: 14px;
+}
+
+/* Form và khảo sát */
+input,
+textarea,
+select,
+label {
+  font-size: 16px;
+}
+
+/* Chữ trong trò chơi */
+.guess-relic-option {
+  font-size: 19px;
+}
+
+/* Điện thoại */
+@media (max-width: 650px) {
+  body {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 27px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
