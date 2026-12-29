@@ -194,10 +194,7 @@ function showSite(s) {
 </section>
 
       <section class="detail-block wide detail-placeholder">
-  <span class="eyebrow">
-  
-  
-  
+  <span class="eyebrow">                                                                                                                                                                                                                                       
   07 · THUYẾT MINH</span>
   <h2>Thuyết minh tự động bằng AI</h2>
 
