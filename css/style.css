@@ -1623,3 +1623,23 @@ label {
     font-size: 16px;
   }
 }
+/* Hai nút thao tác game ô chữ */
+.crossword-question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: flex-start;
+}
+
+.crossword-question-actions button {
+  font-size: 16px;
+  padding: 13px 22px;
+  cursor: pointer;
+}
+
+#crossword-feedback {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+}
