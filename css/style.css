@@ -1643,3 +1643,19 @@ label {
   font-size: 16px;
   line-height: 1.6;
 }
+.crossword-question-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+
+.crossword-question-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+
+.crossword-restart-actions {
+  justify-content: center;
+  margin-top: 20px;
+}
