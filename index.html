@@ -824,12 +824,44 @@
 
     <!-- SĂN TÌM DI TÍCH -->
     <div id="game-hunt" class="game-screen" style="display:none">
-      <div class="hunt-game">
-        <span class="eyebrow">THỬ THÁCH 03</span>
-        <h2>Săn tìm di tích</h2>
-        <p>Trò chơi đang được hoàn thiện.</p>
+  <div class="guess-relic-game">
+    <div class="guess-relic-heading">
+      <span class="eyebrow">THỬ THÁCH 03</span>
+      <h2>Đoán di tích qua hình ảnh</h2>
+      <p>Quan sát hình ảnh và chọn tên di tích tương ứng.</p>
+    </div>
+
+    <div class="guess-relic-info">
+      <span id="guess-relic-number">Câu 1</span>
+      <span>Điểm: <strong id="guess-relic-score">0</strong></span>
+    </div>
+
+    <div class="guess-relic-progress">
+      <div id="guess-relic-progress-bar"></div>
+    </div>
+
+    <div id="guess-relic-content">
+      <div class="guess-relic-start">
+        <div class="quiz-icon">⌖</div>
+        <h3>Bạn có nhận ra các di tích?</h3>
+        <p>Mỗi câu hỏi là một hình ảnh được chọn ngẫu nhiên từ thư viện ảnh của bảo tàng.</p>
+        <button class="quiz-btn" onclick="startGuessRelicGame()">
+          Bắt đầu chơi →
+        </button>
       </div>
     </div>
+
+    <div id="guess-relic-feedback"></div>
+
+    <button
+      id="guess-relic-next"
+      class="quiz-btn"
+      onclick="nextGuessRelic()"
+      style="display:none">
+      Câu tiếp theo →
+    </button>
+  </div>
+</div>
 
   </div>
 
