@@ -1378,3 +1378,148 @@ button:hover::after,
   position: relative;
   z-index: 1;
 }
+/* GAME 03 - ĐOÁN DI TÍCH QUA HÌNH ẢNH */
+
+.guess-relic-game {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+}
+
+.guess-relic-heading {
+  margin-bottom: 28px;
+}
+
+.guess-relic-heading h2 {
+  font: 600 28px 'Playfair Display', serif;
+  margin: 12px 0;
+}
+
+.guess-relic-heading p {
+  color: #758078;
+  font-size: 13px;
+}
+
+.guess-relic-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.guess-relic-progress {
+  height: 6px;
+  background: #e9ede5;
+  margin-bottom: 25px;
+}
+
+#guess-relic-progress-bar {
+  width: 0;
+  height: 100%;
+  background: #a17b40;
+  transition: width .3s;
+}
+
+.guess-relic-image {
+  width: 100%;
+  height: 390px;
+  background: #eee9df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.guess-relic-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.guess-relic-question {
+  font: 600 21px 'Playfair Display', serif;
+  margin-bottom: 18px;
+}
+
+.guess-relic-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.guess-relic-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  color: #292820;
+  line-height: 1.5;
+}
+
+.guess-relic-option span {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: #f2eadb;
+  color: #8b622d;
+  font-weight: 700;
+}
+
+.guess-relic-option:hover:not(:disabled) {
+  border-color: #bd8b43;
+  background: #fff9ee;
+}
+
+.guess-relic-option.correct {
+  border-color: #39804a;
+  background: #edf6ee;
+}
+
+.guess-relic-option.wrong {
+  border-color: #b44f43;
+  background: #fff0ed;
+}
+
+.guess-relic-option:disabled {
+  cursor: default;
+}
+
+#guess-relic-feedback {
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.guess-relic-start {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.guess-relic-final-score {
+  font-size: 32px;
+  font-weight: 700;
+  color: #a17b40;
+  margin: 20px 0;
+}
+
+@media (max-width: 650px) {
+  .guess-relic-game {
+    padding: 18px;
+  }
+
+  .guess-relic-image {
+    height: 260px;
+  }
+
+  .guess-relic-options {
+    grid-template-columns: 1fr;
+  }
+}
