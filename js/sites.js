@@ -89,7 +89,7 @@ Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 thá
         name: 'Mộ và Miếu Đặng Hữu Phổ',
         short: 'Mộ và Miếu Đặng Hữu Phổ',
         audio: 'audio/dang huu pho.mp3',
-        mapLink: "https://www.google.com/maps/place/Khu+di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95/@16.5348914,107.4972614,87a,54.1y,239.44h,3.26t/data=!3m1!1e3!4m6!3m5!1s0x3141a700626e06a5:0x81518dd6ec95eeff!8m2!3d16.5346992!4d107.4970254!16s%2Fg%2F11xd9psc_4?entry=ttu",,
+        mapLink: "https://www.google.com/maps/place/Khu+di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95/@16.5348914,107.4972614,87a,54.1y,239.44h,3.26t/data=!3m1!1e3!4m6!3m5!1s0x3141a700626e06a5:0x81518dd6ec95eeff!8m2!3d16.5346992!4d107.4970254!16s%2Fg%2F11xd9psc_4?entry=ttu",
         type: 'lichsu',
         images: [
     'images/Miếu thờ Đặng Hữu Phổ/Ảnh chụp khu di tích từ trên cao (Ảnh của hue.gov.vn).jpg',
