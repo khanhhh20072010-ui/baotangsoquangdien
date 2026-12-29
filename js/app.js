@@ -141,11 +141,20 @@ function showSite(s) {
       </section>
 
       <section class="detail-block wide">
-        <span class="eyebrow">03 · ĐỊNH VỊ</span>
-        <h2>Vị trí di tích</h2>
-        <p>${escapeHTML(s.address)}</p>
-        ${coords}
-      </section>
+  <span class="eyebrow">03 · ĐỊNH VỊ</span>
+  <h2>Vị trí di tích</h2>
+  <p>${escapeHTML(s.address)}</p>
+
+  <a
+    href="${escapeHTML(s.mapLink)}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="map-link"
+  >
+    <i class="fa-solid fa-location-dot"></i>
+    Xem vị trí trên Google Maps
+  </a>
+</section>
 
       <section class="detail-block wide media-section">
         <span class="eyebrow">04 · HÌNH ẢNH</span>
