@@ -766,73 +766,76 @@
       </div>
     </div>
 
-    <!-- Ô CHỮ -->
-    <div id="game-crossword" class="game-screen" style="display:none">
+   <!-- Ô CHỮ -->
+<div id="game-crossword" class="game-screen" style="display:none">
 
-      <div class="crossword-game" id="crossword-game">
+  <div class="crossword-game" id="crossword-game">
 
-        <div class="crossword-heading">
-          <span class="eyebrow">THỬ THÁCH 02</span>
-          <h2>Ô chữ di sản Quảng Điền</h2>
-          <p>Giải mã 15 câu hỏi để khám phá những kiến thức thú vị về các di tích.</p>
-        </div>
+    <div class="crossword-heading">
+      <span class="eyebrow">THỬ THÁCH 02</span>
+      <h2>Ô chữ di sản Quảng Điền</h2>
+      <p>Giải mã 15 câu hỏi để khám phá những kiến thức thú vị về các di tích.</p>
+    </div>
 
-        <div class="crossword-info">
-          <div>ĐIỂM SỐ: <strong id="crossword-score">0</strong></div>
-          <div>ĐÃ HOÀN THÀNH: <strong id="crossword-progress">0/15</strong></div>
-        </div>
+    <div class="crossword-info">
+      <div>ĐIỂM SỐ: <strong id="crossword-score">0</strong></div>
+      <div>ĐÃ HOÀN THÀNH: <strong id="crossword-progress">0/15</strong></div>
+    </div>
 
-        <div class="crossword-progress">
-          <div id="crossword-progress-bar"></div>
-        </div>
+    <div class="crossword-progress">
+      <div id="crossword-progress-bar"></div>
+    </div>
 
-       <div class="crossword-layout">
+    <div class="crossword-layout">
 
-  <div class="crossword-board-wrap">
-    <h3 class="crossword-section-title">BẢNG Ô CHỮ</h3>
+      <!-- BẢNG Ô CHỮ -->
+      <div class="crossword-board-wrap">
+        <h3 class="crossword-section-title">BẢNG Ô CHỮ</h3>
 
-    <p class="crossword-instruction">
-      Chọn một hàng ngang để xem câu hỏi và nhập đáp án.
-    </p>
+        <p class="crossword-instruction">
+          Chọn một hàng ngang để xem câu hỏi và nhập đáp án.
+        </p>
 
-    <div id="crossword-board" class="crossword-board"></div>
-  </div>
-
-  <div class="crossword-question-column">
-
-    <div id="crossword-questions" class="crossword-question-panel">
-      <div class="crossword-empty">
-        ← Hãy chọn một hàng ngang để bắt đầu.
+        <div id="crossword-board" class="crossword-board"></div>
       </div>
-    </div>
 
-    <div class="crossword-actions crossword-question-actions">
-      <button type="button" id="crossword-check">
-        Kiểm tra đáp án
-      </button>
+      <!-- CÂU HỎI VÀ HAI NÚT -->
+      <div class="crossword-question-column">
 
-      <button type="button" id="crossword-skip">
-        Bỏ qua câu này
-      </button>
-    </div>
+        <div id="crossword-questions" class="crossword-question-panel">
+          <div class="crossword-empty">
+            ← Hãy chọn một hàng ngang để bắt đầu.
+          </div>
+        </div>
 
-  </div>
+        <div class="crossword-actions crossword-question-actions">
+          <button type="button" id="crossword-check">
+            Kiểm tra đáp án
+          </button>
 
-</div>
-
-<div class="crossword-actions crossword-restart-actions">
-  <button type="button" id="crossword-restart">Chơi lại</button>
-</div>
-
-        <div id="crossword-feedback"></div>
-
-        <div id="crossword-result" style="display:none">
-          <h3>Hoàn thành trò chơi!</h3>
-          <p id="crossword-final-score"></p>
+          <button type="button" id="crossword-skip">
+            Bỏ qua câu này
+          </button>
         </div>
 
       </div>
+
     </div>
+
+    <!-- CÁC PHẦN BÊN DƯỚI GIỮ NGUYÊN -->
+    <div class="crossword-actions">
+      <button type="button" id="crossword-restart">Chơi lại</button>
+    </div>
+
+    <div id="crossword-feedback"></div>
+
+    <div id="crossword-result" style="display:none">
+      <h3>Hoàn thành trò chơi!</h3>
+      <p id="crossword-final-score"></p>
+    </div>
+
+  </div>
+</div>
 
     <!-- SĂN TÌM DI TÍCH -->
     <div id="game-hunt" class="game-screen" style="display:none">
