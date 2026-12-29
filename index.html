@@ -786,7 +786,7 @@
           <div id="crossword-progress-bar"></div>
         </div>
 
-        <div class="crossword-layout">
+       <div class="crossword-layout">
 
   <div class="crossword-board-wrap">
     <h3 class="crossword-section-title">BẢNG Ô CHỮ</h3>
@@ -798,19 +798,31 @@
     <div id="crossword-board" class="crossword-board"></div>
   </div>
 
-  <div id="crossword-questions" class="crossword-question-panel">
-    <div class="crossword-empty">
-      ← Hãy chọn một hàng ngang để bắt đầu.
+  <div class="crossword-question-column">
+
+    <div id="crossword-questions" class="crossword-question-panel">
+      <div class="crossword-empty">
+        ← Hãy chọn một hàng ngang để bắt đầu.
+      </div>
     </div>
+
+    <div class="crossword-actions crossword-question-actions">
+      <button type="button" id="crossword-check">
+        Kiểm tra đáp án
+      </button>
+
+      <button type="button" id="crossword-skip">
+        Bỏ qua câu này
+      </button>
+    </div>
+
   </div>
 
 </div>
 
-        <div class="crossword-actions">
-          <button type="button" id="crossword-check">Kiểm tra đáp án</button>
-          <button type="button" id="crossword-skip">Bỏ qua câu này</button>
-          <button type="button" id="crossword-restart">Chơi lại</button>
-        </div>
+<div class="crossword-actions crossword-restart-actions">
+  <button type="button" id="crossword-restart">Chơi lại</button>
+</div>
 
         <div id="crossword-feedback"></div>
 
