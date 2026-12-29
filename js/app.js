@@ -1125,7 +1125,17 @@ function renderCrosswordQuestion() {
 
     </div>
   `;
+// Đưa hai nút kiểm tra và bỏ qua xuống ngay dưới câu hỏi
+const questionBox = area.querySelector('.crossword-question');
 
+const actionBox = document.createElement('div');
+actionBox.className = 'crossword-question-actions';
+
+actionBox.appendChild(checkButton);
+actionBox.appendChild(skipButton);
+
+questionBox.appendChild(actionBox);
+questionBox.appendChild(feedback);
   const input = document.getElementById('crossword-answer');
 
   input.addEventListener('input', () => {
