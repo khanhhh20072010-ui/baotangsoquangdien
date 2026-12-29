@@ -1370,7 +1370,7 @@ function startGuessRelicGame() {
     return;
   }
 
-  guessRelicQuestions = shuffleGuessRelic(allImages);
+guessRelicQuestions = shuffleGuessRelic(allImages).slice(0, 10);
   guessRelicIndex = 0;
   guessRelicScore = 0;
 
@@ -1483,26 +1483,39 @@ function checkGuessRelic(selectedId) {
 function nextGuessRelic() {
   guessRelicIndex++;
 
-  if (guessRelicIndex < guessRelicQuestions.length) {
+  if (guessRelicIndex < 10) {
     showGuessRelicQuestion();
     return;
   }
 
   document.getElementById('guess-relic-progress-bar').style.width = '100%';
 
+  document.getElementById('guess-relic-number').textContent =
+    'Đã hoàn thành 10/10 câu';
+
   document.getElementById('guess-relic-content').innerHTML = `
     <div class="guess-relic-start">
       <div class="quiz-icon">✓</div>
-      <h3>Hoàn thành thử thách!</h3>
+
+      <span class="quiz-tag">HOÀN THÀNH THỬ THÁCH</span>
+
+      <h3>Kết quả của bạn</h3>
+
       <div class="guess-relic-final-score">
-        ${guessRelicScore}/${guessRelicQuestions.length} điểm
+        ${guessRelicScore}/10 điểm
       </div>
-      <p>Bạn đã khám phá ${guessRelicQuestions.length} hình ảnh di tích.</p>
+
+      <p>
+        Bạn trả lời đúng ${guessRelicScore} câu
+        và sai ${10 - guessRelicScore} câu.
+      </p>
+
       <button class="quiz-btn" onclick="startGuessRelicGame()">
-        Chơi lại ↻
+        Chơi lại từ đầu ↻
       </button>
     </div>
   `;
 
+  document.getElementById('guess-relic-feedback').textContent = '';
   document.getElementById('guess-relic-next').style.display = 'none';
 }
