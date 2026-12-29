@@ -9,8 +9,8 @@ window.sites = [
         name: 'Khu lưu niệm Đại tướng Nguyễn Chí Thanh',
         short: 'Khu lưu niệm Nguyễn Chí Thanh',
         audio: 'audio/kln nct.mp3',
-        lat: 16.5463681,
-        lng: 107.3770779,
+        mapLink: "https://www.google.com/maps/place/Nh%C3%A0+l%C6%B0u+ni%E1%BB%87m+%C4%90%E1%BA%A1i+t%C6%B0%E1%BB%9Bng+Nguy%E1%BB%85n+Ch%C3%AD+Thanh/@16.5463501,107.5273684,17.25z/data=!4m6!3m5!1s0x314109ccfdf6c493:0x783929f1f8836a5c!8m2!3d16.5463681!4d107.5295132!16s%2Fg%2F11b88khv_l?entry=ttu",
+
         type: 'lichsu',
         images: [
     'images/Khu lưu niệm Đại tướng NCT/Bên trong nhà thờ Đại tướng (Ảnh HS tự chụp).jpg',
@@ -43,8 +43,7 @@ Khu di tích là quần thể kiến trúc văn hóa tâm linh – lịch sử, 
         name: 'Đình Thủ Lễ',
         short: 'Đình Thủ Lễ',
         audio: 'dinh thu le.mp3',
-        lat: 16.572279,
-        lng: 107.5109213,
+        mapLink: "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+Th%E1%BB%A7+L%E1%BB%85/@16.5722739,107.5109267,17z/data=!3m1!4b1!4m6!3m5!1s0x3141095ee393fbdf:0x6ba1670ce7cf4eaa!8m2!3d16.5722739!4d107.5135016!16s%2Fg%2F11l8rr3ns6?entry=ttu",
         images: [
     'images/Đình làng Thủ Lễ/Đình làng (Ảnh HS tự chụp).jpg',
     'images/Đình làng Thủ Lễ/Đình làng Thủ Lễ (Ảnh tự chụp).jpg',
@@ -90,8 +89,7 @@ Sân đình là nơi tổ chức Hội vật truyền thống vào mồng 6 thá
         name: 'Mộ và Miếu Đặng Hữu Phổ',
         short: 'Mộ và Miếu Đặng Hữu Phổ',
         audio: 'audio/dang huu pho.mp3',
-        lat: 16.5348337,
-        lng: 107.4968542,
+        mapLink: "https://www.google.com/maps/place/Khu+di+t%C3%ADch+l%E1%BB%8Bch+s%E1%BB%AD+%C4%90%E1%BA%B7ng+H%E1%BB%AFu+Ph%E1%BB%95/@16.5348914,107.4972614,87a,54.1y,239.44h,3.26t/data=!3m1!1e3!4m6!3m5!1s0x3141a700626e06a5:0x81518dd6ec95eeff!8m2!3d16.5346992!4d107.4970254!16s%2Fg%2F11xd9psc_4?entry=ttu",,
         type: 'lichsu',
         images: [
     'images/Miếu thờ Đặng Hữu Phổ/Ảnh chụp khu di tích từ trên cao (Ảnh của hue.gov.vn).jpg',
@@ -128,8 +126,7 @@ Di tích lưu giữ tư liệu, câu đối và văn bia cổ ca ngợi tấm l�
         name: 'Chùa Thiện Khánh',
         short: 'Chùa Thiện Khánh',
         audio: 'audio/chua thien khanh.mp3',
-        lat: 16.539815,
-        lng: 107.498856,
+        mapLink: "https://www.google.com/maps/place/Ch%C3%B9a+B%C3%A1c+V%E1%BB%8Dng+T%C3%A2y/@16.5277387,107.4415639,9435m/data=!3m1!1e3!4m10!1m2!2m1!1zQ2jDuWEgVGhp4buHbiBLaMOhbmg!3m6!1s0x3141081eaaaaaaab:0x68b8145e7bef8543!8m2!3d16.5285492!4d107.4934912!15sChRDaMO5YSBUaGnhu4duIEtow6FuaFoWIhRjaMO5YSB0aGnhu4duIGtow6FuaJIBD2J1ZGRoaXN0X3RlbXBsZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycG9jR05GVFRKaGJrWlVaRVZXV0dGVlZsWlNWWFI2VVdwc2NGcHVZeEFC4AEA-gEFCIEEECc!16s%2Fg%2F11b6d0llmm?entry=ttu",
         type: 'vanhoa',
         images: [
     'images/Chùa Thiện Khánh/Ảnh chụp xếp hạng di tích (Ảnh HS tự chụp).jpg',
@@ -175,8 +172,7 @@ Bên cạnh giá trị khảo cổ và tôn giáo gắn với dấu tích thủ 
         name: 'Miếu thờ Nguyễn Hữu Dật',
         short: 'Miếu thờ Nguyễn Hữu Dật',
         audio: 'audio/mieu nguyen huu dat.mp3',
-        lat: 16.554218,
-        lng: 107.503412,
+        mapLink: "https://www.google.com/maps/place/Mi%E1%BA%BFu+th%E1%BB%9D+Chi%C3%AAu+Qu%E1%BA%ADn+C%C3%B4ng+Nguy%E1%BB%85n+H%E1%BB%AFu+D%E1%BA%ADt/@16.5248033,107.5145288,835m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3141a7006e9a9fc9:0x10cf36e321acf2b5!8m2!3d16.5248033!4d107.5171037!16s%2Fg%2F11xfz_5_0m?entry=ttu",
         type: 'vanhoa',
         images: [
     'images/Miếu thờ N H Dật/Quang cảnh di tích Miếu thờ (Ảnh HS tự chụp).jpg',
@@ -207,8 +203,7 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
         name: 'Chùa Thủ Lễ',
         short: 'Chùa Thủ Lễ',
         audio: 'audio/chua thu le.mp3',
-        lat: 16.571845,
-        lng: 107.510315,
+        mapLink: "https://www.google.com/maps/place/Ch%C3%B9a+Th%E1%BB%A7+L%E1%BB%85/@16.5646719,107.5204065,835m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3141099f682f5541:0xa6fa946b82fad408!8m2!3d16.5646719!4d107.5229814!16s%2Fg%2F11tcznjkpk?entry=ttu",
         type: 'vanhoa',
         images: [
     'images/Chùa Thủ Lễ/Bằng xếp hạng Di tích chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
@@ -245,8 +240,7 @@ Cùng với Đình Thủ Lễ (Di tích cấp Quốc gia), Chùa Thủ Lễ tạ
         name: 'Đình Thủy Lập',
         short: 'Đình Thủy Lập',
         audio: 'audio/dinh thuy lap.mp3',
-        lat: 16.6069837,
-        lng: 107.4751572,
+        mapLink: "https://www.google.com/maps/place/%C4%90%C3%ACnh+th%E1%BB%A7y+l%E1%BA%ADp/@16.6046875,107.4713626,835m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314107fc8c27ac97:0x13559301fa0c86f9!8m2!3d16.6046875!4d107.4739375!16s%2Fg%2F11k3wkrhhk?entry=ttu",
         type: 'lichsu',
         images: [
     'images/Đình làng Thuỷ Lập/Di tích Đình làng Thuỷ lập (Ảnh HS tự chụp).jpg',
@@ -282,8 +276,7 @@ Trong thời kỳ chống Mỹ, giai đoạn 1965–1968, đình tiếp tục l�
         name: 'Địa điểm Hội nghị Nam Dương',
         short: 'Hội nghị Nam Dương',
         audio: 'audio/hoi nghi nam duong.mp3',
-        lat: 16.5663026,
-        lng: 107.473324,
+        mapLink: "https://www.google.com/maps/place/%C4%90%C3%ACnh+l%C3%A0ng+Nam+D%C6%B0%C6%A1ng/@16.565955,107.4710748,834m/data=!3m1!1e3!4m6!3m5!1s0x314107b61ffac4bf:0xbcb8688732882a2b!8m2!3d16.5654966!4d107.4760509!16s%2Fg%2F11j7wlr3nz?entry=ttu",
         type: 'lichsu',
         images: [
     'images/Hội nghị Nam Dương/Ảnh chụp trung tâm di tích.jpg',
@@ -319,6 +312,7 @@ Nhà bia được xây dựng theo mô-típ kiến trúc cung đình truyền th
         short: 'Đình Thạch Bình',
         audio: 'audio/dinh thach binh.mp3',
         type: 'vanhoa',
+        mapLink: "https://www.google.com/maps/@16.5829116,107.5196617,115a,45.3y,170.48h,3.23t/data=!3m1!1e3?entry=ttu",
         images: [
     'images/Đình Thạch Bình/Cổng đình làng (Ảnh HS tự chụp).jpg',
     'images/Đình Thạch Bình/Đình làng Thạch Bình (Ảnh HS tự chụp).jpg',
@@ -363,6 +357,7 @@ Tiền đường được xây dựng bằng xi măng cốt thép, kết hợp k
         short: 'Lăng mộ và nhà thờ Trần Đình Bá',
         audio: 'audio/tran dinh ba.mp3',
         type: 'lichsu',
+        mapLink: "https://www.google.com/maps/place/M%E1%BB%99+Th%C6%B0%E1%BB%A3ng+Th%C6%B0+B%E1%BB%99+H%C3%ACnh+Tr%E1%BA%A7n+%C4%90%C3%ACnh+B%C3%A1/@16.5513292,107.4595167,835m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314107003710b8f5:0x6ee978addea562!8m2!3d16.5513292!4d107.4620916!16s%2Fg%2F11xlhyt7vk?entry=ttu",
         images: [
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Toàn cảnh khu lăng mộ (Ảnh HS tự chụp).jpg',
     'images/Lăng mộ, nhà thờ Trần Đình Bá/Từ đường danh nhân Trần Đình Bá (Ảnh của FB Di sản quanh ta).jpg',
