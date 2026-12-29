@@ -1325,3 +1325,184 @@ document.getElementById('crossword-restart')
 
 updateCrosswordScore();
 renderCrosswordBoard();
+// GAME 03: ĐOÁN DI TÍCH QUA HÌNH ẢNH
+
+let guessRelicQuestions = [];
+let guessRelicIndex = 0;
+let guessRelicScore = 0;
+let guessRelicAnswered = false;
+
+function shuffleGuessRelic(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function guessRelicImagePath(path) {
+  return path.split('/').map(part => encodeURIComponent(part)).join('/');
+}
+
+function startGuessRelicGame() {
+  const allImages = [];
+
+  (window.sites || []).forEach(site => {
+    (site.images || []).forEach(image => {
+      const src = typeof image === 'string' ? image : image?.src;
+
+      if (src && /\.(jpg|jpeg|png|webp)$/i.test(src)) {
+        allImages.push({
+          src,
+          siteId: site.id,
+          siteName: site.name
+        });
+      }
+    });
+  });
+
+  if (!allImages.length) {
+    document.getElementById('guess-relic-content').innerHTML =
+      '<p>Không tìm thấy hình ảnh. Hãy kiểm tra dữ liệu thư viện ảnh.</p>';
+    return;
+  }
+
+  guessRelicQuestions = shuffleGuessRelic(allImages);
+  guessRelicIndex = 0;
+  guessRelicScore = 0;
+
+  document.getElementById('guess-relic-score').textContent = 0;
+  document.getElementById('guess-relic-next').style.display = 'none';
+
+  showGuessRelicQuestion();
+}
+
+function showGuessRelicQuestion() {
+  const item = guessRelicQuestions[guessRelicIndex];
+  const content = document.getElementById('guess-relic-content');
+  const feedback = document.getElementById('guess-relic-feedback');
+  const next = document.getElementById('guess-relic-next');
+
+  guessRelicAnswered = false;
+  feedback.textContent = '';
+  next.style.display = 'none';
+
+  document.getElementById('guess-relic-number').textContent =
+    `Câu ${guessRelicIndex + 1}/${guessRelicQuestions.length}`;
+
+  document.getElementById('guess-relic-progress-bar').style.width =
+    `${guessRelicIndex / guessRelicQuestions.length * 100}%`;
+
+  const options = shuffleGuessRelic([
+    item.siteId,
+    ...shuffleGuessRelic(
+      (window.sites || [])
+        .filter(site => site.id !== item.siteId)
+        .map(site => site.id)
+    ).slice(0, 3)
+  ]);
+
+  content.innerHTML = `
+    <div class="guess-relic-image">
+      <img
+        src="${guessRelicImagePath(item.src)}"
+        alt="Hình ảnh câu hỏi ${guessRelicIndex + 1}"
+      >
+    </div>
+
+    <h3 class="guess-relic-question">
+      Bức ảnh này thuộc di tích nào?
+    </h3>
+
+    <div class="guess-relic-options">
+      ${options.map((id, index) => {
+        const site = window.sites.find(s => s.id === id);
+
+        return `
+          <button
+            type="button"
+            class="guess-relic-option"
+            onclick="checkGuessRelic('${id}')">
+            <span>${String.fromCharCode(65 + index)}</span>
+            ${site.name}
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function checkGuessRelic(selectedId) {
+  if (guessRelicAnswered) return;
+
+  guessRelicAnswered = true;
+
+  const item = guessRelicQuestions[guessRelicIndex];
+  const buttons = document.querySelectorAll('.guess-relic-option');
+  const feedback = document.getElementById('guess-relic-feedback');
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    const siteName = button.textContent.trim().slice(1).trim();
+    const site = window.sites.find(s => s.name === siteName);
+
+    if (site?.id === item.siteId) {
+      button.classList.add('correct');
+    }
+
+    if (site?.id === selectedId && selectedId !== item.siteId) {
+      button.classList.add('wrong');
+    }
+  });
+
+  if (selectedId === item.siteId) {
+    guessRelicScore++;
+    feedback.textContent = '✓ Chính xác! Bạn được cộng 1 điểm.';
+    feedback.style.color = '#39804a';
+  } else {
+    feedback.textContent = `Chưa chính xác! Đáp án là: ${item.siteName}.`;
+    feedback.style.color = '#b44f43';
+  }
+
+  document.getElementById('guess-relic-score').textContent =
+    guessRelicScore;
+
+  const next = document.getElementById('guess-relic-next');
+
+  next.style.display = 'block';
+  next.textContent =
+    guessRelicIndex === guessRelicQuestions.length - 1
+      ? 'Xem kết quả →'
+      : 'Câu tiếp theo →';
+}
+
+function nextGuessRelic() {
+  guessRelicIndex++;
+
+  if (guessRelicIndex < guessRelicQuestions.length) {
+    showGuessRelicQuestion();
+    return;
+  }
+
+  document.getElementById('guess-relic-progress-bar').style.width = '100%';
+
+  document.getElementById('guess-relic-content').innerHTML = `
+    <div class="guess-relic-start">
+      <div class="quiz-icon">✓</div>
+      <h3>Hoàn thành thử thách!</h3>
+      <div class="guess-relic-final-score">
+        ${guessRelicScore}/${guessRelicQuestions.length} điểm
+      </div>
+      <p>Bạn đã khám phá ${guessRelicQuestions.length} hình ảnh di tích.</p>
+      <button class="quiz-btn" onclick="startGuessRelicGame()">
+        Chơi lại ↻
+      </button>
+    </div>
+  `;
+
+  document.getElementById('guess-relic-next').style.display = 'none';
+}
