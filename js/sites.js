@@ -203,7 +203,7 @@ Ngôi miếu là nơi tôn vinh thân thế, sự nghiệp quân sự kiệt xu�
         name: 'Chùa Thủ Lễ',
         short: 'Chùa Thủ Lễ',
         audio: 'audio/chua thu le.mp3',
-        mapLink: "https://www.google.com/maps/place/Ch%C3%B9a+Th%E1%BB%A7+L%E1%BB%85/@16.5646719,107.5204065,835m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3141099f682f5541:0xa6fa946b82fad408!8m2!3d16.5646719!4d107.5229814!16s%2Fg%2F11tcznjkpk?entry=ttu",
+        mapLink: "https://www.google.com/maps/place/Ch%C3%B9a+Th%E1%BB%A7+L%E1%BB%85/@16.5710563,107.5064638,26745m/data=!3m1!1e3!4m6!3m5!1s0x3141099f682f5541:0xa6fa946b82fad408!8m2!3d16.5646719!4d107.5229814!16s%2Fg%2F11tcznjkpk?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
         type: 'vanhoa',
         images: [
     'images/Chùa Thủ Lễ/Bằng xếp hạng Di tích chùa Thủ Lễ (Ảnh HS tự chụp).jpg',
